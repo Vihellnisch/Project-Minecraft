@@ -444,7 +444,7 @@ public final class FellFight {
     Object[] ray(ServerLevel level, Vec3 from, Vec3 dir, double range, boolean throughWalls, Entity skip) {
         Vec3 end = from.add(dir.scale(range));
         if (!throughWalls) {
-            BlockHitResult b = level.clip(new ClipContext(from, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
+            BlockHitResult b = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(from, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
             if (b.getType() != HitResult.Type.MISS) end = b.getLocation();
         }
         EntityHitResult e = ProjectileUtil.getEntityHitResult(level, f, from, end, new AABB(from, end).inflate(1),
@@ -775,14 +775,14 @@ public final class FellFight {
         sound(level, c, ModSounds.FELL_SHOT.get(), 4f, 0.5f);
         for (int i = 0; i < 12; i++) {
             Vec3 d = new Vec3(level.random.nextGaussian(), level.random.nextDouble() * 0.6, level.random.nextGaussian()).normalize();
-            BlockHitResult b = level.clip(new ClipContext(c, c.add(d.scale(BURST + 1)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
+            BlockHitResult b = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(c, c.add(d.scale(BURST + 1)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
             tracer(level, c, b.getLocation(), 1);
         }
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(BURST), x -> x != f && x != s && x.isAlive()
                 && !(x instanceof GCorpSoldier g && !g.comrade()) && !(x instanceof Player p && p.isSpectator()) && !(x instanceof net.minecraft.world.entity.decoration.ArmorStand))) {
             Vec3 to = e.getBoundingBox().getCenter();
             if (to.distanceTo(c) > BURST) continue;
-            if (level.clip(new ClipContext(c, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f)).getType() != HitResult.Type.MISS) continue;
+            if (com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(c, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f)).getType() != HitResult.Type.MISS) continue;
             tracer(level, c, to, 0);
             hit(level, e, 8 * m, false);
             Bleed.add(e, 3, Bleed.MAX, 300);
@@ -832,7 +832,7 @@ public final class FellFight {
                 continue;
             }
             if (age == Rain.FOLLOW) {
-                BlockHitResult b = level.clip(new ClipContext(r.pos, r.pos.add(0, -16, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
+                BlockHitResult b = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(r.pos, r.pos.add(0, -16, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
                 if (b.getType() != HitResult.Type.MISS) r.ground = b.getLocation().y;
                 r.send(level, 1);
                 sound(level, r.pos, ModSounds.FELL_AIM.get(), 2f, 1.6f);
@@ -843,7 +843,7 @@ public final class FellFight {
                 if (pour % 2 == 0) {
                     double a = level.random.nextDouble() * Math.PI * 2, d = Math.sqrt(level.random.nextDouble()) * Rain.R;
                     Vec3 top = r.pos.add(Math.cos(a) * d, 0, Math.sin(a) * d);
-                    BlockHitResult b = level.clip(new ClipContext(top, top.add(0, -16, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
+                    BlockHitResult b = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(top, top.add(0, -16, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f));
                     tracer(level, top, b.getLocation(), 0);
                 }
                 if (pour % 4 == 0) {

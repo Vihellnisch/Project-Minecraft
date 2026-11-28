@@ -182,6 +182,10 @@ Holding a tool or block works as normal, and nothing touches the terrain. **Rand
 
 The moves are keyframed in Blockbench: `tools/blockbench/furioso.bbmodel` (Animate tab, 1 s = 20 script ticks). After editing, run `python tools/bbmodel_to_furioso.py` to bake them into `FuriosoAnims.java`.
 
+## Compatibility
+- **Curios** (optional): the gloves go in the hands slot.
+- **Sable** (optional, Create Aeronautics ships): bullets, the anchor and dashes stop on a ship's hull like any wall.
+
 ## Commands
 `/projectminecraft cooldowns [players]` (operators): every cooldown of the mod's ready again for those players (or yourself): the gloves' weapons, the Handmade Claw's serums, the gladius's skills and its E.G.O skills, and the E.G.O weapons', book's and invitation's item cooldowns.
 

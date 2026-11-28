@@ -185,7 +185,7 @@ public class MagicBulletRifle extends Item {
     /** Where the aim line ends (48 blocks, or the first block). */
     static Vec3 lineEnd(ServerLevel level, ServerPlayer p) {
         Vec3 eye = p.getEyePosition(), far = eye.add(p.getLookAngle().scale(48));
-        HitResult block = level.clip(new ClipContext(eye, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        HitResult block = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(eye, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         return block.getType() == HitResult.Type.MISS ? far : block.getLocation();
     }
 

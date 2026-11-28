@@ -136,7 +136,7 @@ public final class ScorchedGear {
         ServerLevel level = p.serverLevel();
         Vec3 eye = p.getEyePosition(), dir = p.getLookAngle();
         Vec3 end = eye.add(dir.scale(RANGE));
-        HitResult block = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        HitResult block = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         Vec3 stop = block.getType() == HitResult.Type.MISS ? end : block.getLocation();
         EntityHitResult ent = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(level, p, eye, stop,
                 new AABB(eye, stop).inflate(1), x -> x instanceof LivingEntity && x.isAlive() && !x.isSpectator() && x != p && !(x instanceof net.minecraft.world.entity.decoration.ArmorStand), 0.3f);

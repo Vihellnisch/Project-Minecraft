@@ -232,7 +232,7 @@ public final class VergiliusMoves {
     /** As far as `want` along a straight line from `from` before a wall, and somewhere he fits. */
     static Vec3 reach(Vergilius v, Vec3 from, Vec3 want) {
         ServerLevel level = (ServerLevel) v.level();
-        var hr = level.clip(new ClipContext(from.add(0, 1, 0), want.add(0, 1, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, v));
+        var hr = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(from.add(0, 1, 0), want.add(0, 1, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, v));
         Vec3 to = hr.getType() == HitResult.Type.MISS ? want : hr.getLocation().subtract(0, 1, 0).subtract(want.subtract(from).normalize().scale(0.7));
         for (int i = 0; i <= 6; i++) {
             Vec3 at = to.lerp(from, i / 6.0);

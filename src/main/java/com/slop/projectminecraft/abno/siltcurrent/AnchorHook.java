@@ -91,8 +91,13 @@ public class AnchorHook extends Projectile {
                     hookOn(level, p, e);
                     return;
                 }
-                if (hit.getType() == HitResult.Type.BLOCK) {
-                    Vec3 at = hit.getLocation();
+                // Sable ships report block hits in their far-off storage space: bring them back onto the ship, else ignore
+                Vec3 at = hit.getLocation();
+                if (hit.getType() == HitResult.Type.BLOCK && at.distanceTo(position()) > v.length() + 3) {
+                    Vec3 real = com.slop.projectminecraft.arsenal.WeaponMath.subLevelToWorld(level, at);
+                    at = real != null && real.distanceTo(position()) <= v.length() + 3 ? real : null;
+                }
+                if (hit.getType() == HitResult.Type.BLOCK && at != null) {
                     setPos(at.x, at.y, at.z);
                     setDeltaMovement(Vec3.ZERO);
                     state(PULL);

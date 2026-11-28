@@ -328,7 +328,7 @@ public final class ClawMoves {
                 Vec3 dir = t.position().subtract(from).multiply(1, 0, 1);
                 dir = dir.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, c.getYRot()) : dir.normalize();
                 Vec3 end = from.add(dir.scale(30));
-                var hitRes = level.clip(new ClipContext(from.add(0, 1, 0), end.add(0, 1, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, c));
+                var hitRes = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(from.add(0, 1, 0), end.add(0, 1, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, c));
                 to = hitRes.getType() == HitResult.Type.MISS ? end : hitRes.getLocation().subtract(0, 1, 0).subtract(dir.scale(0.8));
                 to = safeSpot(c, to, from);
                 c.fx(from.add(0, 0.1, 0), to.add(0, 0.1, 0), FX_R_LINE, c.getId());

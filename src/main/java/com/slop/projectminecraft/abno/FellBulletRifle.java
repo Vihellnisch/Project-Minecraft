@@ -177,7 +177,7 @@ public class FellBulletRifle extends Item {
 
     static Vec3 lineEnd(Level level, Player p, double range) {
         Vec3 eye = p.getEyePosition(), far = eye.add(p.getLookAngle().scale(range));
-        HitResult block = level.clip(new ClipContext(eye, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        HitResult block = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(eye, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         return block.getType() == HitResult.Type.MISS ? far : block.getLocation();
     }
 

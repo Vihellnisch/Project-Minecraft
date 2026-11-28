@@ -454,7 +454,7 @@ public class DreamingBreach implements ConsoleEvent {
         for (ServerPlayer sp : nearby(24)) {
             if (n >= 3 || sp.isSpectator() || sp.isCreative()) continue;
             Vec3 at = sp.getEyePosition().add(0, -0.4, 0);
-            if (level.clip(new net.minecraft.world.level.ClipContext(mouth, at, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+            if (com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new net.minecraft.world.level.ClipContext(mouth, at, net.minecraft.world.level.ClipContext.Block.COLLIDER,
                     net.minecraft.world.level.ClipContext.Fluid.NONE, shark)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
             bolts.add(new Bolt(mouth, at.subtract(mouth).normalize().scale(0.55), sp.getUUID()));
             n++;

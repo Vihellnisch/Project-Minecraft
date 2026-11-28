@@ -176,7 +176,7 @@ public final class GladiusServer {
     static Vec3 reach(ServerPlayer p, Vec3 dir, double dist) {
         ServerLevel level = p.serverLevel();
         Vec3 from = p.position(), want = from.add(dir.scale(dist));
-        var hr = level.clip(new ClipContext(from.add(0, 1, 0), want.add(0, 1, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        var hr = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(from.add(0, 1, 0), want.add(0, 1, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         Vec3 to = hr.getType() == HitResult.Type.MISS ? want : hr.getLocation().subtract(0, 1, 0).subtract(dir.scale(0.6));
         for (int i = 0; i <= 6; i++) {
             Vec3 at = to.lerp(from, i / 6.0);

@@ -502,7 +502,7 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         } else {
             // what the asker was looking at: the first creature on their line of sight, else the block, else 96 blocks out
             Vec3 dir = look.normalize(), far = eye.add(dir.scale(128));
-            net.minecraft.world.phys.BlockHitResult block = sl.clip(new net.minecraft.world.level.ClipContext(eye, far,
+            net.minecraft.world.phys.BlockHitResult block = com.slop.projectminecraft.arsenal.WeaponMath.clip(sl, new net.minecraft.world.level.ClipContext(eye, far,
                     net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
             Vec3 end = block.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? eye.add(dir.scale(96)) : block.getLocation();
             net.minecraft.world.phys.EntityHitResult hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(sl, p, eye, end,

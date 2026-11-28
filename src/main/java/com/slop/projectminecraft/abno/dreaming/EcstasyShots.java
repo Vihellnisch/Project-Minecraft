@@ -133,7 +133,7 @@ public final class EcstasyShots {
         }
         Vec3 next = s.pos.add(s.vel);
         // walls pop it (checked along the way, so it can't skip through a thin one)
-        var clip = level.clip(new net.minecraft.world.level.ClipContext(s.pos, next, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+        var clip = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new net.minecraft.world.level.ClipContext(s.pos, next, net.minecraft.world.level.ClipContext.Block.COLLIDER,
                 net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
         Vec3 end = clip.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? next : clip.getLocation();
         LivingEntity owner = level.getEntity(s.owner) instanceof LivingEntity le ? le : null;

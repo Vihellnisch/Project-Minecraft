@@ -186,7 +186,7 @@ public final class RolandMoves {
     }
 
     static boolean sees(LivingEntity a, Vec3 to) {
-        return a.level().clip(new ClipContext(a.getEyePosition(), to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, a)).getType() == HitResult.Type.MISS;
+        return com.slop.projectminecraft.arsenal.WeaponMath.clip(a.level(), new ClipContext(a.getEyePosition(), to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, a)).getType() == HitResult.Type.MISS;
     }
 
     /**

@@ -192,7 +192,7 @@ public final class FellGear {
             send[0].run();
         });
         AbnoGear.later(level, 10, () -> {
-            var hit = level.clip(new net.minecraft.world.level.ClipContext(pos[0], pos[0].add(0, -16, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+            var hit = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new net.minecraft.world.level.ClipContext(pos[0], pos[0].add(0, -16, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
                     net.minecraft.world.level.ClipContext.Fluid.NONE, p));
             if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) ground[0] = hit.getLocation().y;
             send[1].run();
@@ -203,7 +203,7 @@ public final class FellGear {
             AbnoGear.later(level, 18 + k, () -> {
                 double a = level.random.nextDouble() * Math.PI * 2, d = Math.sqrt(level.random.nextDouble()) * RAIN_R;
                 Vec3 top = pos[0].add(Math.cos(a) * d, 0, Math.sin(a) * d);
-                var hit = level.clip(new net.minecraft.world.level.ClipContext(top, top.add(0, -16, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                var hit = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new net.minecraft.world.level.ClipContext(top, top.add(0, -16, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
                         net.minecraft.world.level.ClipContext.Fluid.NONE, p));
                 FellBulletRifle.tracer(level, top, hit.getLocation(), 0);
                 if (kk % 4 != 0) return;
@@ -250,7 +250,7 @@ public final class FellGear {
         FellBulletRifle.tracer(level, c, c.add(0, 0.01, 0), 5);
         for (int i = 0; i < 18; i++) {
             Vec3 d = new Vec3(level.random.nextGaussian(), level.random.nextDouble() * 0.7, level.random.nextGaussian()).normalize();
-            var hit = level.clip(new net.minecraft.world.level.ClipContext(c, c.add(d.scale(BURST)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+            var hit = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new net.minecraft.world.level.ClipContext(c, c.add(d.scale(BURST)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
                     net.minecraft.world.level.ClipContext.Fluid.NONE, loved));
             FellBulletRifle.tracer(level, c, hit.getLocation(), 1);
         }
@@ -266,7 +266,7 @@ public final class FellGear {
             // the spray goes after enemies only; the burst takes everything it can see
             if (!near && !(e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player)) continue;
             if (d > SPRAY) continue;
-            if (level.clip(new net.minecraft.world.level.ClipContext(c, to, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+            if (com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new net.minecraft.world.level.ClipContext(c, to, net.minecraft.world.level.ClipContext.Block.COLLIDER,
                     net.minecraft.world.level.ClipContext.Fluid.NONE, loved)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
             FellBulletRifle.tracer(level, c, to, near ? 2 : 0);
             e.invulnerableTime = 0;

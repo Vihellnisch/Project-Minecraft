@@ -137,7 +137,7 @@ public final class ClawServer {
         ServerLevel level = p.serverLevel();
         Vec3 from = p.position(), look = WeaponMath.flat(p.getLookAngle());
         Vec3 end = from.add(look.scale(BLINK));
-        var hit = level.clip(new ClipContext(from.add(0, 0.5, 0), end.add(0, 0.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        var hit = com.slop.projectminecraft.arsenal.WeaponMath.clip(level, new ClipContext(from.add(0, 0.5, 0), end.add(0, 0.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         Vec3 to = hit.getType() == HitResult.Type.MISS ? end : hit.getLocation().subtract(0, 0.5, 0).subtract(look.scale(0.6));
         for (int i = 0; i < 8 && !level.noCollision(p, p.getBoundingBox().move(to.subtract(from))); i++) to = to.subtract(look.scale(0.5));
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(1.2, 1.5, 1.2), e -> e != p && com.slop.projectminecraft.apocalypse.Destruction.canHit(p, e))) {
