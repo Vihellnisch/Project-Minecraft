@@ -123,6 +123,9 @@ public final class RolandMoves {
         }
     }
 
+    /** How long he chases before striking anyway: 10 s, enough to cross the whole Library (was 2 s, about 7 blocks). */
+    static final int CHASE = 200;
+
     static void approach(Roland r, LivingEntity t, double dist, double keep) {
         if (dist > keep) {
             if (r.tickCount % 5 == 0) r.getNavigation().moveTo(t, 1.15);
@@ -369,7 +372,7 @@ public final class RolandMoves {
 
     /** One combat page: close in (or not, for the guns), a moment's warning, then its strikes. */
     static final class PageMove extends Move {
-        static final int TELEGRAPH = 8, APPROACH = 40;
+        static final int TELEGRAPH = 8, APPROACH = CHASE;
         final Page page;
         final float mult;
         int engaged = -1;
@@ -877,7 +880,7 @@ public final class RolandMoves {
                 if (kind == B_COMBO && a != null && !a.fallen()) a.order(s, 10);
             }
             if (engaged < 0) {
-                if (t != null && r.distanceTo(t) > range() && age < 40) {
+                if (t != null && r.distanceTo(t) > range() && age < CHASE) {
                     if (age % 5 == 0) r.getNavigation().moveTo(t, 1.3);
                     return;
                 }
@@ -1121,7 +1124,7 @@ public final class RolandMoves {
             LivingEntity t = r.target;
             int color = MEMORY_COLORS[kind];
             if (engaged < 0) {
-                if (t != null && r.distanceTo(t) > range() && age < 40) {
+                if (t != null && r.distanceTo(t) > range() && age < CHASE) {
                     if (age % 5 == 0) r.getNavigation().moveTo(t, 1.3);
                     return;
                 }
