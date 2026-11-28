@@ -70,6 +70,10 @@ public final class ApocalypseServer {
         PROTECTED.merge(p.getUUID(), until, Math::max);
     }
 
+    public static void unprotect(ServerPlayer p) {
+        PROTECTED.remove(p.getUUID());
+    }
+
     private static boolean isProtected(LivingEntity e) {
         Long until = PROTECTED.get(e.getUUID());
         return until != null && e.level().getGameTime() < until;

@@ -1,0 +1,89 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_tank_glass"
+      }
+    },
+    {
+      "when": {
+        "fill": "1"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_liquid_1"
+      }
+    },
+    {
+      "when": {
+        "fill": "2"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_liquid_2"
+      }
+    },
+    {
+      "when": {
+        "fill": "3"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_liquid_3"
+      }
+    },
+    {
+      "when": {
+        "fill": "4"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_liquid_4"
+      }
+    },
+    {
+      "when": {
+        "fill": "4",
+        "surface": "true"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_liquid_surface"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_tank_post"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_tank_post",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_tank_post",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "projectminecraft:block/enkephalin_tank_post",
+        "y": 270
+      }
+    }
+  ]
+}

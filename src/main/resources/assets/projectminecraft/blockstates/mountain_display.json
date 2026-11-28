@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/mountain_display"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/mountain_display",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/mountain_display",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/mountain_display",
+      "y": 270
+    }
+  }
+}

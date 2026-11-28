@@ -1,0 +1,15 @@
+{
+  "abno": "mountain",
+  "beaten": false,
+  "color": "B02030",
+  "order": 3,
+  "result": "projectminecraft:mountain_display",
+  "observation": 1,
+  "pe": 40,
+  "inputs": [
+    {
+      "item": "projectminecraft:melted_face",
+      "count": 2
+    }
+  ]
+}

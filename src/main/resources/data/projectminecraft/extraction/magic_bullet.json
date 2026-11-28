@@ -1,0 +1,12 @@
+{
+  "abno": "freischutz",
+  "order": 1,
+  "result": "projectminecraft:magic_bullet",
+  "inputs": [
+    { "item": "projectminecraft:magic_bullet_shell", "count": 4 },
+    { "item": "projectminecraft:dark_flame_ember", "count": 2 }
+  ],
+  "pe": 300,
+  "observation": 4,
+  "color": "4FA8FF"
+}

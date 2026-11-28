@@ -1,1 +1,8 @@
-{"replace":false,"values":["projectminecraft:claw_warp"]}
+{
+  "replace": false,
+  "values": [
+    "projectminecraft:claw_warp",
+    "projectminecraft:dark_flame",
+    "projectminecraft:bleed"
+  ]
+}

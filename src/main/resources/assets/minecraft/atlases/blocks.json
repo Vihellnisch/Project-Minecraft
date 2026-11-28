@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "projectminecraft:block/dark_fire_0"
+    },
+    {
+      "type": "single",
+      "resource": "projectminecraft:block/dark_fire_1"
+    }
+  ]
+}

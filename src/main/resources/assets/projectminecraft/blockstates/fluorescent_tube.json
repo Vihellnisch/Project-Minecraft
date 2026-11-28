@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/fluorescent_tube"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/fluorescent_tube",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/fluorescent_tube",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/fluorescent_tube",
+      "y": 270
+    }
+  }
+}

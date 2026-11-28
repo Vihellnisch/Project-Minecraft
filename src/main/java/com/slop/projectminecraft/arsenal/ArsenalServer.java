@@ -27,6 +27,15 @@ public final class ArsenalServer {
                 if (a.ints().length > 0) GladiusServer.select(p, a.ints()[0]);
             }
             case ArsenalActionPayload.EYE_SLOT -> EyeSlot.click(p);
+            case ArsenalActionPayload.FELL_SUMMON -> com.slop.projectminecraft.abno.FellGear.summon(p);
+            case ArsenalActionPayload.ECSTASY_DASH -> com.slop.projectminecraft.abno.dreaming.DreamingGear.dash(p);
+            case ArsenalActionPayload.ONESIN_CONFESS -> com.slop.projectminecraft.abno.onesin.OneSinGear.confess(p);
+            case ArsenalActionPayload.SCORCHED_STRIKE -> com.slop.projectminecraft.abno.scorched.MatchStrike.press(p);
+            case ArsenalActionPayload.SMILE_SCREECH -> com.slop.projectminecraft.abno.mountain.SmileResonance.screech(p);
+            case ArsenalActionPayload.BLIND_OBSESSION -> com.slop.projectminecraft.abno.siltcurrent.BlindResonance.press(p);
+            case ArsenalActionPayload.GIFT_SLOT -> {
+                if (a.ints().length > 0) com.slop.projectminecraft.abno.GiftSlots.click(p, a.ints()[0]);
+            }
             case ArsenalActionPayload.EYE_LOOK -> EyeSlot.look(p, a.ints());
             case ArsenalActionPayload.WARP_STRUGGLE -> com.slop.projectminecraft.warp.ClawWarp.struggle(p);
             case ArsenalActionPayload.VERG_CHOICE -> {

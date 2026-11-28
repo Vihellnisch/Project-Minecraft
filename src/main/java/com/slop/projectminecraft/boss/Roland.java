@@ -497,7 +497,7 @@ public class Roland extends Monster {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (level().isClientSide) return super.hurt(source, amount);
+        if (level().isClientSide || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
         byte s = state();
         if (s == IDLE) {
             if (source.getEntity() instanceof Player p && !p.isSpectator() && !p.isCreative()) startIntro(p);
@@ -517,8 +517,24 @@ public class Roland extends Monster {
         return hit;
     }
 
+    /**
+     * The last word on it: whatever bonus damage other code piles on after {@link #hurt} (the Claw's charged blow, other
+     * mods' damage events), only Bygones can be ended. Any earlier phase keeps 1 health and the next one takes over.
+     */
+    @Override
+    protected void actuallyHurt(DamageSource source, float amount) {
+        super.actuallyHurt(source, amount);
+        if (!level().isClientSide && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && phase() != BYGONES && getHealth() < 1) setHealth(1);
+    }
+
     @Override
     public void die(DamageSource source) {
+        // nothing but the last phase ends him (a kill that slipped past actuallyHurt goes to the next phase instead)
+        if (!level().isClientSide && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && phase() != BYGONES && state() != IDLE && !isRemoved()) {
+            setHealth(1);
+            if (state() == FIGHT) RolandMoves.onHurt(this, (ServerLevel) level(), 0);
+            return;
+        }
         if (!level().isClientSide && !isRemoved()) {
             ServerLevel level = (ServerLevel) level();
             say(LINE_DEATH);

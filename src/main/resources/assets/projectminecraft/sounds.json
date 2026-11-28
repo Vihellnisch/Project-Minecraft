@@ -245,5 +245,1113 @@
     "sounds": [
       "projectminecraft:claw/roar"
     ]
+  },
+  "ambient.artillery": {
+    "subtitle": "subtitles.projectminecraft.ambient.artillery",
+    "sounds": [
+      {
+        "name": "projectminecraft:ambient/artillery1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "projectminecraft:ambient/artillery2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "projectminecraft:ambient/artillery3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "ambient.gunfire": {
+    "subtitle": "subtitles.projectminecraft.ambient.gunfire",
+    "sounds": [
+      {
+        "name": "projectminecraft:ambient/gunfire1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "projectminecraft:ambient/gunfire2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "projectminecraft:ambient/gunfire3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "fell.shot": {
+    "subtitle": "subtitles.projectminecraft.fell.shot",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/shot1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "projectminecraft:fell/shot2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "projectminecraft:fell/shot3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "fell.bolt": {
+    "subtitle": "subtitles.projectminecraft.fell.bolt",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/bolt1"
+      },
+      {
+        "name": "projectminecraft:fell/bolt2"
+      }
+    ]
+  },
+  "fell.spread": {
+    "subtitle": "subtitles.projectminecraft.fell.spread",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/spread1",
+        "attenuation_distance": 80
+      },
+      {
+        "name": "projectminecraft:fell/spread2",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "fell.aim": {
+    "subtitle": "subtitles.projectminecraft.fell.aim",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/aim1"
+      }
+    ]
+  },
+  "fell.stagger": {
+    "subtitle": "subtitles.projectminecraft.fell.stagger",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/stagger1"
+      }
+    ]
+  },
+  "fell.summon": {
+    "subtitle": "subtitles.projectminecraft.fell.summon",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/summon1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "fell.mark": {
+    "subtitle": "subtitles.projectminecraft.fell.mark",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/mark1"
+      }
+    ]
+  },
+  "fell.scream": {
+    "subtitle": "subtitles.projectminecraft.fell.scream",
+    "sounds": [
+      {
+        "name": "projectminecraft:fell/scream1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "extract.hatch": {
+    "subtitle": "subtitles.projectminecraft.extract.hatch",
+    "sounds": [
+      {
+        "name": "projectminecraft:extract/hatch1"
+      }
+    ]
+  },
+  "extract.pump": {
+    "subtitle": "subtitles.projectminecraft.extract.pump",
+    "sounds": [
+      {
+        "name": "projectminecraft:extract/pump1"
+      },
+      {
+        "name": "projectminecraft:extract/pump2"
+      }
+    ]
+  },
+  "extract.hum": {
+    "subtitle": "subtitles.projectminecraft.extract.hum",
+    "sounds": [
+      {
+        "name": "projectminecraft:extract/hum1"
+      }
+    ]
+  },
+  "extract.hiss": {
+    "subtitle": "subtitles.projectminecraft.extract.hiss",
+    "sounds": [
+      {
+        "name": "projectminecraft:extract/hiss1"
+      }
+    ]
+  },
+  "dreaming.idle": {
+    "subtitle": "subtitles.projectminecraft.dreaming.idle",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/idle1"
+      },
+      {
+        "name": "projectminecraft:dreaming/idle2"
+      },
+      {
+        "name": "projectminecraft:dreaming/idle3"
+      }
+    ]
+  },
+  "dreaming.breach": {
+    "subtitle": "subtitles.projectminecraft.dreaming.breach",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/breach1"
+      }
+    ]
+  },
+  "dreaming.cast": {
+    "subtitle": "subtitles.projectminecraft.dreaming.cast",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/cast1"
+      }
+    ]
+  },
+  "dreaming.dash_start": {
+    "subtitle": "subtitles.projectminecraft.dreaming.dash_start",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/dash_start1"
+      }
+    ]
+  },
+  "dreaming.dash": {
+    "subtitle": "subtitles.projectminecraft.dreaming.dash",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/dash1"
+      },
+      {
+        "name": "projectminecraft:dreaming/dash2"
+      }
+    ]
+  },
+  "dreaming.attack": {
+    "subtitle": "subtitles.projectminecraft.dreaming.attack",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/attack1"
+      },
+      {
+        "name": "projectminecraft:dreaming/attack2"
+      }
+    ]
+  },
+  "dreaming.delay": {
+    "subtitle": "subtitles.projectminecraft.dreaming.delay",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/delay1"
+      }
+    ]
+  },
+  "dreaming.dead": {
+    "subtitle": "subtitles.projectminecraft.dreaming.dead",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/dead1"
+      }
+    ]
+  },
+  "dreaming.hurt": {
+    "subtitle": "subtitles.projectminecraft.dreaming.hurt",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/hurt1"
+      },
+      {
+        "name": "projectminecraft:dreaming/hurt2"
+      },
+      {
+        "name": "projectminecraft:dreaming/hurt3"
+      }
+    ]
+  },
+  "dreaming.pop": {
+    "subtitle": "subtitles.projectminecraft.dreaming.pop",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/pop1"
+      },
+      {
+        "name": "projectminecraft:dreaming/pop2"
+      },
+      {
+        "name": "projectminecraft:dreaming/pop3"
+      }
+    ]
+  },
+  "dreaming.pool": {
+    "subtitle": "subtitles.projectminecraft.dreaming.pool",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/pool1"
+      },
+      {
+        "name": "projectminecraft:dreaming/pool2"
+      }
+    ]
+  },
+  "dreaming.candy": {
+    "subtitle": "subtitles.projectminecraft.dreaming.candy",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/candy1"
+      },
+      {
+        "name": "projectminecraft:dreaming/candy2"
+      }
+    ]
+  },
+  "dreaming.squeak": {
+    "subtitle": "subtitles.projectminecraft.dreaming.squeak",
+    "sounds": [
+      {
+        "name": "projectminecraft:dreaming/squeak1"
+      },
+      {
+        "name": "projectminecraft:dreaming/squeak2"
+      }
+    ]
+  },
+  "ecstasy.shot": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.shot",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/shot1"
+      },
+      {
+        "name": "projectminecraft:ecstasy/shot2"
+      },
+      {
+        "name": "projectminecraft:ecstasy/shot3"
+      }
+    ]
+  },
+  "ecstasy.reload": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.reload",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/reload1"
+      }
+    ]
+  },
+  "ecstasy.grape": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.grape",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/grape1"
+      }
+    ]
+  },
+  "ecstasy.mark": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.mark",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/mark1"
+      }
+    ]
+  },
+  "ecstasy.bless": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.bless",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/bless1"
+      }
+    ]
+  },
+  "ecstasy.dash": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.dash",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/dash1"
+      },
+      {
+        "name": "projectminecraft:ecstasy/dash2"
+      }
+    ]
+  },
+  "ecstasy.ocean": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.ocean",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/ocean1"
+      }
+    ]
+  },
+  "ecstasy.wake": {
+    "subtitle": "subtitles.projectminecraft.ecstasy.wake",
+    "sounds": [
+      {
+        "name": "projectminecraft:ecstasy/wake1"
+      }
+    ]
+  },
+  "onesin.ambient": {
+    "subtitle": "subtitles.projectminecraft.onesin.ambient",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/ambient1"
+      },
+      {
+        "name": "projectminecraft:onesin/ambient2"
+      }
+    ]
+  },
+  "onesin.click": {
+    "subtitle": "subtitles.projectminecraft.onesin.click",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/click1"
+      },
+      {
+        "name": "projectminecraft:onesin/click2"
+      }
+    ]
+  },
+  "onesin.dies_irae": {
+    "subtitle": "subtitles.projectminecraft.onesin.dies_irae",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/dies_irae1"
+      }
+    ]
+  },
+  "onesin.benediction": {
+    "subtitle": "subtitles.projectminecraft.onesin.benediction",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/benediction1"
+      }
+    ]
+  },
+  "onesin.indifferent": {
+    "subtitle": "subtitles.projectminecraft.onesin.indifferent",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/indifferent1"
+      }
+    ]
+  },
+  "onesin.confess": {
+    "subtitle": "subtitles.projectminecraft.onesin.confess",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/confess1"
+      }
+    ]
+  },
+  "onesin.flash": {
+    "subtitle": "subtitles.projectminecraft.onesin.flash",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/flash1"
+      }
+    ]
+  },
+  "onesin.blackout": {
+    "subtitle": "subtitles.projectminecraft.onesin.blackout",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/blackout1"
+      }
+    ]
+  },
+  "onesin.display": {
+    "subtitle": "subtitles.projectminecraft.onesin.display",
+    "sounds": [
+      {
+        "name": "projectminecraft:onesin/display1"
+      }
+    ]
+  },
+  "penitence.hit": {
+    "subtitle": "subtitles.projectminecraft.penitence.hit",
+    "sounds": [
+      {
+        "name": "projectminecraft:penitence/hit1"
+      },
+      {
+        "name": "projectminecraft:penitence/hit2"
+      },
+      {
+        "name": "projectminecraft:penitence/hit3"
+      }
+    ]
+  },
+  "penitence.smash": {
+    "subtitle": "subtitles.projectminecraft.penitence.smash",
+    "sounds": [
+      {
+        "name": "projectminecraft:penitence/smash1"
+      },
+      {
+        "name": "projectminecraft:penitence/smash2"
+      }
+    ]
+  },
+  "penitence.flash": {
+    "subtitle": "subtitles.projectminecraft.penitence.flash",
+    "sounds": [
+      {
+        "name": "projectminecraft:penitence/flash1"
+      }
+    ]
+  },
+  "penitence.stage": {
+    "subtitle": "subtitles.projectminecraft.penitence.stage",
+    "sounds": [
+      {
+        "name": "projectminecraft:penitence/stage1"
+      }
+    ]
+  },
+  "scorched.sob": {
+    "subtitle": "subtitles.projectminecraft.scorched.sob",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/sob1"
+      },
+      {
+        "name": "projectminecraft:scorched/sob2"
+      }
+    ]
+  },
+  "scorched.line": {
+    "subtitle": "subtitles.projectminecraft.scorched.line",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/line1"
+      },
+      {
+        "name": "projectminecraft:scorched/line2"
+      },
+      {
+        "name": "projectminecraft:scorched/line3"
+      }
+    ]
+  },
+  "scorched.step": {
+    "subtitle": "subtitles.projectminecraft.scorched.step",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/step1"
+      },
+      {
+        "name": "projectminecraft:scorched/step2"
+      },
+      {
+        "name": "projectminecraft:scorched/step3"
+      }
+    ]
+  },
+  "scorched.flare": {
+    "subtitle": "subtitles.projectminecraft.scorched.flare",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/flare1"
+      }
+    ]
+  },
+  "scorched.ignite": {
+    "subtitle": "subtitles.projectminecraft.scorched.ignite",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/ignite1"
+      }
+    ]
+  },
+  "scorched.explode": {
+    "subtitle": "subtitles.projectminecraft.scorched.explode",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/explode1"
+      },
+      {
+        "name": "projectminecraft:scorched/explode2"
+      }
+    ]
+  },
+  "scorched.ash": {
+    "subtitle": "subtitles.projectminecraft.scorched.ash",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/ash1"
+      }
+    ]
+  },
+  "scorched.display": {
+    "subtitle": "subtitles.projectminecraft.scorched.display",
+    "sounds": [
+      {
+        "name": "projectminecraft:scorched/display1"
+      }
+    ]
+  },
+  "fourth_match.shot": {
+    "subtitle": "subtitles.projectminecraft.fourth_match.shot",
+    "sounds": [
+      {
+        "name": "projectminecraft:fourth_match/shot1"
+      },
+      {
+        "name": "projectminecraft:fourth_match/shot2"
+      }
+    ]
+  },
+  "fourth_match.reload": {
+    "subtitle": "subtitles.projectminecraft.fourth_match.reload",
+    "sounds": [
+      {
+        "name": "projectminecraft:fourth_match/reload1"
+      }
+    ]
+  },
+  "fourth_match.draw": {
+    "subtitle": "subtitles.projectminecraft.fourth_match.draw",
+    "sounds": [
+      {
+        "name": "projectminecraft:fourth_match/draw1"
+      }
+    ]
+  },
+  "fourth_match.thrust": {
+    "subtitle": "subtitles.projectminecraft.fourth_match.thrust",
+    "sounds": [
+      {
+        "name": "projectminecraft:fourth_match/thrust1"
+      },
+      {
+        "name": "projectminecraft:fourth_match/thrust2"
+      }
+    ]
+  },
+  "fourth_match.crescent": {
+    "subtitle": "subtitles.projectminecraft.fourth_match.crescent",
+    "sounds": [
+      {
+        "name": "projectminecraft:fourth_match/crescent1"
+      },
+      {
+        "name": "projectminecraft:fourth_match/crescent2"
+      }
+    ]
+  },
+  "fourth_match.slam": {
+    "subtitle": "subtitles.projectminecraft.fourth_match.slam",
+    "sounds": [
+      {
+        "name": "projectminecraft:fourth_match/slam1"
+      }
+    ]
+  },
+  "fourth_match.burnout": {
+    "subtitle": "subtitles.projectminecraft.fourth_match.burnout",
+    "sounds": [
+      {
+        "name": "projectminecraft:fourth_match/burnout1"
+      }
+    ]
+  },
+  "mountain.breathe": {
+    "subtitle": "subtitles.projectminecraft.mountain.breathe",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/breathe1"
+      },
+      {
+        "name": "projectminecraft:mountain/breathe2"
+      }
+    ]
+  },
+  "mountain.murmur": {
+    "subtitle": "subtitles.projectminecraft.mountain.murmur",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/murmur1"
+      },
+      {
+        "name": "projectminecraft:mountain/murmur2"
+      },
+      {
+        "name": "projectminecraft:mountain/murmur3"
+      }
+    ]
+  },
+  "mountain.step": {
+    "subtitle": "subtitles.projectminecraft.mountain.step",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/step1"
+      },
+      {
+        "name": "projectminecraft:mountain/step2"
+      },
+      {
+        "name": "projectminecraft:mountain/step3"
+      }
+    ]
+  },
+  "mountain.bite": {
+    "subtitle": "subtitles.projectminecraft.mountain.bite",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/bite1"
+      },
+      {
+        "name": "projectminecraft:mountain/bite2"
+      }
+    ]
+  },
+  "mountain.roar": {
+    "subtitle": "subtitles.projectminecraft.mountain.roar",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/roar1"
+      },
+      {
+        "name": "projectminecraft:mountain/roar2"
+      }
+    ]
+  },
+  "mountain.slam": {
+    "subtitle": "subtitles.projectminecraft.mountain.slam",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/slam1"
+      },
+      {
+        "name": "projectminecraft:mountain/slam2"
+      }
+    ]
+  },
+  "mountain.vomit": {
+    "subtitle": "subtitles.projectminecraft.mountain.vomit",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/vomit1"
+      }
+    ]
+  },
+  "mountain.grow": {
+    "subtitle": "subtitles.projectminecraft.mountain.grow",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/grow1"
+      }
+    ]
+  },
+  "mountain.shrink": {
+    "subtitle": "subtitles.projectminecraft.mountain.shrink",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/shrink1"
+      }
+    ]
+  },
+  "mountain.collapse": {
+    "subtitle": "subtitles.projectminecraft.mountain.collapse",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/collapse1"
+      }
+    ]
+  },
+  "mountain.eat": {
+    "subtitle": "subtitles.projectminecraft.mountain.eat",
+    "sounds": [
+      {
+        "name": "projectminecraft:mountain/eat1"
+      },
+      {
+        "name": "projectminecraft:mountain/eat2"
+      }
+    ]
+  },
+  "smile.chomp": {
+    "subtitle": "subtitles.projectminecraft.smile.chomp",
+    "sounds": [
+      {
+        "name": "projectminecraft:smile/chomp1"
+      },
+      {
+        "name": "projectminecraft:smile/chomp2"
+      },
+      {
+        "name": "projectminecraft:smile/chomp3"
+      }
+    ]
+  },
+  "smile.slam": {
+    "subtitle": "subtitles.projectminecraft.smile.slam",
+    "sounds": [
+      {
+        "name": "projectminecraft:smile/slam1"
+      }
+    ]
+  },
+  "smile.screech": {
+    "subtitle": "subtitles.projectminecraft.smile.screech",
+    "sounds": [
+      {
+        "name": "projectminecraft:smile/screech1"
+      }
+    ]
+  },
+  "smile.vomit": {
+    "subtitle": "subtitles.projectminecraft.smile.vomit",
+    "sounds": [
+      {
+        "name": "projectminecraft:smile/vomit1"
+      }
+    ]
+  },
+  "smile.moan": {
+    "subtitle": "subtitles.projectminecraft.smile.moan",
+    "sounds": [
+      {
+        "name": "projectminecraft:smile/moan1"
+      },
+      {
+        "name": "projectminecraft:smile/moan2"
+      }
+    ]
+  },
+  "siltcurrent.call": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.call",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/call1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/call2"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/call3"
+      }
+    ]
+  },
+  "siltcurrent.swim": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.swim",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/swim1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/swim2"
+      }
+    ]
+  },
+  "siltcurrent.surface": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.surface",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/surface1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/surface2"
+      }
+    ]
+  },
+  "siltcurrent.dive": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.dive",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/dive1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/dive2"
+      }
+    ]
+  },
+  "siltcurrent.headbutt": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.headbutt",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/headbutt1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/headbutt2"
+      }
+    ]
+  },
+  "siltcurrent.pound": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.pound",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/pound1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/pound2"
+      }
+    ]
+  },
+  "siltcurrent.press": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.press",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/press1"
+      }
+    ]
+  },
+  "siltcurrent.sweep": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.sweep",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/sweep1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/sweep2"
+      }
+    ]
+  },
+  "siltcurrent.charge": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.charge",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/charge1"
+      }
+    ]
+  },
+  "siltcurrent.crash": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.crash",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/crash1"
+      }
+    ]
+  },
+  "siltcurrent.flood": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.flood",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/flood1"
+      }
+    ]
+  },
+  "siltcurrent.stagger": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.stagger",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/stagger1"
+      }
+    ]
+  },
+  "siltcurrent.wriggle": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.wriggle",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/wriggle1"
+      }
+    ]
+  },
+  "siltcurrent.tubes": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.tubes",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/tubes1"
+      }
+    ]
+  },
+  "siltcurrent.hurt": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.hurt",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/hurt1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/hurt2"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/hurt3"
+      }
+    ]
+  },
+  "siltcurrent.death": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.death",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/death1"
+      }
+    ]
+  },
+  "siltcurrent.flotsam": {
+    "subtitle": "subtitles.projectminecraft.siltcurrent.flotsam",
+    "sounds": [
+      {
+        "name": "projectminecraft:siltcurrent/flotsam1"
+      },
+      {
+        "name": "projectminecraft:siltcurrent/flotsam2"
+      }
+    ]
+  },
+  "blind_obsession.swing": {
+    "subtitle": "subtitles.projectminecraft.blind_obsession.swing",
+    "sounds": [
+      {
+        "name": "projectminecraft:blind_obsession/swing1"
+      },
+      {
+        "name": "projectminecraft:blind_obsession/swing2"
+      },
+      {
+        "name": "projectminecraft:blind_obsession/swing3"
+      }
+    ]
+  },
+  "blind_obsession.throw": {
+    "subtitle": "subtitles.projectminecraft.blind_obsession.throw",
+    "sounds": [
+      {
+        "name": "projectminecraft:blind_obsession/throw1"
+      },
+      {
+        "name": "projectminecraft:blind_obsession/throw2"
+      }
+    ]
+  },
+  "blind_obsession.hook": {
+    "subtitle": "subtitles.projectminecraft.blind_obsession.hook",
+    "sounds": [
+      {
+        "name": "projectminecraft:blind_obsession/hook1"
+      },
+      {
+        "name": "projectminecraft:blind_obsession/hook2"
+      }
+    ]
+  },
+  "blind_obsession.charge": {
+    "subtitle": "subtitles.projectminecraft.blind_obsession.charge",
+    "sounds": [
+      {
+        "name": "projectminecraft:blind_obsession/charge1"
+      }
+    ]
+  },
+  "blind_obsession.shatter": {
+    "subtitle": "subtitles.projectminecraft.blind_obsession.shatter",
+    "sounds": [
+      {
+        "name": "projectminecraft:blind_obsession/shatter1"
+      },
+      {
+        "name": "projectminecraft:blind_obsession/shatter2"
+      }
+    ]
+  },
+  "blind_obsession.grow": {
+    "subtitle": "subtitles.projectminecraft.blind_obsession.grow",
+    "sounds": [
+      {
+        "name": "projectminecraft:blind_obsession/grow1"
+      },
+      {
+        "name": "projectminecraft:blind_obsession/grow2"
+      }
+    ]
+  },
+  "blind_obsession.reso": {
+    "subtitle": "subtitles.projectminecraft.blind_obsession.reso",
+    "sounds": [
+      {
+        "name": "projectminecraft:blind_obsession/reso1"
+      }
+    ]
+  },
+  "old_faith.ring": {
+    "subtitle": "subtitles.projectminecraft.old_faith.ring",
+    "sounds": [
+      {
+        "name": "projectminecraft:old_faith/ring1"
+      },
+      {
+        "name": "projectminecraft:old_faith/ring2"
+      }
+    ]
+  },
+  "old_faith.start": {
+    "subtitle": "subtitles.projectminecraft.old_faith.start",
+    "sounds": [
+      {
+        "name": "projectminecraft:old_faith/start1"
+      }
+    ]
+  },
+  "old_faith.rattle": {
+    "subtitle": "subtitles.projectminecraft.old_faith.rattle",
+    "sounds": [
+      {
+        "name": "projectminecraft:old_faith/rattle1"
+      },
+      {
+        "name": "projectminecraft:old_faith/rattle2"
+      },
+      {
+        "name": "projectminecraft:old_faith/rattle3"
+      }
+    ]
+  },
+  "old_faith.success": {
+    "subtitle": "subtitles.projectminecraft.old_faith.success",
+    "sounds": [
+      {
+        "name": "projectminecraft:old_faith/success1"
+      }
+    ]
+  },
+  "old_faith.failure": {
+    "subtitle": "subtitles.projectminecraft.old_faith.failure",
+    "sounds": [
+      {
+        "name": "projectminecraft:old_faith/failure1"
+      }
+    ]
+  },
+  "backward_clock.wind": {
+    "subtitle": "subtitles.projectminecraft.backward_clock.wind",
+    "sounds": [
+      {
+        "name": "projectminecraft:backward_clock/wind1"
+      }
+    ]
+  },
+  "backward_clock.rewind": {
+    "subtitle": "subtitles.projectminecraft.backward_clock.rewind",
+    "sounds": [
+      {
+        "name": "projectminecraft:backward_clock/rewind1"
+      }
+    ]
+  },
+  "backward_clock.refuse": {
+    "subtitle": "subtitles.projectminecraft.backward_clock.refuse",
+    "sounds": [
+      {
+        "name": "projectminecraft:backward_clock/refuse1"
+      }
+    ]
   }
 }

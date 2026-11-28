@@ -1,0 +1,19 @@
+{
+  "abno": "scorched",
+  "beaten": false,
+  "color": "E85A2C",
+  "order": 0,
+  "result": "projectminecraft:fourth_match_cannon",
+  "observation": 4,
+  "pe": 200,
+  "inputs": [
+    {
+      "item": "projectminecraft:burnt_match",
+      "count": 6
+    },
+    {
+      "item": "projectminecraft:ashes_of_warmth",
+      "count": 2
+    }
+  ]
+}

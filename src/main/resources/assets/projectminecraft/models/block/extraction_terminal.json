@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "projectminecraft:block/extraction_terminal_front",
+    "side": "projectminecraft:block/extraction_terminal_side",
+    "top": "projectminecraft:block/extraction_terminal_top"
+  }
+}

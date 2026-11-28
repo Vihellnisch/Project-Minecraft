@@ -125,24 +125,7 @@ $root = Join-Path $Out "assets\projectminecraft\textures"
     "................"
 ), "o=0a0a0e W=eeeeee K=3a3a44 D=26262e P=bfe8ff")
 
-[Tex]::Ascii("$root\item\magic_bullet.png", @(
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "......oooooooooo",
-    "oooooBBBBrBBBBBo",
-    "oWWWWGGBooooooo.",
-    "oWWWWWGo........",
-    ".oWWWoGo........",
-    "..ooo.o.........",
-    "................",
-    "................",
-    "................",
-    "................"
-), "o=101018 B=1e2a4a W=5a3418 G=c8a050 r=4a8aff")
+# magic_bullet.png (the rifle) is drawn by tools/GenFreischutzTextures.java
 
 [Tex]::Ascii("$root\item\black_silence.png", @(
     "................",

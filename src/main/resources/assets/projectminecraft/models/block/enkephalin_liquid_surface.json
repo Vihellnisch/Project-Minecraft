@@ -1,0 +1,27 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "top": "projectminecraft:block/enkephalin_liquid_top",
+    "particle": "projectminecraft:block/enkephalin_liquid_top"
+  },
+  "elements": [
+    {
+      "from": [
+        0.02,
+        15.9,
+        0.02
+      ],
+      "to": [
+        15.98,
+        15.9,
+        15.98
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

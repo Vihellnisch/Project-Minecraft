@@ -32,6 +32,43 @@ public final class ModEntities {
             () -> EntityType.Builder.<com.slop.projectminecraft.boss.LimbusBus>of(com.slop.projectminecraft.boss.LimbusBus::new, MobCategory.MISC).sized(3.2f, 4.0f)
                     .clientTrackingRange(16).updateInterval(1).noSave().noSummon().build("limbus_bus"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.Freischutz>> FREISCHUTZ = ENTITIES.register("freischutz",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.Freischutz::new, MobCategory.MISC).sized(0.8f, 2.9f).eyeHeight(2.45f)
+                    .clientTrackingRange(10).fireImmune().build("freischutz"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.Fluchschutze>> FLUCHSCHUTZE = ENTITIES.register("fluchschutze",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.Fluchschutze::new, MobCategory.MONSTER).sized(0.8f, 2.85f).eyeHeight(2.45f)
+                    .clientTrackingRange(12).fireImmune().build("fluchschutze"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.GCorpSoldier>> GCORP_SOLDIER = ENTITIES.register("gcorp_soldier",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.GCorpSoldier::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.62f)
+                    .clientTrackingRange(10).build("gcorp_soldier"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.siltcurrent.Siltcurrent>> SILTCURRENT = ENTITIES.register("siltcurrent",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.siltcurrent.Siltcurrent::new, MobCategory.MISC).sized(8.0f, 8.0f).eyeHeight(5.0f)
+                    .clientTrackingRange(12).build("siltcurrent"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.siltcurrent.Flotsam>> SILT_FLOTSAM = ENTITIES.register("siltcurrent_flotsam",
+            () -> EntityType.Builder.<com.slop.projectminecraft.abno.siltcurrent.Flotsam>of(com.slop.projectminecraft.abno.siltcurrent.Flotsam::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(1.8f, 1.4f).clientTrackingRange(10).build("siltcurrent_flotsam"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.siltcurrent.AnchorHook>> ANCHOR_HOOK = ENTITIES.register("anchor_hook",
+            () -> EntityType.Builder.<com.slop.projectminecraft.abno.siltcurrent.AnchorHook>of(com.slop.projectminecraft.abno.siltcurrent.AnchorHook::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.7f, 0.7f).clientTrackingRange(8).updateInterval(1).build("anchor_hook"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.mountain.Remains>> REMAINS = ENTITIES.register("remains",
+            () -> EntityType.Builder.<com.slop.projectminecraft.abno.mountain.Remains>of(com.slop.projectminecraft.abno.mountain.Remains::new, MobCategory.MISC).sized(0.9f, 0.35f)
+                    .clientTrackingRange(8).build("remains"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.mountain.Mountain>> MOUNTAIN = ENTITIES.register("mountain",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.mountain.Mountain::new, MobCategory.MISC).sized(2.8f, 3.6f).eyeHeight(2.7f)
+                    .clientTrackingRange(10).build("mountain"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.scorched.ScorchedGirl>> SCORCHED_GIRL = ENTITIES.register("scorched_girl",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.scorched.ScorchedGirl::new, MobCategory.MISC).sized(0.7f, 1.45f).eyeHeight(1.15f)
+                    .clientTrackingRange(10).fireImmune().build("scorched_girl"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.onesin.OneSin>> ONE_SIN = ENTITIES.register("one_sin",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.onesin.OneSin::new, MobCategory.MISC).sized(1.4f, 3.3f).eyeHeight(2.3f)
+                    .clientTrackingRange(10).build("one_sin"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.dreaming.DreamingCurrent>> DREAMING_CURRENT = ENTITIES.register("dreaming_current",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.dreaming.DreamingCurrent::new, MobCategory.MISC).sized(2.4f, 4.9f).eyeHeight(3.9f)
+                    .clientTrackingRange(10).build("dreaming_current"));
+
     static {
         for (String id : new String[]{"roland", "roland_kin"}) ENTITIES.addAlias(ResourceLocation.fromNamespaceAndPath("effectslop", id), ProjectMinecraft.id(id));
     }
@@ -41,5 +78,13 @@ public final class ModEntities {
         event.put(ROLAND_KIN.get(), RolandKin.createAttributes().build());
         event.put(CLAW.get(), com.slop.projectminecraft.boss.Claw.createAttributes().build());
         event.put(VERGILIUS.get(), com.slop.projectminecraft.boss.Vergilius.createAttributes().build());
+        event.put(FREISCHUTZ.get(), com.slop.projectminecraft.abno.Freischutz.createAttributes().build());
+        event.put(FLUCHSCHUTZE.get(), com.slop.projectminecraft.abno.Fluchschutze.createAttributes().build());
+        event.put(GCORP_SOLDIER.get(), com.slop.projectminecraft.abno.GCorpSoldier.createAttributes().build());
+        event.put(DREAMING_CURRENT.get(), com.slop.projectminecraft.abno.dreaming.DreamingCurrent.createAttributes().build());
+        event.put(ONE_SIN.get(), com.slop.projectminecraft.abno.onesin.OneSin.createAttributes().build());
+        event.put(SCORCHED_GIRL.get(), com.slop.projectminecraft.abno.scorched.ScorchedGirl.createAttributes().build());
+        event.put(MOUNTAIN.get(), com.slop.projectminecraft.abno.mountain.Mountain.createAttributes().build());
+        event.put(SILTCURRENT.get(), com.slop.projectminecraft.abno.siltcurrent.Siltcurrent.createAttributes().build());
     }
 }

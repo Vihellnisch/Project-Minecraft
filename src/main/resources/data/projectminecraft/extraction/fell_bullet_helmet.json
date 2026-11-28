@@ -1,0 +1,18 @@
+{
+  "abno": "fluchschutze",
+  "order": 1,
+  "result": "projectminecraft:fell_bullet_helmet",
+  "inputs": [
+    {
+      "item": "projectminecraft:crimson_flame_wisp",
+      "count": 2
+    },
+    {
+      "item": "projectminecraft:scorched_uniform_scrap",
+      "count": 2
+    }
+  ],
+  "pe": 250,
+  "beaten": true,
+  "color": "E03028"
+}

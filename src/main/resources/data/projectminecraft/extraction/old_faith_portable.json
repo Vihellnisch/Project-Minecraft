@@ -1,0 +1,26 @@
+{
+  "abno": "old_faith",
+  "uses": 5,
+  "color": "E8C04A",
+  "order": 0,
+  "result": "projectminecraft:old_faith_and_promise_portable",
+  "pe": 300,
+  "inputs": [
+    {
+      "item": "minecraft:lapis_block",
+      "count": 2
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 6
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 4
+    },
+    {
+      "item": "minecraft:lead",
+      "count": 1
+    }
+  ]
+}

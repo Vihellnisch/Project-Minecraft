@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/backward_clock"
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/backward_clock"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/backward_clock"
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/backward_clock"
+    }
+  }
+}

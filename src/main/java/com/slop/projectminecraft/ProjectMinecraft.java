@@ -22,11 +22,43 @@ public class ProjectMinecraft {
 
     public ProjectMinecraft(IEventBus modBus, ModContainer container) {
         ModSounds.SOUNDS.register(modBus);
+        com.slop.projectminecraft.ruins.LCorpBlocks.BLOCKS.register(modBus);
+        com.slop.projectminecraft.abno.AbnoBlockEntities.TYPES.register(modBus);
+        com.slop.projectminecraft.abno.AbnoItems.init(modBus);
+        com.slop.projectminecraft.abno.FellItems.init();
+        com.slop.projectminecraft.abno.dreaming.DreamingItems.init();
+        com.slop.projectminecraft.abno.dreaming.DreamingBlocks.init();
+        com.slop.projectminecraft.abno.onesin.OneSinItems.init();
+        com.slop.projectminecraft.abno.onesin.OneSinBlocks.init();
+        com.slop.projectminecraft.abno.scorched.ScorchedItems.init();
+        com.slop.projectminecraft.abno.mountain.MountainItems.init();
+        com.slop.projectminecraft.abno.siltcurrent.SiltItems.init();
+        com.slop.projectminecraft.abno.tools.OldFaith.init();
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.abno.ServerReset::onStopped);
+        com.slop.projectminecraft.abno.tools.BackwardClock.init();
+        NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.abno.mountain.MountainProfile::onDeath);
+        NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.abno.mountain.MountainProfile::onSpawn);
+        com.slop.projectminecraft.abno.FellGear.init();
+        com.slop.projectminecraft.abno.GiftSlots.init();
         ModItems.ITEMS.register(modBus);
+        com.slop.projectminecraft.ruins.LCorpRuins.TYPES.register(modBus);
+        com.slop.projectminecraft.ruins.LCorpRuins.PIECES.register(modBus);
+        com.slop.projectminecraft.warzone.WarzoneBlocks.BLOCKS.register(modBus);
+        com.slop.projectminecraft.warzone.WarzoneBlocks.BLOCK_ENTITIES.register(modBus);
+        com.slop.projectminecraft.warzone.SmokeWarFront.TYPES.register(modBus);
+        com.slop.projectminecraft.warzone.SmokeWarFront.PIECES.register(modBus);
+        com.slop.projectminecraft.siltcurrent.SiltBlocks.BLOCKS.register(modBus);
+        com.slop.projectminecraft.siltcurrent.SiltBlocks.BLOCK_ENTITIES.register(modBus);
+        com.slop.projectminecraft.abno.siltcurrent.SiltEffects.EFFECTS.register(modBus);
+        com.slop.projectminecraft.siltcurrent.SiltReef.TYPES.register(modBus);
+        com.slop.projectminecraft.siltcurrent.SiltReef.PIECES.register(modBus);
         ModEntities.ENTITIES.register(modBus);
+        com.slop.projectminecraft.registry.ModParticles.PARTICLES.register(modBus);
+        com.slop.projectminecraft.abno.DarkFlame.EFFECTS.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
         ModTabs.TABS.register(modBus);
         com.slop.projectminecraft.arsenal.EyeSlot.ATTACHMENTS.register(modBus);
+        com.slop.projectminecraft.abno.MouthSlot.ATTACHMENTS.register(modBus);
         modBus.addListener(ModEntities::onAttributes);
         modBus.addListener(Network::register);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> {
@@ -50,6 +82,22 @@ public class ProjectMinecraft {
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.arsenal.EyeSlot.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.arsenal.GladiusServer.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.command.ProjectMinecraftCommand.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.Enkephalin.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.ExtractionRecipes.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.FellGear.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.GiftSlots.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.MouthSlot.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.AbnoGear.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.RifleSling.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.DarkFlame.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.Fragile.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.FreischutzFight.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.FellFight.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.Bleed.class);
+        NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.abno.MagicBulletRifle::onAttributes);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.warzone.WarzoneServer.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.siltcurrent.SiltServer.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.siltcurrent.SiltEffects.class);
     }
 
     public static ResourceLocation id(String path) {

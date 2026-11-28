@@ -1,0 +1,18 @@
+{
+  "abno": "siltcurrent",
+  "beaten": true,
+  "color": "3CFFEE",
+  "order": 4,
+  "result": "projectminecraft:blind_obsession_gift",
+  "pe": 300,
+  "inputs": [
+    {
+      "item": "projectminecraft:abyssal_tube",
+      "count": 2
+    },
+    {
+      "item": "projectminecraft:fluorescent_shards",
+      "count": 6
+    }
+  ]
+}

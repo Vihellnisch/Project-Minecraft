@@ -1,0 +1,18 @@
+{
+  "abno": "siltcurrent",
+  "beaten": true,
+  "color": "3CFFEE",
+  "order": 3,
+  "result": "projectminecraft:blind_obsession_cap",
+  "pe": 150,
+  "inputs": [
+    {
+      "item": "projectminecraft:siltcurrent_scale",
+      "count": 3
+    },
+    {
+      "item": "projectminecraft:fluorescent_shards",
+      "count": 1
+    }
+  ]
+}

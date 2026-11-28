@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/old_faith_and_promise"
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/old_faith_and_promise"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/old_faith_and_promise"
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/old_faith_and_promise"
+    }
+  }
+}

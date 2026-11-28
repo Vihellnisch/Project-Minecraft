@@ -26,4 +26,37 @@ public final class ModTabs {
                 }
             })
             .build());
+
+    /** The L Corp ruins' blocks, in a tab of their own. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LCORP = TABS.register("lcorp", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.projectminecraft.lcorp"))
+            .withTabsBefore(MAIN.getKey())
+            .icon(() -> new ItemStack(com.slop.projectminecraft.ruins.LCorpBlocks.TANK_GLASS.get()))
+            .displayItems((params, out) -> {
+                for (var b : com.slop.projectminecraft.ruins.LCorpBlocks.ALL) out.accept(b.get());
+                for (var b : com.slop.projectminecraft.warzone.WarzoneBlocks.ALL) out.accept(b.get());
+                for (var b : com.slop.projectminecraft.siltcurrent.SiltBlocks.ALL) out.accept(b.get());
+                out.accept(com.slop.projectminecraft.ruins.LCorpBlocks.CONTAINMENT_DOOR.get());
+                // Der Freischütz
+                out.accept(ModItems.MAGIC_BULLET.get());
+                for (var i : com.slop.projectminecraft.abno.AbnoItems.ALL) out.accept(i.get());
+                // Der Fluchschütze
+                for (var i : com.slop.projectminecraft.abno.FellItems.ALL) out.accept(i.get());
+                for (var i : com.slop.projectminecraft.abno.dreaming.DreamingItems.CANDY) out.accept(i.get());
+                for (var i : com.slop.projectminecraft.abno.dreaming.DreamingItems.GEAR) out.accept(i.get());
+                out.accept(com.slop.projectminecraft.abno.dreaming.DreamingBlocks.DISPLAY.get());
+                for (var i : com.slop.projectminecraft.abno.onesin.OneSinItems.GEAR) out.accept(i.get());
+                out.accept(com.slop.projectminecraft.abno.onesin.OneSinBlocks.DISPLAY.get());
+                for (var i : com.slop.projectminecraft.abno.scorched.ScorchedItems.GEAR) out.accept(i.get());
+                out.accept(com.slop.projectminecraft.abno.scorched.ScorchedItems.DISPLAY.get());
+                for (var i : com.slop.projectminecraft.abno.mountain.MountainItems.GEAR) out.accept(i.get());
+                out.accept(com.slop.projectminecraft.abno.mountain.MountainItems.DISPLAY.get());
+                for (var i : com.slop.projectminecraft.abno.siltcurrent.SiltItems.GEAR) out.accept(i.get());
+                out.accept(com.slop.projectminecraft.abno.siltcurrent.SiltItems.DISPLAY.get());
+                out.accept(com.slop.projectminecraft.abno.tools.OldFaith.BLOCK.get());
+                out.accept(com.slop.projectminecraft.abno.tools.OldFaith.PORTABLE.get());
+                out.accept(com.slop.projectminecraft.abno.tools.BackwardClock.BLOCK.get());
+                out.accept(com.slop.projectminecraft.abno.tools.BackwardClock.PORTABLE.get());
+            })
+            .build());
 }

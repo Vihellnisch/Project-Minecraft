@@ -72,6 +72,200 @@ public final class Config {
             .comment("How far from where the hitlist is first opened the trail starts (blocks).")
             .defineInRange("trailDistance", 600, 64, 5000);
     static { C.pop(); }
+    static { C.push("abnormalities"); }
+    public static final ModConfigSpec.IntValue PE_CAPACITY = C
+            .comment("How much Enkephalin (PE) the world's tanks hold (one amount for the whole world).")
+            .defineInRange("enkephalinCapacity", 2000, 100, 1000000);
+    public static final ModConfigSpec.IntValue REFORM_DAYS = C
+            .comment("In-game days before a suppressed abnormality's egg reforms and it stands in its unit again.")
+            .defineInRange("reformDays", 3, 0, 100);
+    public static final ModConfigSpec.IntValue WORK_PE = C
+            .comment("Enkephalin (PE) each well-done box of a work puts in the tanks (a work has 15 boxes).")
+            .defineInRange("workPe", 2, 0, 1000);
+    public static final ModConfigSpec.IntValue GIFT_SLOTS = C
+            .comment("How many abnormality gifts (the Darkflame Pipe, the Pendant of Nostalgia, the Torn Bandolier...) a player can wear at once. Only one gift on each part of the body (mouth, neck, chest...).")
+            .defineInRange("giftSlots", 2, 0, 4);
+    public static final ModConfigSpec.IntValue EXTRACTION_SECONDS = C
+            .comment("Seconds the Extraction machine runs once its PE is pumped in, before the E.G.O can be taken out.")
+            .defineInRange("extractionSeconds", 20, 1, 600);
+    public static final ModConfigSpec.DoubleValue SHOT_DAMAGE = C
+            .comment("Damage of Der Freischütz's shot across the ruin when his Qliphoth counter reaches 0.")
+            .defineInRange("meltdownShotDamage", 12.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue REQUEST_DAMAGE = C
+            .comment("Damage of the bullet Der Freischütz fires for a Request (everything on its line, the one who asked excepted).")
+            .defineInRange("requestDamage", 16.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue DREAM_DASH_DAMAGE = C
+            .comment("The Dreaming Current's breach: damage of his charge down a lane (once to each thing in his way).")
+            .defineInRange("dreamDashDamage", 24.0, 0.0, 1000.0);
+    public static final ModConfigSpec.IntValue DREAM_BREACH_SECONDS = C
+            .comment("The Dreaming Current's breach: seconds before he swims back to his unit by himself if nobody suppresses him. 0: never (the Rainbow Sea keeps spreading until he's suppressed).")
+            .defineInRange("dreamBreachSeconds", 0, 0, 36000);
+    public static final ModConfigSpec.DoubleValue DREAM_HEALTH = C
+            .comment("The Dreaming Current's health while breached (a WAW: tough).")
+            .defineInRange("dreamHealth", 600.0, 1.0, 100000.0);
+    public static final ModConfigSpec.DoubleValue DREAM_HIT_CAP = C
+            .comment("The most damage one hit can do to The Dreaming Current (after his resistances and the Delay's double), so no single blow or ability deletes him.")
+            .defineInRange("dreamHitCap", 30.0, 1.0, 100000.0);
+    public static final ModConfigSpec.IntValue DREAM_SUPPRESS_PE = C
+            .comment("Enkephalin (PE) paid into the tanks for suppressing The Dreaming Current (a WAW: twice Der Freischütz's 200).")
+            .defineInRange("dreamSuppressPe", 400, 0, 1000000);
+    public static final ModConfigSpec.DoubleValue SCORCHED_BLAST_DAMAGE = C
+            .comment("Scorched Girl's breach: damage of her explosion (Red) to everything in its reach, other loose abnormalities included.")
+            .defineInRange("scorchedBlastDamage", 24.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue SCORCHED_BLAST_RADIUS = C
+            .comment("Scorched Girl's breach: how far her explosion reaches (blocks). She stops and ignites about 6 blocks from the one she marked.")
+            .defineInRange("scorchedBlastRadius", 6.0, 1.0, 32.0);
+    public static final ModConfigSpec.DoubleValue SCORCHED_HEALTH = C
+            .comment("Scorched Girl's health while breached (a TETH: frail; magic and armour-piercing hurt her double, plain blows half).")
+            .defineInRange("scorchedHealth", 60.0, 1.0, 100000.0);
+    public static final ModConfigSpec.IntValue SCORCHED_SUPPRESS_PE = C
+            .comment("Enkephalin (PE) paid into the tanks for suppressing Scorched Girl before she explodes (a TETH: half Der Freischütz's 200).")
+            .defineInRange("scorchedSuppressPe", 100, 0, 1000000);
+    public static final ModConfigSpec.DoubleValue MOUNTAIN_HEALTH = C
+            .comment("The Mountain of Smiling Bodies' health while breached at one ball; two balls have twice this, three four times (at most 1024, Minecraft's limit). Hurt under the level below's, it loses a ball.")
+            .defineInRange("mountainHealth", 300.0, 1.0, 100000.0);
+    public static final ModConfigSpec.DoubleValue MOUNTAIN_HIT_CAP = C
+            .comment("The most damage one hit can do to the Mountain of Smiling Bodies (after its resistances).")
+            .defineInRange("mountainHitCap", 40.0, 1.0, 100000.0);
+    public static final ModConfigSpec.DoubleValue MOUNTAIN_BITE = C
+            .comment("The Mountain's bite at one ball (Red), in front of it. What it kills, it eats.")
+            .defineInRange("mountainBite", 8.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue MOUNTAIN_ROAR = C
+            .comment("The Mountain's roar at two balls (Black): everyone it can see within 14 blocks.")
+            .defineInRange("mountainRoar", 10.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue MOUNTAIN_SLAM = C
+            .comment("The Mountain's slams at three balls (Black): the front slam ahead of it, the tail slam behind it. What they kill, it eats.")
+            .defineInRange("mountainSlam", 10.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue MOUNTAIN_VOMIT = C
+            .comment("The Mountain's acid vomit at three balls (Black, 30% of its attacks): the whole of it to someone standing in it, in a narrow line ahead; it slows and poisons.")
+            .defineInRange("mountainVomit", 30.0, 0.0, 1000.0);
+    public static final ModConfigSpec.IntValue MOUNTAIN_SUPPRESS_PE = C
+            .comment("Enkephalin (PE) paid into the tanks for suppressing the Mountain of Smiling Bodies (an ALEPH).")
+            .defineInRange("mountainSuppressPe", 600, 0, 1000000);
+    static { C.pop(); }
+
+    static { C.push("suppression"); }
+    public static final ModConfigSpec.DoubleValue FIGHT_STAGGER = C
+            .comment("Suppressing Der Freischütz: damage that fills his stagger bar (a full bar costs him one of his 7 segments).")
+            .defineInRange("staggerDamage", 60.0, 1.0, 10000.0);
+    public static final ModConfigSpec.IntValue FIGHT_WINDOW = C
+            .comment("Seconds he lowers the rifle after each bullet: find him (after each stagger he is somewhere else in the ruin) and hit him.")
+            .defineInRange("searchSeconds", 10, 1, 60);
+    public static final ModConfigSpec.DoubleValue FIGHT_DAMAGE = C
+            .comment("Damage of his bullets in the fight (the Inevitable and Silent ones do part of it).")
+            .defineInRange("bulletDamage", 8.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue FIGHT_SEVENTH = C
+            .comment("Damage of his Seventh Bullet, which comes down on one of the fighters.")
+            .defineInRange("seventhBulletDamage", 6.0, 0.0, 1000.0);
+    public static final ModConfigSpec.IntValue FIGHT_BURN = C
+            .comment("Seconds his bullets' Dark Flame burns (bullet n burns n a second).")
+            .defineInRange("burnSeconds", 2, 0, 60);
+    public static final ModConfigSpec.IntValue FIGHT_SEVENTH_BURN = C
+            .comment("Seconds his Seventh Bullet's Dark Flame 7 burns. With the defaults it takes most of a full-health player's life, but not all.")
+            .defineInRange("seventhBurnSeconds", 1, 0, 60);
+    public static final ModConfigSpec.IntValue FIGHT_PE = C
+            .comment("Enkephalin (PE) paid into the tanks when he's beaten.")
+            .defineInRange("rewardPe", 200, 0, 1000000);
+    static { C.pop(); }
+
+    static { C.push("magic_bullet"); }
+    public static final ModConfigSpec.DoubleValue DF_DAMAGE = C
+            .comment("Dark Flame burn: damage each second for every level (Dark Flame 5 burns 5x this a second).")
+            .defineInRange("darkFlameDamagePerLevel", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.IntValue DF_SECONDS = C
+            .comment("How long the rifle's Dark Flame burns (seconds).")
+            .defineInRange("darkFlameSeconds", 4, 1, 120);
+    public static final ModConfigSpec.DoubleValue RIFLE_MELEE = C
+            .comment("Damage of the butt-stroke (left-click).")
+            .defineInRange("meleeDamage", 7.0, 0.0, 1000.0);
+    public static final ModConfigSpec.IntValue RIFLE_MELEE_CAP = C
+            .comment("The highest Dark Flame level butt-strokes stack up to.")
+            .defineInRange("meleeBurnCap", 3, 1, 7);
+    public static final ModConfigSpec.DoubleValue RIFLE_SHOT = C
+            .comment("Damage of the plain shot (right-click let go before the charge).")
+            .defineInRange("shotDamage", 7.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue RIFLE_BULLET = C
+            .comment("Damage of a charged Magic Bullet: this, plus bulletDamagePerLevel for each bullet number.")
+            .defineInRange("bulletDamage", 8.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue RIFLE_BULLET_STEP = C
+            .comment("Extra damage for each bullet number (bullet 5 does bulletDamage + 5x this).")
+            .defineInRange("bulletDamagePerLevel", 1.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue RIFLE_SEVENTH = C
+            .comment("Damage of the seventh bullet when it turns back on you.")
+            .defineInRange("seventhDamage", 10.0, 0.0, 1000.0);
+    public static final ModConfigSpec.IntValue RIFLE_SEVENTH_BURN = C
+            .comment("Seconds the seventh bullet's Dark Flame 7 burns you.")
+            .defineInRange("seventhBurnSeconds", 1, 0, 60);
+    public static final ModConfigSpec.DoubleValue RIFLE_DRESSED = C
+            .comment("Extra damage for every shot while wearing his suit or his pipe.")
+            .defineInRange("dressedBonus", 3.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue RIFLE_REQUEST = C
+            .comment("Extra damage to your Requested Target.")
+            .defineInRange("requestBonus", 4.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue EGO_BULLET = C
+            .comment("Resonance: damage of each strike of an E.G.O bullet: this, plus egoDamagePerLevel for each bullet number.")
+            .defineInRange("egoDamage", 12.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue EGO_BULLET_STEP = C
+            .comment("Resonance: extra damage for each bullet number.")
+            .defineInRange("egoDamagePerLevel", 2.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue EGO_SEVENTH = C
+            .comment("Resonance: damage of each of the E.G.O seventh's seven strikes.")
+            .defineInRange("egoSeventhDamage", 26.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue EGO_RETURN = C
+            .comment("Resonance: damage when the E.G.O seventh comes back to you.")
+            .defineInRange("egoReturnDamage", 4.0, 0.0, 1000.0);
+    public static final ModConfigSpec.IntValue EGO_RETURN_SECONDS = C
+            .comment("Resonance: how long the E.G.O seventh's Dark Flame 7 burns you (seconds).")
+            .defineInRange("egoReturnBurnSeconds", 2, 0, 60);
+    public static final ModConfigSpec.IntValue RIFLE_CHARGE = C
+            .comment("Ticks to hold right-click to charge a Magic Bullet (20 ticks = 1 second).")
+            .defineInRange("chargeTicks", 16, 5, 200);
+    public static final ModConfigSpec.IntValue RIFLE_SHOT_CD = C
+            .comment("Cooldown after a plain shot (ticks).")
+            .defineInRange("shotCooldown", 8, 0, 1200);
+    public static final ModConfigSpec.IntValue RIFLE_BULLET_CD = C
+            .comment("Cooldown after a charged bullet (ticks).")
+            .defineInRange("bulletCooldown", 12, 0, 1200);
+    public static final ModConfigSpec.IntValue RIFLE_SEVENTH_CD = C
+            .comment("Cooldown after the seventh bullet (ticks).")
+            .defineInRange("seventhCooldown", 40, 0, 1200);
+    public static final ModConfigSpec.IntValue EGO_CD = C
+            .comment("Resonance: cooldown after an E.G.O bullet (ticks; the seventh waits out its cinematic).")
+            .defineInRange("egoCooldown", 16, 0, 1200);
+    static { C.pop(); }
+
+    static { C.push("fell_bullet"); }
+    public static final ModConfigSpec.DoubleValue FELL_DAMAGE = C
+            .comment("Der Fluchschütze: multiplier on all his shots' damage.")
+            .defineInRange("fellDamageScale", 1.0, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue FELL_CLASH = C
+            .comment("Damage you must deal him while he aims a heavy shot to win the clash (paralyse him, or cost him a Targeting Setting).")
+            .defineInRange("fellClash", 25.0, 1.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue FELL_READJUST = C
+            .comment("Target Readjustment Fire: the share of its target's max health it takes if it lands unbroken (0.8 = 80%).")
+            .defineInRange("fellReadjust", 0.8, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue FELL_SHIELD = C
+            .comment("The shield he raises in his second phase (and again after each stagger).")
+            .defineInRange("fellShield", 300.0, 0.0, 10000.0);
+    public static final ModConfigSpec.DoubleValue SILT_HEALTH = C
+            .comment("The Dream-Devouring Siltcurrent's health (at most 1024, Minecraft's limit).")
+            .defineInRange("siltHealth", 800.0, 1.0, 1024.0);
+    public static final ModConfigSpec.DoubleValue SILT_DAMAGE = C
+            .comment("A multiplier on the damage of all the Siltcurrent's blows.")
+            .defineInRange("siltDamage", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.IntValue SILT_RESPAWN_DAYS = C
+            .comment("In-game days before the Siltcurrent hatches from its egg again after it's beaten.")
+            .defineInRange("siltRespawnDays", 3, 0, 100);
+    public static final ModConfigSpec.IntValue FELL_RESPAWN_DAYS = C
+            .comment("In-game days before he stands on his mound again after he's beaten.")
+            .defineInRange("fellRespawnDays", 3, 0, 100);
+    public static final ModConfigSpec.DoubleValue FELL_RIFLE_DAMAGE = C
+            .comment("The Fell Bullet rifle (his E.G.O): a shot's damage up close (it falls to about half at 40 blocks; Torn Memory adds to it).")
+            .defineInRange("fellRifleDamage", 9.0, 0.0, 1000.0);
+    public static final ModConfigSpec.BooleanValue FELL_RIFLE_ALLIES = C
+            .comment("The Fell Bullet rifle: at 7 Torn Memory, its Fell Bullet aims at your own pets and allies first, and killing one gives the Fell Bullet buff (canon, and dark). False: allies are never its target.")
+            .define("fellRifleAllies", true);
+    static { C.pop(); }
     public static final ModConfigSpec COMMON_SPEC = C.build();
 
     // ---------------- CLIENT (visuals) ----------------

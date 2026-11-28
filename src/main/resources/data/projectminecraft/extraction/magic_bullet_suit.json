@@ -1,0 +1,11 @@
+{
+  "abno": "freischutz",
+  "order": 0,
+  "result": "projectminecraft:magic_bullet_suit",
+  "inputs": [
+    { "item": "projectminecraft:magic_bullet_shell", "count": 3 }
+  ],
+  "pe": 250,
+  "observation": 4,
+  "color": "4FA8FF"
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "projectminecraft:block/war_sandbag_slab"
+    },
+    "type=top": {
+      "model": "projectminecraft:block/war_sandbag_slab_top"
+    },
+    "type=double": {
+      "model": "projectminecraft:block/war_sandbag"
+    }
+  }
+}

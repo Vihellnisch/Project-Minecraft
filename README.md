@@ -1,6 +1,8 @@
 # Project Minecraft (NeoForge 1.21.1)
 
-Project Moon in Minecraft: Roland's gloves and Furioso, three E.G.O weapons from Limbus Company, and the Black Silence's reception in the Library from Library of Ruina. Everything is in the Project Minecraft creative tab.
+Project Moon in Minecraft: Roland's gloves and Furioso, three E.G.O weapons from Limbus Company, the Black Silence's reception in the Library from Library of Ruina, and the L Corp ruins, where Lobotomy Corporation's abnormalities are still contained. Everything is in the Project Minecraft creative tab.
+
+> **Unofficial fan mod, free and non-commercial. Not affiliated with or endorsed by Project Moon. Lobotomy Corporation, Library of Ruina, Limbus Company and their characters belong to Project Moon; no art, sound or other files from their games are included (everything here is made for this mod).**
 
 These used to be part of [Random Slop](https://github.com/Vihellnisch/Effect-Slop). Items from old worlds carry over: the old `effectslop:` ids are aliased to `projectminecraft:`.
 
@@ -67,6 +69,98 @@ The Limbus bus is modelled after the game's own story art of it. Vergilius's ski
 
 E.G.O skills open with a Limbus-style cut-in in the sin's colour. Coins flip above your head; heads add power.
 
+## The L Corp Ruins
+
+A buried Lobotomy Corporation branch, found underground across the world (`/locate structure projectminecraft:lcorp_ruins`). Its units still hold their abnormalities.
+
+- **Work consoles:** one outside each unit. Pick a work (Instinct, Insight, Attachment, Repression) and stay by the console while its boxes fill: each abnormality has its own rates, and a failed box hurts. Works raise the abnormality's **observation level** (shared by everyone in the world) and fill the tanks with **Enkephalin** (PE). Each has a **Qliphoth counter**: bad results lower it, and at 0 it breaches.
+- **The tank** in the main room shows the world's PE. **Extraction:** E.G.O gear and weapons are made in the Extraction machine (load the materials, pump the PE, wait); display figures, eggs and the tools' portable copies at the Extraction terminal facing the tank. Each needs observation, or the abnormality beaten, or a tool used enough.
+- Each unit's door has a lever beside it.
+
+## Der Freischütz (F-01-69, HE)
+
+The sealed unit holds a hunter who always hits what he aims at.
+
+- **Work** with him as with the others. **Request** at his console: pay PE, look through his scope and name a target, and his bullet comes out of a circle and pierces it. Every 7th Request goes where he pleases (and costs a Qliphoth point); a player's first 7th earns his pipe.
+- **Suppression** (the console's Suppress): the doors lock and the lamps go blue while he fires his eight bullets in turn across the ruin, from inside magic circles. Hit him in his windows to fill his stagger bar; seven segments. Down to three, his Dark Flame burns everyone in the ruin. Beaten: his egg, PE and his materials; he stands again after a while.
+- **Gear:** the Magic Bullet rifle (butt-stroke, shots and charged Magic Bullets that set Dark Flame; the count goes 1 to 7, and the seventh is his), his suit, and his pipe as a gift. Suit, pipe and rifle together: his E.G.O.
+
+## Der Fluchschütze (Fell Bullet)
+
+His other self, out in the world: a lone figure on a mound in a blood-red war zone of smoke, trenches and fallen soldiers (`/locate structure projectminecraft:smoke_war_front`, or `/projectminecraft smokewar`).
+
+- **The fight:** he aims long shots you can see coming (a laser, then circles): step out of the line or into cover. Below three quarters he summons G Corp soldiers as his targets and raises a shield; break his targeting settings to stagger him. Beaten, he burns down into his egg and comes back days later.
+- **Gear:** the Fell Bullet rifle (aim, fire, build Torn Memory, then spend it all on the Fell Bullet, which spares no one), his scarf and greatcoat, the Torn Bandolier gift, and the Pendant of Nostalgia. Resonance: Torn Memory never fades, Summon Targets on B, and at 7 the Fell Bullet becomes Target Readjustment Fire.
+
+## The Dreaming Current (T-02-71, WAW)
+
+A Lobotomy Corporation abnormality contained in the L Corp ruins: a little shark the size of a great white, who sees the ocean only through candy.
+
+- **Work** at his console: Instinct, Insight (always fails), Attachment, Repression. Hold a candy during Attachment work (grape is his favourite). Qliphoth 2, lowered by Bad results, by finishing work on low health or hungry.
+- **Breach:** at Qliphoth 0 he swims out anywhere in the ruins, casting, then dashing in straight lines and leaving a rainbow sea that spreads until the facility drowns. Its pools drug you: slowed, hurt, and fed. Suppress him (600 HP; weak to melee and arrows, resists magic) for 400 PE and his drops.
+- **Extraction** (Candy Wrappers, Dream Bubbles, Bent Needles): Ecstasy at observation 4, the suit and trousers at 3, his display figure at 1 (the figure at the Extraction terminal facing the tank, the rest in the Extraction machine). The gift drops from Good work.
+- **Ecstasy:** his head worn as a gauntlet, spitting candy bubbles (6 shots, then a reload). Hits can leave Candy (your next hits do more). Every 5th bubble is a Grape, every 6th leaves a Rainbow Sea.
+- **Suit and trousers:** Seeing the Ocean. A blow that would leave you under 30% health makes it dream: 5 s of half damage and homing bubbles, then a crash.
+- **Gift:** a rainbow bubble at the mouth; no Nausea, slow saturation.
+- **Resonance** (all of it): 5% of bubbles curse what they hit and bless you; the ability key (B) dashes 5 blocks, hitting everyone in the way.
+
+## One Sin and Hundreds of Good Deeds (O-03-03, ZAYIN)
+
+The first abnormality of Lobotomy Corporation: a skull in a crown of thorns on a cross, floating in a chapel in the L Corp ruins. It never breaches.
+
+- **Work:** Attachment and Insight take best. Good work brings his benediction (bad effects lifted, a short Regeneration); a perfect work blesses everyone in the ruin. Now and then a choir chants Dies Irae.
+- **Confess:** while another abnormality is loose in the ruin, his works become Confess. One always succeeds and purges the breach.
+- **The level-3 sin:** a perfect Insight work, rarely, confesses something that should have stayed buried. The lights go out and you forget six levels.
+- **Extraction** (Spoken Sins, Thorns of the Crown): Penitence at observation 3, the suit and trousers at 2, his display figure at 1 (the figure at the Extraction terminal facing the tank, the rest in the Extraction machine). The gift drops from Good work.
+- **Penitence** (the mace, his cross and skull on a haft): mostly White blows that build Penitence. Right-click for Skullbuster, an overhead smash that spends it on healing you and your allies (Serious Skullbuster at 15+).
+- **Suit and trousers:** less White, Red and Black damage, more Pale; the coat sometimes heals you when hit.
+- **Gift:** the Crown of Thorns; slow healing, better work with him.
+- **Resonance** (all of it): Confession on B (three hearts for full Penitence and cleansed allies), Serious Skullbuster ends in a great white flash, and whoever strikes you is marked a Sinner.
+
+## Scorched Girl (F-01-02, TETH)
+
+A girl burnt to charcoal, a lit match through her chest, hiding in the corner of unit 4 in the L Corp ruins (a new wing past unit 3; old ruins get it built on).
+
+- **Work:** Insight takes best, then Repression and Instinct; Attachment is worst and gets worse the better you know her. She cowers while you work; a failed box burns. Qliphoth 2: a Normal result lowers it half the time, a Bad one 70%. As it drops her scribbles grow wilder and her flame bigger.
+- **Breach:** she marks someone in the ruin (a burning match over their head, never someone at work) and walks slowly to them, crying. About 5 blocks away she ignites for 5 s, then explodes (24 Red in 6 blocks, other loose abnormalities included, no blocks broken). With no one to mark she explodes in the main room. She's frail: magic and armour-piercing hurt her double, plain blows half. Suppress her (60 HP) before she gets there for 100 PE and her drops. One Sin's Confess calms her.
+- **Extraction** (Burnt Matches, Ashes of Warmth): Fourth Match Flame at observation 4, the suit at 3, the trousers at 3, her display figure at 1 (the figure at the Extraction terminal facing the tank, the rest in the Extraction machine). The gift drops from Good work.
+- **Fourth Match Flame** (the LobCorp cannon, carried in both hands): one blazing match-shot down your aim (range 48) that bursts where it strikes: 16 Red to the target, 6 around it, all set alight. Reloads in 3 s.
+- **Suit and trousers:** an L Corp black suit and red tie under a burnt white jacket. Less Red, more Black and Pale; with the coat, fire hurts half as much.
+- **Gift:** a lit match held in the teeth; +2 hearts.
+- **Resonance** (all of it): Mark of the Match (what you hit takes +30% from you and bursts into fire if it dies marked), Warmth (no fire touches you, allies near you are warmed), and Strike the Match on B: the match drawn from the cannon as a burning blade for three strikes, after Limbus's 4th Match Flame: Yi Sang's thrust, Rodion's crescent, Ryōshū's calligraphy that ignites.
+
+## Mountain of Smiling Bodies (T-01-75, ALEPH)
+
+A ball of fused, smiling bodies curled up at the bottom of unit 5, an 8-deep pit past unit 4. The L Corp ruin's corridor is now 9 wide and 8 tall so the big abnormalities have room when they break out (ruins from before keep their old layout).
+
+- **Work:** only the experienced can work with it: under XP level 15 every box fails; 15+ 40%, 25+ 50%, 35+ 55%. Only Instinct and Repression; a failed box withers you. Qliphoth 2, lowered by a Bad result, by starting a work hurt, by a worker dying at its console, and by every 10 deaths in the ruin. At 1 it stirs and murmurs.
+- **Remains:** anything that dies in the ruin leaves a bloody heap on the floor for 5 minutes.
+- **Breach:** it grows its first ball and bursts out through the window, then hunts the remains and eats them; what it kills it eats on the spot. Every 3 it eats it grows a ball (healed, more health, slower), up to three. One ball bites; two roar at everything in sight; three slam ahead, slam their tail down behind, and 30% of the time climb into a tower and vomit acid (the tower and the tail need headroom). Hurt under the level below's health it loses a ball; at its last it collapses: 600 PE and its drops, and it reforms in its pit. At dawn it crawls home. Only its front ball can be hurt (plain blows +20%, magic and wither -20%). One Sin's Confess tears a ball off it and makes it take half again as much.
+- **Extraction** (Melted Faces, Sorrowful Smiles): Smile, the suit and the trousers at observation 4, its display figure at 1 (the figure at the Extraction terminal facing the tank, the rest in the Extraction machine). The gift drops from Good work at observation 3.
+- **Smile** (the LobCorp hammer, its head the Mountain's own, held like Penitence): a blow slows what it hits; its mouth opens through the swing. 30% of blows slam the ground: +8 Black to the target, 4 around it, everything near slowed. Each kill: half a heart and half a point of damage, up to 10 a day.
+- **Suit and trousers:** an L Corp black suit and red tie under a heavy black coat studded with faces. Black -80%, Red and White -50%. The coat eats the remains you walk over, healing 10% (and the Mountain can't have them).
+- **Gift:** a white melted face over one eye; +2 hearts and a little food now and then.
+- **Resonance** (all of it): every 3 corpses you consume (remains, and what Smile devours) you grow a stage, up to three, for the day: +2 hearts, +1.5 damage and +6% speed each, and more faces wake on the coat. Smile devours what it leaves under 15% health. Stage 2: Horrid Screech on B (heavy Black to everything in sight, slowed and weakened). Stage 3: use Smile for Putrid Vomit (a wide cone of bile and pools that burn). At stage 2 or 3 a lethal blow takes a stage instead, at half health.
+
+## Dream-Devouring Siltcurrent (T-02-21-06, WAW)
+
+A blind abyssal fish the size of a whale, a fan of fluorescent tubes in its back. No unit: it sleeps out at sea, under the arena of the **Siltcurrent Reef**, a small island of blue silt and reef stone rising out of ocean and deep ocean biomes (`/locate structure projectminecraft:siltcurrent_reef`, or `/projectminecraft siltreef` over open water). Near the reef the world turns abyssal: deep teal sky and fog, light coming down in slow shafts, silt and bubbles rising, far-off calls.
+
+- **The fight:** step into the arena and it surfaces, and opens with **Crashing Siltcurrent**: the arena floods, and without a way to breathe you run out of air, are slowed and Sink. It swims through the ground (only its tubes show, and only they can be hit) and surfaces to Headbutt, Pound, Press or Sweep; the Sweep throws up **Flotsam**, wreckage only a 12+ blow breaks. Break its tubes for **Expanding Oxygen**: everyone gets a Fluorescence Shard (breathing, crits). Every third surfacing it charges (**Blind Obsession**): put Flotsam in its way and it crashes; three crashes stagger it (it takes double), then it Wriggles, smashing all Flotsam. **Sinking** stacks to 5, then bursts. 800 health (config).
+- **Beaten:** it curls up into its egg on the arena and its drops burst out (Siltcurrent Scales, Fluorescent Shards, an Abyssal Tube now and then, always the first time); it hatches again after 3 days (config).
+- **Extraction** (beaten once): the anchor, suit, trousers, cap and gift in the Extraction machine; its display egg at the terminal.
+- **Blind Obsession** (Ishmael's anchor, about your height): a heavy swing that sweeps a wide arc; right-click **Anchor Throw**: it hooks a creature and drags it to you, or bites into a block and pulls you to it. Hits build **Charge**; at 10 you light up for 20 s (the anchor, the uniform's trim, the tubes) and your blows hit 30% harder and Sink.
+- **Uniform** (cap, coat, trousers): an admiral's jacket to the knee over a suit, fringed epaulettes, a peaked cap. Each piece: White -20%, Red -15%, Black -10%. **Abyssal Pressure** (coat): wet, you hit harder and move faster. **Born of the Deep** (coat and trousers): under water you breathe, see, swim and mine as on land.
+- **Gift** (back): six fluorescent tubes. You and your allies near you breathe under water; a blow of 6+ shatters a tube instead of hurting you, its shards cutting what's near (one grows back every 30 s); they light the dark round you.
+- **Resonance** (all of it, the anchor in hand): **Ishmael's E.G.O** on B: tubes grow out of every enemy near like an infection, then you haul the anchor back and swing it all round. Small things' tubes shatter on the swing; bigger ones' break under your blows (a quarter of their health). Heading for an enemy whose tubes are whole you're faster; broken, they're left as shattered stubs, the enemy turns Fragile and weak, you get Haste and Strength and 2 Charge. **Temeritous Voyage:** full Charge gives you and your allies near Haste, Strength and Fluorescence, and Sinking bursts near you heal allies a little.
+
+## Tool abnormalities
+
+Tools have no work console: they're used in place, in units 6 and 7 off the ruin's corridor (each with a lever by its door and an observation window). Portable copies come from the **Extraction terminal** once a tool has been used enough.
+
+- **Old Faith and Promise** (T-09-97, ZAYIN): a marble orb hanging on ropes, two jigsaw lizards clinging to it. Right-click it with a weapon, tool or armour piece to load it (right-click again takes it back), then shift-right-click to begin. It costs 3 levels (5 for every try after, 10 if an enchantment is already past its limit). Faith kept: the item comes back a tier higher (up to netherite) or with one enchantment a level higher, past the vanilla limit too. Betrayed: the item is gone. Odds 75%, 60%, 45%, 30%, 18%, then 10% for every further try (10% less past the limit); every success adds **Faith** to the item (shown in its tooltip). Portable copy: used 5 times, 300 PE.
+- **Backward Clock** (D-09-104, WAW): wind it to rewind every breach in the world at once (no reward). The portable copy also undoes a raid near it. Once a day; costs half your health, 5 levels and 2 minutes of **Rewound** (no natural regeneration). Portable copy: wound once, 500 PE.
+
 ## Black Silence and Furioso
 **Black Silence**: Roland's gloves from Library of Ruina, worn on both hands (black leather, the flat-lining pulse on the back). They go in the **Curios** hands slot (right-click to put them on), or in the offhand if Curios isn't installed.
 
@@ -109,5 +203,5 @@ Asset tools (`tools/`):
 - `tools/blockbench/furioso.bbmodel` + `python tools/bbmodel_to_furioso.py`: Furioso's keyframes.
 
 ## Credits
-Based on Project Moon's Library of Ruina and Limbus Company (fan work, not affiliated). Roland, Angelica and Vergilius skins by the user.
+Based on Project Moon's Lobotomy Corporation, Library of Ruina and Limbus Company. Unofficial fan mod, free and non-commercial. Not affiliated with or endorsed by Project Moon. Lobotomy Corporation, Library of Ruina, Limbus Company and their characters belong to Project Moon; no art, sound or other files from their games are included (everything here is made for this mod). Roland, Angelica and Vergilius skins by the user.
 Sounds: [Kenney](https://kenney.nl) Sci-Fi Sounds and Impact Sounds (CC0), [EZduzziteh "Squish Sounds Effects"](https://opengameart.org/content/squish-sounds-effects) (CC0). Several sounds are synthesized.

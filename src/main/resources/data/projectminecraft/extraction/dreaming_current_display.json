@@ -1,0 +1,15 @@
+{
+  "abno": "dreaming",
+  "beaten": false,
+  "color": "B070F0",
+  "order": 3,
+  "result": "projectminecraft:dreaming_current_display",
+  "observation": 1,
+  "pe": 40,
+  "inputs": [
+    {
+      "item": "projectminecraft:dream_bubble",
+      "count": 1
+    }
+  ]
+}

@@ -80,6 +80,25 @@ public final class FxRenderTypes extends RenderType {
                         .createCompositeState(false)));
     }
 
+    private static final java.util.Map<net.minecraft.resources.ResourceLocation, RenderType> ENTITY_GLASS = new java.util.HashMap<>();
+
+    /**
+     * Lit, translucent, two-sided, and writing no depth: glass that what's inside it (glow, items) still shows through,
+     * whichever is drawn first.
+     */
+    public static RenderType entityGlass(net.minecraft.resources.ResourceLocation tex) {
+        return ENTITY_GLASS.computeIfAbsent(tex, t -> create("projectminecraft_entity_glass", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, true, true,
+                CompositeState.builder()
+                        .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
+                        .setTextureState(new TextureStateShard(t, false, false))
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setLightmapState(LIGHTMAP)
+                        .setOverlayState(OVERLAY)
+                        .setWriteMaskState(COLOR_WRITE)
+                        .createCompositeState(false)));
+    }
+
     private static final java.util.Map<net.minecraft.resources.ResourceLocation, RenderType> ENTITY_DEPTH = new java.util.HashMap<>();
 
     /**

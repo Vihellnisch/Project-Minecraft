@@ -1,0 +1,18 @@
+{
+  "abno": "fluchschutze",
+  "order": 2,
+  "result": "projectminecraft:fell_bullet_coat",
+  "inputs": [
+    {
+      "item": "projectminecraft:scorched_uniform_scrap",
+      "count": 4
+    },
+    {
+      "item": "projectminecraft:gcorp_dog_tag",
+      "count": 3
+    }
+  ],
+  "pe": 300,
+  "beaten": true,
+  "color": "E03028"
+}

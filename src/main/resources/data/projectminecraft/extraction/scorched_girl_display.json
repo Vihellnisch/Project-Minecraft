@@ -1,0 +1,15 @@
+{
+  "abno": "scorched",
+  "beaten": false,
+  "color": "E85A2C",
+  "order": 3,
+  "result": "projectminecraft:scorched_girl_display",
+  "observation": 1,
+  "pe": 30,
+  "inputs": [
+    {
+      "item": "projectminecraft:burnt_match",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "abno": "onesin",
+  "beaten": false,
+  "color": "F0C850",
+  "order": 3,
+  "result": "projectminecraft:one_sin_display",
+  "observation": 1,
+  "pe": 30,
+  "inputs": [
+    {
+      "item": "projectminecraft:crown_thorn",
+      "count": 1
+    }
+  ]
+}

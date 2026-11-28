@@ -1,0 +1,7 @@
+{
+  "type": "projectminecraft:lcorp_ruins",
+  "biomes": "#projectminecraft:has_structure/lcorp_ruins",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

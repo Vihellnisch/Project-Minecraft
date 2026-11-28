@@ -1,0 +1,15 @@
+{
+  "abno": "onesin",
+  "beaten": false,
+  "color": "F0C850",
+  "order": 2,
+  "result": "projectminecraft:penitence_trousers",
+  "observation": 2,
+  "pe": 80,
+  "inputs": [
+    {
+      "item": "projectminecraft:spoken_sin",
+      "count": 4
+    }
+  ]
+}

@@ -14,7 +14,7 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ProjectMinecraft.MODID);
 
     public static final DeferredItem<Item> SOLEMN_LAMENT = ITEMS.register("solemn_lament", () -> new ArsenalItems.Ego(ArsenalEvents.SOLEMN, 20));
-    public static final DeferredItem<Item> MAGIC_BULLET = ITEMS.register("magic_bullet", () -> new ArsenalItems.Ego(ArsenalEvents.MAGIC_BULLET, 16));
+    public static final DeferredItem<Item> MAGIC_BULLET = ITEMS.register("magic_bullet", com.slop.projectminecraft.abno.MagicBulletRifle::new);
     public static final DeferredItem<Item> FOURTH_MATCH_FLAME = ITEMS.register("fourth_match_flame", () -> new ArsenalItems.Ego(ArsenalEvents.MATCH_FLAME, 20));
     public static final DeferredItem<Item> BLACK_SILENCE = ITEMS.register("black_silence", ArsenalItems.BlackSilence::new);
     public static final DeferredItem<Item> LIBRARY_INVITATION = ITEMS.register("library_invitation", com.slop.projectminecraft.item.LibraryInvitation::new);

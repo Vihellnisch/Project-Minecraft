@@ -1,0 +1,19 @@
+{
+  "abno": "onesin",
+  "beaten": false,
+  "color": "F0C850",
+  "order": 1,
+  "result": "projectminecraft:penitence_coat",
+  "observation": 2,
+  "pe": 100,
+  "inputs": [
+    {
+      "item": "projectminecraft:spoken_sin",
+      "count": 5
+    },
+    {
+      "item": "projectminecraft:crown_thorn",
+      "count": 1
+    }
+  ]
+}

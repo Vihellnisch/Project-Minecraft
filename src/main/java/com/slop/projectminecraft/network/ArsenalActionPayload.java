@@ -15,6 +15,13 @@ public record ArsenalActionPayload(byte action, double x, double y, double z, in
     public static final byte GLADIUS_SELECT = 9; // ints = [skill] (the gladius's wheel)
     public static final byte EYE_SLOT = 10;      // swap the carried stack with the eye slot (inventory screen)
     public static final byte WARP_STRUGGLE = 12; // (no data) the victim moved while Serum W held them
+    public static final byte GIFT_SLOT = 14;
+    public static final byte FELL_SUMMON = 15;   // (no data) Summon Targets, the Fell Bullet resonance's ability key     // ints = [slot]: swap the carried stack with that gift slot (the abnormalities' gifts)
+    public static final byte ECSTASY_DASH = 16;
+    public static final byte BLIND_OBSESSION = 20; // (no data) Blind Obsession resonance's Ishmael's E.G.O, on the ability key
+    public static final byte SMILE_SCREECH = 19;   // (no data) Smile resonance's Horrid Screech (stage 2), on the ability key
+    public static final byte SCORCHED_STRIKE = 18; // (no data) Fourth Match Flame resonance's Strike the Match, on the ability key
+    public static final byte ONESIN_CONFESS = 17; // (no data) Penitence resonance's Confession, on the ability key  // (no data) the Ecstasy resonance's dash, on the ability key
     public static final byte EYE_LOOK = 11;      // ints = [glow 1/0, face mask low 32 bits, high 32 bits] (the eyes' look)
 
     public static final Type<ArsenalActionPayload> TYPE = new Type<>(ProjectMinecraft.id("arsenal_action"));

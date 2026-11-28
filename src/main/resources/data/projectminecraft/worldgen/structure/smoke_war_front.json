@@ -1,0 +1,7 @@
+{
+  "type": "projectminecraft:smoke_war_front",
+  "biomes": "#projectminecraft:has_structure/smoke_war_front",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

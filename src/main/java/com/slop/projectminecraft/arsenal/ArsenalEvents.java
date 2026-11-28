@@ -142,6 +142,11 @@ public final class ArsenalEvents {
     public static final int SOLEMN = 0, MAGIC_BULLET = 1, MATCH_FLAME = 2;
     private static final Map<UUID, Integer> BULLETS = new HashMap<>();
 
+    /** Sets how many Magic Bullets this player has fired in the round of seven (the rifle keeps its own count and lines this up). */
+    public static void setBullets(UUID player, int n) {
+        BULLETS.put(player, n);
+    }
+
     public static int coins(int ego) {
         return ego == SOLEMN ? SOLEMN_COINS : 1;
     }
@@ -151,6 +156,8 @@ public final class ArsenalEvents {
     }
 
     public static final class Ego extends ApocalypseServer.Event {
+        /** Only the show: the shot does no damage and breaks nothing (whoever started it does the hits). */
+        public boolean showOnly;
         private final int ego, coins, bullet;
         private final boolean[] heads;
         private final List<LivingEntity> targets = new ArrayList<>();
@@ -240,7 +247,7 @@ public final class ArsenalEvents {
                         Vec3 end = eye.add(aim.scale(72));
                         float dmg = (22 + 14 * headsUpTo(0)) * 0.6f * (1 + 0.15f * bullet);
                         if (bullet == 7) dmg *= 4;
-                        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(2.5), e -> Destruction.canHit(p, e))) {
+                        if (!showOnly) for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(2.5), e -> Destruction.canHit(p, e))) {
                             if (WeaponMath.segDist(e.getBoundingBox().getCenter(), eye, end) > 1.4 + e.getBbWidth() * 0.5 + (bullet == 7 ? 1.2 : 0)) continue;
                             Stasis.release(e);
                             hurt(e, src(), dmg);
@@ -248,7 +255,7 @@ public final class ArsenalEvents {
                             e.setDeltaMovement(aim.scale(0.8).add(0, 0.25, 0));
                             e.hasImpulse = true;
                         }
-                        if (bullet == 7) {
+                        if (bullet == 7 && !showOnly) {
                             for (double s = 3; s < 72; s += 1) {
                                 Vec3 c = eye.add(aim.scale(s));
                                 for (int[] o : Destruction.sphere(2)) {

@@ -1,0 +1,15 @@
+{
+  "abno": "freischutz",
+  "result": "projectminecraft:freischutz_egg_display",
+  "count": 1,
+  "inputs": [
+    {
+      "item": "projectminecraft:magic_bullet_shell",
+      "count": 1
+    }
+  ],
+  "pe": 30,
+  "beaten": true,
+  "color": "4FA8FF",
+  "order": 9
+}

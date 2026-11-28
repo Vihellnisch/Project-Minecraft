@@ -1,0 +1,7 @@
+{
+  "type": "projectminecraft:siltcurrent_reef",
+  "biomes": "#projectminecraft:has_structure/siltcurrent_reef",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

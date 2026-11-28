@@ -1,0 +1,22 @@
+{
+  "abno": "fluchschutze",
+  "order": 0,
+  "result": "projectminecraft:fell_bullet",
+  "inputs": [
+    {
+      "item": "projectminecraft:spent_fell_cartridge",
+      "count": 5
+    },
+    {
+      "item": "projectminecraft:torn_memory",
+      "count": 1
+    },
+    {
+      "item": "projectminecraft:crimson_flame_wisp",
+      "count": 2
+    }
+  ],
+  "pe": 350,
+  "beaten": true,
+  "color": "E03028"
+}

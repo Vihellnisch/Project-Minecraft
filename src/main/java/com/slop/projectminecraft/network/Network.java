@@ -18,7 +18,49 @@ public final class Network {
         // ClientNet is only touched inside the lambdas, which never run on a dedicated server
         r.playToClient(FxPayload.TYPE, FxPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.fx(p)));
         r.playToClient(ArsenalFxPayload.TYPE, ArsenalFxPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.arsenal(p)));
+        r.playToClient(EnkephalinPayload.TYPE, EnkephalinPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.enkephalin(p)));
         r.playToClient(ClawStagePayload.TYPE, ClawStagePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.clawStage(p)));
+        r.playToClient(PipePayload.TYPE, PipePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.pipe(p)));
+        r.playToClient(WarzonePayload.TYPE, WarzonePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.warzone(p)));
+        r.playToClient(SiltPayload.TYPE, SiltPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.silt(p)));
+        r.playToClient(SiltTubesPayload.TYPE, SiltTubesPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.siltTubes(p)));
+        r.playToClient(AbnoBannerPayload.TYPE, AbnoBannerPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.banner(p)));
+        r.playToClient(DarkFlamePayload.TYPE, DarkFlamePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.darkFlame(p)));
+        r.playToClient(RifleBackPayload.TYPE, RifleBackPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.rifleBack(p)));
+        r.playToClient(TerminalStatePayload.TYPE, TerminalStatePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.terminalState(p)));
+        r.playToServer(TerminalBuyPayload.TYPE, TerminalBuyPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.abno.Extraction.buy(sp, p.pos(), p.index());
+        }));
+        r.playToServer(FellFirePayload.TYPE, FellFirePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.abno.FellBulletRifle.fire(sp, p.fell());
+        }));
+        r.playToClient(GiftsPayload.TYPE, GiftsPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.gifts(p)));
+        r.playToClient(FellGearFxPayload.TYPE, FellGearFxPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.fellGearFx(p)));
+        r.playToClient(ExtractorStatePayload.TYPE, ExtractorStatePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.extractorState(p)));
+        r.playToServer(ExtractorActionPayload.TYPE, ExtractorActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp && sp.level().isLoaded(p.pos())
+                    && sp.level().getBlockEntity(p.pos()) instanceof com.slop.projectminecraft.abno.ExtractorBlockEntity be) {
+                if (p.action() == ExtractorActionPayload.LOAD) {
+                    net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(p.recipe());
+                    if (id != null) be.load(sp, id);
+                } else be.cancel(sp);
+            }
+        }));
+        r.playToClient(RequestScopePayload.TYPE, RequestScopePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.requestScope(p)));
+        r.playToServer(RequestFirePayload.TYPE, RequestFirePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            // the server's own idea of where the asker stands; only the direction they looked comes from the client
+            if (ctx.player() instanceof ServerPlayer sp && sp.level().isLoaded(p.console())
+                    && sp.level().getBlockEntity(p.console()) instanceof com.slop.projectminecraft.abno.WorkConsoleBlockEntity be)
+                be.requestFire(sp, p.fire(), sp.getEyePosition(), p.look());
+        }));
+        r.playToClient(MagicShotPayload.TYPE, MagicShotPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.magicShot(p)));
+        r.playToClient(FellShotPayload.TYPE, FellShotPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.fellShot(p)));
+        r.playToClient(FellRainPayload.TYPE, FellRainPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.fellRain(p)));
+        r.playToClient(ConsoleStatePayload.TYPE, ConsoleStatePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.consoleState(p)));
+        r.playToServer(ConsoleActionPayload.TYPE, ConsoleActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp && sp.level().isLoaded(p.pos())
+                    && sp.level().getBlockEntity(p.pos()) instanceof com.slop.projectminecraft.abno.WorkConsoleBlockEntity be) be.action(sp, p.action());
+        }));
         r.playToServer(ArsenalActionPayload.TYPE, ArsenalActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.arsenal.ArsenalServer.onAction(sp, p);
         }));

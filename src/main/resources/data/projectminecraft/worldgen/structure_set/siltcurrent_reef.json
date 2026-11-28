@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "projectminecraft:siltcurrent_reef",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 64,
+    "separation": 28,
+    "salt": 210621066
+  }
+}

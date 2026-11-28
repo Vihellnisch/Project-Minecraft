@@ -1,0 +1,14 @@
+{
+  "abno": "siltcurrent",
+  "beaten": true,
+  "color": "3CFFEE",
+  "order": 2,
+  "result": "projectminecraft:blind_obsession_trousers",
+  "pe": 180,
+  "inputs": [
+    {
+      "item": "projectminecraft:siltcurrent_scale",
+      "count": 4
+    }
+  ]
+}

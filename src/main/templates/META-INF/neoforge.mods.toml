@@ -22,6 +22,7 @@ license="${mod_license}"
 
 # The modid of the mod
 modId="${mod_id}" #mandatory
+enumExtensions="META-INF/enumextensions.json"
 
 # The version number of the mod
 version="${mod_version}" #mandatory
@@ -46,6 +47,8 @@ authors="Ahmet Arif & Claude"
 # The description text for the mod (multi line!) (#mandatory)
 description='''
 Project Minecraft: Project Moon in Minecraft. The Black Silence gloves and Furioso, the E.G.O. weapons (Solemn Lament, Magic Bullet, 4th Match Flame), and the Black Silence reception: Roland in the Library.
+
+Unofficial fan mod, free and non-commercial. Not affiliated with or endorsed by Project Moon. Lobotomy Corporation, Library of Ruina, Limbus Company and their characters belong to Project Moon; no art, sound or other files from their games are included (everything here is made for this mod).
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

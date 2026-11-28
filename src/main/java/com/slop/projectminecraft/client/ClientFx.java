@@ -36,6 +36,9 @@ public final class ClientFx {
         HitStop.tick(mc);
         ArcFx.tick();
         RingFx.tick();
+        com.slop.projectminecraft.client.abno.MagicShotFx.tick();
+        com.slop.projectminecraft.client.abno.FellFx.tick();
+        com.slop.projectminecraft.client.abno.SnipeView.tick();
         CinematicCamera.tick();
         ScreenFlash.tick();
     }
@@ -45,6 +48,9 @@ public final class ClientFx {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             ArcFx.render(event);
             RingFx.render(event);
+            com.slop.projectminecraft.client.abno.MagicShotFx.render(event);
+            com.slop.projectminecraft.client.abno.FellFx.render(event);
+            com.slop.projectminecraft.client.abno.FellGearClient.render(event);
         } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
             Shockwaves.prepare(new Matrix4f(event.getProjectionMatrix()), new Matrix4f(event.getModelViewMatrix()), event.getCamera().getPosition(), lastFov);
         }
@@ -92,5 +98,7 @@ public final class ClientFx {
         CinematicCamera.stop();
         HitStop.clear();
         ArcFx.clear();
+        com.slop.projectminecraft.client.abno.MagicShotFx.clear();
+        com.slop.projectminecraft.client.abno.FellFx.clear();
     }
 }

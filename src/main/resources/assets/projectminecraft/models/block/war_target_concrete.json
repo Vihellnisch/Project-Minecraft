@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "projectminecraft:block/war_target_concrete",
+    "side": "projectminecraft:block/war_concrete",
+    "top": "projectminecraft:block/war_concrete"
+  }
+}

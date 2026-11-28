@@ -117,6 +117,15 @@ public final class GloveClient {
         // tap: the next weapon in Roland's order; hold: the wheel (opening a screen releases every key, so this resets)
         boolean usable = mc.screen == null && mc.player != null && Gloves.worn(mc.player) && !FuriosoClient.active(mc.player.getId())
                 && !holdingSlopStaff(mc.player)
+                && !(mc.player.getMainHandItem().getItem() instanceof com.slop.projectminecraft.abno.dreaming.EcstasyWeapon)
+                && !(mc.player.getMainHandItem().getItem() instanceof com.slop.projectminecraft.abno.onesin.PenitenceMace)
+                && !com.slop.projectminecraft.abno.FellGear.resonating(mc.player)
+                && !com.slop.projectminecraft.abno.dreaming.DreamingGear.resonating(mc.player)
+                && !com.slop.projectminecraft.abno.onesin.OneSinGear.resonating(mc.player)
+                && !(com.slop.projectminecraft.abno.scorched.MatchStrike.resonating(mc.player)
+                        && mc.player.getMainHandItem().getItem() instanceof com.slop.projectminecraft.abno.scorched.FourthMatchCannon)
+                && !com.slop.projectminecraft.abno.mountain.SmileResonance.resonating(mc.player)
+                && !com.slop.projectminecraft.abno.siltcurrent.BlindResonance.resonating(mc.player)
                 && !com.slop.projectminecraft.client.boss.ClawClient.holdingClaw(mc.player)
                 && !com.slop.projectminecraft.client.boss.GladiusClient.holding(mc.player);
         if (usable && WHEEL_KEY.isDown()) {

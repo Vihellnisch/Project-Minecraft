@@ -1,0 +1,15 @@
+{
+  "abno": "scorched",
+  "beaten": false,
+  "color": "E85A2C",
+  "order": 2,
+  "result": "projectminecraft:fourth_match_trousers",
+  "observation": 3,
+  "pe": 80,
+  "inputs": [
+    {
+      "item": "projectminecraft:burnt_match",
+      "count": 5
+    }
+  ]
+}

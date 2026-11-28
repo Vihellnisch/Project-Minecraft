@@ -71,6 +71,7 @@ public final class RolandTour {
         STOPS.add(new Stop("p5", 760));
         STOPS.add(new Stop("death", 260));
         STOPS.add(new Stop("reset", 520));
+        STOPS.add(new Stop("skip", 900));
         String only = System.getProperty("projectminecraft.tour.only", "");
         if (!only.isEmpty()) STOPS.removeIf(st -> Arrays.stream(only.split(",")).noneMatch(st.name::contains));
     }
@@ -79,6 +80,17 @@ public final class RolandTour {
     private static int ticks = -1, quitting = -1;
     private static Roland boss;
     private static int slot;
+    private static boolean skipDone;
+    /** Bonus damage added after Roland's own cap, like the Claw's charged blow does. */
+    private static float bonus;
+
+    @SubscribeEvent
+    public static void onBonus(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (bonus > 0 && e.getEntity() instanceof Roland) {
+            e.setAmount(e.getAmount() + bonus);
+            bonus = 0;
+        }
+    }
 
     static void log(String s) {
         ProjectMinecraft.LOGGER.info("TOUR roland " + s);
@@ -268,6 +280,29 @@ public final class RolandTour {
                 if (w == 860) grab(mc, shot + "_beast_out");
                 if (w == 890) onServer(server, p -> log("p1 -> phase " + boss.phase() + " state " + boss.state() + " in factory " + (boss.position().distanceTo(factory()) < 30)
                         + " player in factory " + (p.position().distanceTo(factory()) < 30) + " | kin " + describe(boss.kinList())));
+            }
+            case "skip" -> {
+                // the bug report: a big blow as his Furioso card shows, with bonus damage piled on after his cap
+                if (w == 1) onServer(server, p -> {
+                    boss.log.clear();
+                    skipDone = false;
+                    boss.forcePhase(Roland.BLACK_SILENCE);
+                });
+                if (w == 4) onServer(server, p -> boss.hurt(p.damageSources().playerAttack(p), 1)); // starts the reception
+                fight(mc, server, w);
+                if (!skipDone && w > 20) onServer(server, p -> {
+                    if (skipDone || (w < 60 && boss.log.stream().noneMatch(l -> l.contains(" furioso")))) return;
+                    if (boss.state() != Roland.FIGHT) return;
+                    skipDone = true;
+                    boss.setHealth(10);
+                    bonus = 40;
+                    boss.hurt(p.damageSources().playerAttack(p), 3);
+                    log("skip: hit at the furioso card: alive " + boss.isAlive() + " dying " + boss.isDeadOrDying() + " health " + boss.getHealth()
+                            + " state " + boss.state() + " phase " + boss.phase() + " | player in " + p.level().dimension().location());
+                });
+                if (w % 100 == 0 && w < 880) onServer(server, p -> log("skip: t" + w + " state " + boss.state() + " phase " + boss.phase() + " hp " + boss.getHealth() + " | " + moves(boss.log)));
+                if (w == 880) onServer(server, p -> log("skip: later: furioso reached " + skipDone + " alive " + boss.isAlive() + " phase " + boss.phase()
+                        + " state " + boss.state() + " | player in " + p.level().dimension().location()));
             }
             case "p2" -> {
                 if (w == 1) onServer(server, p -> {

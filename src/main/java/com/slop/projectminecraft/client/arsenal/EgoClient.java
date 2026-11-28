@@ -416,7 +416,7 @@ public final class EgoClient {
         }
     }
 
-    static void magicCircle(VertexConsumer vc, Matrix4f m, Vec3 c, Vec3 normal, float r, float spin, float alpha) {
+    public static void magicCircle(VertexConsumer vc, Matrix4f m, Vec3 c, Vec3 normal, float r, float spin, float alpha) {
         if (r <= 0.02f || alpha <= 0.01f) return;
         Vec3 n = normal.normalize();
         Vec3 t1 = Math.abs(n.y) < 0.99 ? n.cross(UP).normalize() : n.cross(new Vec3(1, 0, 0)).normalize();
@@ -457,7 +457,7 @@ public final class EgoClient {
     // =================================================================== 4TH MATCH FLAME
 
     /** The ten strokes of the character, in a unit square (x right, y down). */
-    static final float[][] STROKES = {
+    public static final float[][] STROKES = {
             {0.08f, 0.10f, 0.56f, 0.10f},
             {0.33f, 0.12f, 0.22f, 0.30f, 0.11f, 0.42f},
             {0.22f, 0.24f, 0.48f, 0.24f, 0.36f, 0.42f, 0.18f, 0.58f},

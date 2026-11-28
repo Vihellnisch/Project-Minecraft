@@ -1,0 +1,19 @@
+{
+  "abno": "mountain",
+  "beaten": false,
+  "color": "B02030",
+  "order": 0,
+  "result": "projectminecraft:smile_weapon",
+  "observation": 4,
+  "pe": 300,
+  "inputs": [
+    {
+      "item": "projectminecraft:melted_face",
+      "count": 8
+    },
+    {
+      "item": "projectminecraft:sorrowful_smile",
+      "count": 2
+    }
+  ]
+}

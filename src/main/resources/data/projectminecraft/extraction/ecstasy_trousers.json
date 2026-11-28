@@ -1,0 +1,19 @@
+{
+  "abno": "dreaming",
+  "beaten": false,
+  "color": "B070F0",
+  "order": 2,
+  "result": "projectminecraft:ecstasy_trousers",
+  "observation": 3,
+  "pe": 200,
+  "inputs": [
+    {
+      "item": "projectminecraft:candy_wrapper",
+      "count": 5
+    },
+    {
+      "item": "projectminecraft:bent_needle",
+      "count": 1
+    }
+  ]
+}

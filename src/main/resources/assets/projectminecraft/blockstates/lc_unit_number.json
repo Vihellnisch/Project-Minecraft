@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "digit=0,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_0"
+    },
+    "digit=0,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_0",
+      "y": 90
+    },
+    "digit=0,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_0",
+      "y": 180
+    },
+    "digit=0,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_0",
+      "y": 270
+    },
+    "digit=1,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_1"
+    },
+    "digit=1,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_1",
+      "y": 90
+    },
+    "digit=1,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_1",
+      "y": 180
+    },
+    "digit=1,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_1",
+      "y": 270
+    },
+    "digit=2,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_2"
+    },
+    "digit=2,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_2",
+      "y": 90
+    },
+    "digit=2,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_2",
+      "y": 180
+    },
+    "digit=2,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_2",
+      "y": 270
+    },
+    "digit=3,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_3"
+    },
+    "digit=3,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_3",
+      "y": 90
+    },
+    "digit=3,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_3",
+      "y": 180
+    },
+    "digit=3,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_3",
+      "y": 270
+    },
+    "digit=4,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_4"
+    },
+    "digit=4,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_4",
+      "y": 90
+    },
+    "digit=4,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_4",
+      "y": 180
+    },
+    "digit=4,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_4",
+      "y": 270
+    },
+    "digit=5,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_5"
+    },
+    "digit=5,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_5",
+      "y": 90
+    },
+    "digit=5,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_5",
+      "y": 180
+    },
+    "digit=5,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_5",
+      "y": 270
+    },
+    "digit=6,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_6"
+    },
+    "digit=6,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_6",
+      "y": 90
+    },
+    "digit=6,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_6",
+      "y": 180
+    },
+    "digit=6,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_6",
+      "y": 270
+    },
+    "digit=7,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_7"
+    },
+    "digit=7,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_7",
+      "y": 90
+    },
+    "digit=7,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_7",
+      "y": 180
+    },
+    "digit=7,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_7",
+      "y": 270
+    },
+    "digit=8,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_8"
+    },
+    "digit=8,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_8",
+      "y": 90
+    },
+    "digit=8,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_8",
+      "y": 180
+    },
+    "digit=8,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_8",
+      "y": 270
+    },
+    "digit=9,facing=north": {
+      "model": "projectminecraft:block/lc_unit_number_9"
+    },
+    "digit=9,facing=east": {
+      "model": "projectminecraft:block/lc_unit_number_9",
+      "y": 90
+    },
+    "digit=9,facing=south": {
+      "model": "projectminecraft:block/lc_unit_number_9",
+      "y": 180
+    },
+    "digit=9,facing=west": {
+      "model": "projectminecraft:block/lc_unit_number_9",
+      "y": 270
+    }
+  }
+}

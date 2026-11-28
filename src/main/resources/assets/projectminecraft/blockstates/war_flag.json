@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/war_flag"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/war_flag",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/war_flag",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/war_flag",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "PROJECTMINECRAFT_MAGIC_BULLET",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/slop/projectminecraft/client/abno/RifleAnim",
+        "field": "POSE"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "PROJECTMINECRAFT_ECSTASY",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/slop/projectminecraft/client/abno/DreamingGearClient",
+        "field": "POSE"
+      }
+    }
+  ]
+}

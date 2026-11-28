@@ -176,6 +176,7 @@ public final class ArsenalClient {
         GloveClient.pose(m, e);
         FuriosoClient.pose(m, e);
         com.slop.projectminecraft.client.boss.ClawWarpClient.pose(m, e);
+        com.slop.projectminecraft.client.abno.MatchStrikeClient.pose(m, e);
     }
 
     @SubscribeEvent

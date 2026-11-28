@@ -1,0 +1,23 @@
+{
+  "abno": "dreaming",
+  "beaten": false,
+  "color": "B070F0",
+  "order": 0,
+  "result": "projectminecraft:ecstasy",
+  "observation": 4,
+  "pe": 350,
+  "inputs": [
+    {
+      "item": "projectminecraft:bent_needle",
+      "count": 4
+    },
+    {
+      "item": "projectminecraft:dream_bubble",
+      "count": 2
+    },
+    {
+      "item": "projectminecraft:candy_wrapper",
+      "count": 3
+    }
+  ]
+}

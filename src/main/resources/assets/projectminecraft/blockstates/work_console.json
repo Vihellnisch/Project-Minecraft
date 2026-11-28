@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/work_console"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/work_console",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/work_console",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/work_console",
+      "y": 270
+    }
+  }
+}

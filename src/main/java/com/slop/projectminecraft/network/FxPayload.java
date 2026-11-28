@@ -8,7 +8,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** One-shot visual effect: a type, a position, an optional second position/direction and an int of extra data. */
 public record FxPayload(byte fx, double x, double y, double z, double x2, double y2, double z2, int data) implements CustomPacketPayload {
-    public static final byte BOSS_SAY = 60;             // pos = boss eyes, pos2.x = speaker (BossClient), data = line (Roland.LINE_*)
+    public static final byte BOSS_SAY = 60;
+    public static final byte DASH = 62;                 // your own dash (Ecstasy's): pos2 = flat direction, data = ticks of push
+    public static final byte SHAKE = 61;                // camera shake for whoever gets it: pos2.x = trauma (0-1)             // pos = boss eyes, pos2.x = speaker (BossClient), data = line (Roland.LINE_*)
 
     public static final Type<FxPayload> TYPE = new Type<>(ProjectMinecraft.id("fx"));
     public static final StreamCodec<FriendlyByteBuf, FxPayload> CODEC = StreamCodec.of(

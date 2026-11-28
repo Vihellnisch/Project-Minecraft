@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "projectminecraft:war_mud",
+    "projectminecraft:war_mud_cracked",
+    "projectminecraft:war_mud_blood",
+    "projectminecraft:war_scorched_earth",
+    "projectminecraft:war_sandbag",
+    "projectminecraft:war_sandbag_slab",
+    "projectminecraft:silt_sand",
+    "projectminecraft:silt_sand_glimmer"
+  ]
+}

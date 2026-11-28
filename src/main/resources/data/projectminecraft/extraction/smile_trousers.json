@@ -1,0 +1,15 @@
+{
+  "abno": "mountain",
+  "beaten": false,
+  "color": "B02030",
+  "order": 2,
+  "result": "projectminecraft:smile_trousers",
+  "observation": 4,
+  "pe": 120,
+  "inputs": [
+    {
+      "item": "projectminecraft:melted_face",
+      "count": 5
+    }
+  ]
+}

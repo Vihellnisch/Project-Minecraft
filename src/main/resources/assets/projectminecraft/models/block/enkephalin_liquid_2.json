@@ -1,0 +1,72 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "liquid": "projectminecraft:block/enkephalin_liquid",
+    "top": "projectminecraft:block/enkephalin_liquid_top",
+    "particle": "projectminecraft:block/enkephalin_liquid"
+  },
+  "elements": [
+    {
+      "from": [
+        0.02,
+        0,
+        0.02
+      ],
+      "to": [
+        15.98,
+        8,
+        15.98
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#liquid",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#liquid",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#liquid",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#liquid",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "cullface": "west"
+        },
+        "down": {
+          "texture": "#liquid",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

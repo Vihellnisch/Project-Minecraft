@@ -91,7 +91,9 @@ neoForge {
             systemProperty 'projectminecraft.tour.claw', System.getProperty('tourClaw', 'false')
             systemProperty 'projectminecraft.tour.clawtrailer', System.getProperty('tourClawTrailer', 'false')
             systemProperty 'projectminecraft.tour.vergilius', System.getProperty('tourVergilius', 'false')
+            systemProperty 'projectminecraft.tour.ruins', System.getProperty('tourRuins', 'false')
             systemProperty 'projectminecraft.tour.only', System.getProperty('tourOnly', '')
+            systemProperty 'projectminecraft.tour.dreamOnly', System.getProperty('dreamOnly', '')
         }
 
         // This run config launches GameTestServer and runs all registered gametests, then exits.

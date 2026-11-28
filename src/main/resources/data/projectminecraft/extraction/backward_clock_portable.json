@@ -1,0 +1,26 @@
+{
+  "abno": "backward_clock",
+  "uses": 1,
+  "color": "FF9A3C",
+  "order": 0,
+  "result": "projectminecraft:backward_clock_portable",
+  "pe": 500,
+  "inputs": [
+    {
+      "item": "minecraft:clock",
+      "count": 1
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 8
+    },
+    {
+      "item": "minecraft:mangrove_planks",
+      "count": 6
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 4
+    }
+  ]
+}

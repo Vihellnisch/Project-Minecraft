@@ -1,0 +1,14 @@
+{
+  "abno": "fluchschutze",
+  "order": 3,
+  "result": "projectminecraft:fluchschutze_egg_display",
+  "inputs": [
+    {
+      "item": "projectminecraft:crimson_flame_wisp",
+      "count": 1
+    }
+  ],
+  "pe": 40,
+  "beaten": true,
+  "color": "E03028"
+}

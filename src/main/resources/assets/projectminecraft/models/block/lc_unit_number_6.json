@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "projectminecraft:block/lc_unit_number_6",
+    "side": "projectminecraft:block/lc_cell_wall",
+    "top": "projectminecraft:block/lc_cell_wall"
+  }
+}

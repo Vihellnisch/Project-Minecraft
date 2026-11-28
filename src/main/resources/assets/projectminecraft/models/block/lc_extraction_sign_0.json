@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "projectminecraft:block/lc_extraction_sign_0",
+    "side": "projectminecraft:block/lc_wall_trim",
+    "top": "projectminecraft:block/lc_wall_trim"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "emergency=false": {
+      "model": "projectminecraft:block/lc_lamp_blue"
+    },
+    "emergency=true": {
+      "model": "projectminecraft:block/lc_lamp_blue"
+    }
+  }
+}

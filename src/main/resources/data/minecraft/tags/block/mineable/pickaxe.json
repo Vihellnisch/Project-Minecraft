@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "projectminecraft:lc_wall",
+    "projectminecraft:lc_wall_cracked",
+    "projectminecraft:lc_wall_trim",
+    "projectminecraft:lc_ceiling",
+    "projectminecraft:lc_floor",
+    "projectminecraft:lc_hazard",
+    "projectminecraft:lc_monitor",
+    "projectminecraft:lc_lamp",
+    "projectminecraft:lc_lamp_broken",
+    "projectminecraft:lc_emergency_lamp",
+    "projectminecraft:lc_cell_wall",
+    "projectminecraft:lc_cell_wall_cracked",
+    "projectminecraft:lc_cell_floor",
+    "projectminecraft:lc_vent",
+    "projectminecraft:lc_cylinder",
+    "projectminecraft:lc_unit_number",
+    "projectminecraft:war_concrete",
+    "projectminecraft:war_concrete_cracked",
+    "projectminecraft:war_concrete_burnt",
+    "projectminecraft:war_target_concrete",
+    "projectminecraft:war_razor_wire",
+    "projectminecraft:war_wreckage",
+    "projectminecraft:reef_stone",
+    "projectminecraft:reef_stone_veined"
+  ]
+}
