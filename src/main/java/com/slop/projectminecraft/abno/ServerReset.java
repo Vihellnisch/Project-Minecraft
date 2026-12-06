@@ -28,6 +28,13 @@ public final class ServerReset {
         com.slop.projectminecraft.abno.mountain.SmileResonance.clearStatics();
         com.slop.projectminecraft.abno.siltcurrent.BlindResonance.clearStatics();
         com.slop.projectminecraft.abno.siltcurrent.Anchor.clearStatics();
+        com.slop.projectminecraft.abno.toad.CavernousGear.clearStatics();
+        com.slop.projectminecraft.abno.toad.CroohooResonance.clearStatics();
         com.slop.projectminecraft.siltcurrent.SiltServer.clearStatics();
+        com.slop.projectminecraft.toad.ToadServer.clearStatics();
+        com.slop.projectminecraft.identity.WildHuntKit.clearStatics();
+        com.slop.projectminecraft.identity.BusCalls.clearStatics();
+        com.slop.projectminecraft.identity.ThreadRuns.clearStatics();
+        com.slop.projectminecraft.abno.Enkephalin.clearStatics();
     }
 }

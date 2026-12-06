@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/blubbering_toad_egg_display"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/blubbering_toad_egg_display"
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/blubbering_toad_egg_display"
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/blubbering_toad_egg_display"
+    }
+  }
+}

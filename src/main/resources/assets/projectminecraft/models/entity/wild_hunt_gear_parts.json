@@ -1,0 +1,235 @@
+{
+ "texture": "projectminecraft:textures/entity/heathcliff/wild_hunt_gear_parts.png",
+ "inner": 0.3,
+ "outer": 0.55,
+ "sword_scale": 1.05,
+ "coffin_scale": 1.1,
+ "parts": [
+  {
+   "name": "fur_scarf",
+   "parent": "body",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      12
+     ],
+     "from": [
+      -5.5,
+      -1.5000000000000002,
+      -3.75
+     ],
+     "size": [
+      11,
+      4.5,
+      7.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fur_puff",
+   "parent": "body",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    -0.08,
+    0,
+    0.06
+   ],
+   "boxes": [
+    {
+     "uv": [
+      40,
+      12
+     ],
+     "from": [
+      -3.0,
+      2.5,
+      -4.2
+     ],
+     "size": [
+      5,
+      4,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scarf_1",
+   "parent": "body",
+   "pivot": [
+    -2.2,
+    -1.0,
+    3.4
+   ],
+   "rot": [
+    0.75,
+    0,
+    0.05
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      40
+     ],
+     "from": [
+      -1.75,
+      0,
+      0
+     ],
+     "size": [
+      3.5,
+      6,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scarf_2",
+   "parent": "scarf_1",
+   "pivot": [
+    0,
+    6,
+    0
+   ],
+   "rot": [
+    0.25,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      10,
+      40
+     ],
+     "from": [
+      -1.75,
+      0,
+      0
+     ],
+     "size": [
+      3.5,
+      6,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scarf_3",
+   "parent": "scarf_2",
+   "pivot": [
+    0,
+    6,
+    0
+   ],
+   "rot": [
+    0.2,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      20,
+      40
+     ],
+     "from": [
+      -1.75,
+      0,
+      0
+     ],
+     "size": [
+      3.5,
+      6,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "skirt_r",
+   "parent": "right_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      24
+     ],
+     "from": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      4,
+      9.5,
+      4
+     ],
+     "inflate": 0.6
+    }
+   ]
+  },
+  {
+   "name": "skirt_l",
+   "parent": "left_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      20,
+      24
+     ],
+     "from": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      4,
+      9.5,
+      4
+     ],
+     "inflate": 0.6
+    }
+   ]
+  }
+ ]
+}

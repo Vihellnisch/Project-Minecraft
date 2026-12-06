@@ -143,12 +143,17 @@ public final class LCorpTour {
                 else if (st[0].equals("mountain_gear")) mountainGear(mc, server, t - at);
                 else if (st[0].equals("mountain_resonance")) mountainResonance(mc, server, t - at);
                 else if (st[0].equals("silt_look")) siltLook(mc, server, t - at);
+                else if (st[0].equals("toad_look")) toadLook(mc, server, t - at);
+                else if (st[0].equals("toad_cave")) toadCave(mc, server, t - at);
+                else if (st[0].equals("toad_fight")) toadFightStop(mc, server, t - at);
                 else if (st[0].equals("silt_island")) siltIsland(mc, server, t - at);
                 else if (st[0].equals("silt_fight")) siltFightStop(mc, server, t - at);
                 else if (st[0].equals("b_key")) bKey(mc, server, t - at);
                 else if (st[0].equals("terminal_list")) terminalList(mc, server, t - at);
                 else if (st[0].equals("ecstasy_dash")) ecstasyDash(mc, server, t - at);
                 else if (st[0].equals("silt_gear")) siltGear(mc, server, t - at);
+                else if (st[0].equals("toad_gear")) toadGear(mc, server, t - at);
+                else if (st[0].equals("toad_reso")) toadReso(mc, server, t - at);
                 else if (st[0].equals("silt_gear_use")) siltGearUse(mc, server, t - at);
                 else if (st[0].equals("silt_resonance")) siltResonance(mc, server, t - at);
                 else if (st[0].equals("oldfaith")) oldFaith(mc, server, t - at);
@@ -161,6 +166,12 @@ public final class LCorpTour {
                 else if (st[0].equals("onesin_gear")) oneSinGear(mc, server, t - at);
                 else if (st[0].equals("scorched_strike")) scorchedStrike(mc, server, t - at);
                 else if (st[0].equals("scorched_gear")) scorchedGear(mc, server, t - at);
+                else if (st[0].equals("strays")) strays(mc, server, t - at);
+                else if (st[0].equals("terminal")) terminal(mc, server, t - at);
+                else if (st[0].equals("upkeep")) upkeep(mc, server, t - at);
+                else if (st[0].equals("mob_fight")) mobFight(mc, server, t - at);
+                else if (st[0].equals("gifts")) gifts(mc, server, t - at);
+                else if (st[0].equals("pc_audit")) pcAudit(mc, server, t - at);
                 return;
             }
             at += len;
@@ -207,12 +218,17 @@ public final class LCorpTour {
         STOPS.add(new String[]{"mountain_gear", "270"});
         STOPS.add(new String[]{"mountain_resonance", "390"});
         STOPS.add(new String[]{"silt_look", "560"});
+        STOPS.add(new String[]{"toad_look", "960"});
+        STOPS.add(new String[]{"toad_cave", "1400"});
+        STOPS.add(new String[]{"toad_fight", "2400"});
         STOPS.add(new String[]{"silt_island", "1800"});
         STOPS.add(new String[]{"silt_fight", "2400"});
         STOPS.add(new String[]{"b_key", "200"});
         STOPS.add(new String[]{"terminal_list", "220"});
         STOPS.add(new String[]{"ecstasy_dash", "340"});
         STOPS.add(new String[]{"silt_gear", "330"});
+        STOPS.add(new String[]{"toad_gear", "430"});
+        STOPS.add(new String[]{"toad_reso", "260"});
         STOPS.add(new String[]{"silt_gear_use", "440"});
         STOPS.add(new String[]{"silt_resonance", "360"});
         STOPS.add(new String[]{"oldfaith", "1700"});
@@ -224,7 +240,13 @@ public final class LCorpTour {
         STOPS.add(new String[]{"scorched_unit", "500"});
         STOPS.add(new String[]{"onesin_gear", "340"});
         STOPS.add(new String[]{"scorched_strike", "240"});
-        STOPS.add(new String[]{"scorched_gear", "220"});   // 10 + 4 angles x 244 + 40 orbit + spare   // >= dreamingLength() (this block runs before DREAM_FRAMES is set)
+        STOPS.add(new String[]{"scorched_gear", "220"});
+        STOPS.add(new String[]{"strays", "160"});
+        STOPS.add(new String[]{"terminal", "680"});
+        STOPS.add(new String[]{"upkeep", "900"});
+        STOPS.add(new String[]{"mob_fight", "1400"});
+        STOPS.add(new String[]{"gifts", "20"});
+        STOPS.add(new String[]{"pc_audit", "2150"});   // 10 + 4 angles x 244 + 40 orbit + spare   // >= dreamingLength() (this block runs before DREAM_FRAMES is set)
         String only = System.getProperty("projectminecraft.tour.only", "");
         if (!only.isEmpty()) STOPS.removeIf(st -> java.util.Arrays.stream(only.split(",")).noneMatch(st[0]::equals));
     }
@@ -799,7 +821,7 @@ public final class LCorpTour {
                 int before = p.getInventory().countItem(com.slop.projectminecraft.abno.scorched.ScorchedItems.GIFT.get());
                 com.slop.projectminecraft.abno.scorched.ScorchedProfile.INSTANCE.giftRoll(null, level, p, 2, 2);
                 int after = p.getInventory().countItem(com.slop.projectminecraft.abno.scorched.ScorchedItems.GIFT.get());
-                com.slop.projectminecraft.abno.scorched.ScorchedProfile.GIFT_CHANCE = 0.05f;
+                com.slop.projectminecraft.abno.scorched.ScorchedProfile.GIFT_CHANCE = 0.10f;
                 log("scorched gear: gift roll (forced) gifts " + before + " -> " + after);
             }
             if (w == 210) {
@@ -953,7 +975,7 @@ public final class LCorpTour {
                 int before = p.getInventory().countItem(com.slop.projectminecraft.abno.mountain.MountainItems.GIFT.get());
                 com.slop.projectminecraft.abno.mountain.MountainProfile.INSTANCE.giftRoll(null, level, p, 2, 3);
                 int after = p.getInventory().countItem(com.slop.projectminecraft.abno.mountain.MountainItems.GIFT.get());
-                com.slop.projectminecraft.abno.mountain.MountainProfile.GIFT_CHANCE = 0.01f;
+                com.slop.projectminecraft.abno.mountain.MountainProfile.GIFT_CHANCE = 0.05f;
                 log("mountain gear: gift roll (forced) gifts " + before + " -> " + after);
                 com.slop.projectminecraft.abno.mountain.MountainProfile.suppressDrops(level, new Vec3(px, py, pz + 4));
             }
@@ -1847,6 +1869,117 @@ public final class LCorpTour {
         if (w == 1150) mc.options.hideGui = false;
     }
 
+    static net.minecraft.world.entity.Entity toad, toadCam;
+    /** Its animations in the look stop: {anim, ticks} (lengths in BlubberingToad.ANIMS order, tools/toad_anims.py). */
+    static final int[][] TOAD_SEGS = {{0, 40}, {1, 40}, {2, 38}, {3, 30}, {4, 26}, {5, 54}, {6, 40}, {7, 40}, {8, 58}, {9, 32}, {10, 34}, {11, 28}, {12, 28},
+            {13, 30}, {14, 40}, {15, 22}, {16, 60}};
+    static final int TOAD_ANIM0 = 300;
+    static final int TOAD_END = TOAD_ANIM0 + java.util.Arrays.stream(TOAD_SEGS).mapToInt(sg -> sg[1]).sum() + 4;
+    static BlockPos toadPad;
+
+    /** The Blubbering Toad from every side (a villager beside it for size), close on an eye, at night (its glow), then its eyes broken. */
+    static void toadLook(Minecraft mc, MinecraftServer server, int w) {
+        // camera stops: tick, angle round it (0 = in front), distance, eye height, broken eyes (bits), night
+        double[][] cams = {{16, 0, 15, 3.5, 0, 0}, {36, 40, 15, 5, 0, 0}, {56, 90, 16, 3.5, 0, 0}, {76, 145, 15, 6, 0, 0}, {96, 215, 15, 5, 0, 0},
+                {116, 300, 15, 4, 0, 0}, {136, 65, 7.5, 3.6, 0, 0}, {156, 0, 7.5, 2.4, 0, 0}, {176, 40, 15, 5, 0, 1}, {206, 40, 15, 5, 1, 0},
+                {236, 320, 15, 5, 3, 1}, {266, 40, 9, 4, 3, 0}};
+        String[] names = {"front", "three_quarter", "side", "back", "back_left", "left", "eye_close", "mouth_close", "night", "broken_l", "broken_both_night", "broken_close"};
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            if (w == 0) toadPad = new BlockPos(p.blockPosition().getX(), 200, p.blockPosition().getZ() + 60);
+            BlockPos c = toadPad;
+            if (c == null) return;
+            if (w == 0) {
+                level.setDayTime(6000);
+                p.setGameMode(GameType.SPECTATOR);
+                for (int dx = -20; dx <= 20; dx++) for (int dz = -20; dz <= 20; dz++) {
+                    level.setBlock(c.offset(dx, -1, dz), net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ.defaultBlockState(), 3);
+                    for (int dy = 0; dy < 12; dy++) level.setBlock(c.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                }
+                var o = com.slop.projectminecraft.registry.ModEntities.BLUBBERING_TOAD.get().create(level);
+                o.moveTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 180, 0);
+                o.setYBodyRot(180);
+                o.setYHeadRot(180);
+                o.setNoAi(true);
+                level.addFreshEntity(o);
+                toad = o;
+                var v = net.minecraft.world.entity.EntityType.VILLAGER.create(level);
+                v.moveTo(c.getX() + 5.5, c.getY(), c.getZ() - 4.5, 180, 0);
+                v.setNoAi(true);
+                level.addFreshEntity(v);
+                var cam = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
+                cam.setInvisible(true);
+                cam.setNoGravity(true);
+                cam.moveTo(c.getX() + 0.5, c.getY(), c.getZ() - 10);
+                level.addFreshEntity(cam);
+                toadCam = cam;
+                p.teleportTo(level, c.getX() + 0.5, c.getY() + 4, c.getZ() - 14, 0, 10);
+            }
+            for (double[] k : cams) if (w == (int) k[0] - 8 && toadCam != null) {
+                double a = Math.toRadians(k[1]), d = k[2];
+                double px = c.getX() + 0.5, pz = c.getZ() + 0.5;
+                double cx = px + Math.sin(a) * d, cz = pz - Math.cos(a) * d;
+                float yaw = (float) Math.toDegrees(Math.atan2(-(px - cx), pz - cz));
+                double eye = c.getY() + k[3] - 1.78;
+                float pitch = (float) Math.toDegrees(Math.atan2((c.getY() + 2.2) - (eye + 1.78), Math.hypot(px - cx, pz - cz))) * -1;
+                toadCam.moveTo(cx, eye, cz, yaw, pitch);
+                toadCam.setYHeadRot(yaw);
+                level.setDayTime(k[5] > 0 ? 18000 : 6000);
+                if (toad instanceof com.slop.projectminecraft.abno.toad.BlubberingToad bt) bt.setBroken((int) k[4]);
+                if (k[1] == 40 && k[4] > 0)
+                    level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(c).inflate(12)).forEach(net.minecraft.world.entity.Entity::discard);
+            }
+            if (w == TOAD_ANIM0 - 6 && toadCam != null) {
+                // the animations: from its left, a little above and back, wide enough to see an eye smash down ~9 blocks ahead
+                // (a villager stands there as its target, for the reach)
+                level.setDayTime(6000);
+                level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(c).inflate(12)).forEach(net.minecraft.world.entity.Entity::discard);
+                var tv = net.minecraft.world.entity.EntityType.VILLAGER.create(level);
+                tv.moveTo(c.getX() + 0.5 - 1.2, c.getY(), c.getZ() + 0.5 - 10.0, 0, 0);
+                tv.setNoAi(true);
+                level.addFreshEntity(tv);
+                double a = Math.toRadians(-68), d = 19;
+                double px = c.getX() + 0.5, pz = c.getZ() + 0.5 - 4;
+                double cx = px + Math.sin(a) * d, cz = pz - Math.cos(a) * d;
+                float yaw = (float) Math.toDegrees(Math.atan2(-(px - cx), pz - cz));
+                double eye = c.getY() + 6.5 - 1.78;
+                float pitch = (float) Math.toDegrees(Math.atan2((c.getY() + 2.0) - (eye + 1.78), Math.hypot(px - cx, pz - cz))) * -1;
+                toadCam.moveTo(cx, eye, cz, yaw, pitch);
+                toadCam.setYHeadRot(yaw);
+            }
+            if (w == TOAD_END) {
+                if (toad != null) toad.discard();
+                if (toadCam != null) toadCam.discard();
+                level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(c).inflate(12)).forEach(net.minecraft.world.entity.Entity::discard);
+                level.setDayTime(6000);
+                p.setGameMode(GameType.CREATIVE);
+            }
+        });
+        if (w >= 4 && w < TOAD_END) {
+            mc.options.hideGui = true;
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            if (toadCam != null && mc.level != null) {
+                var cam = mc.level.getEntity(toadCam.getId());
+                if (cam != null && mc.getCameraEntity() != cam) mc.setCameraEntity(cam);
+            }
+        }
+        for (int i = 0; i < cams.length; i++) if (w == (int) cams[i][0] + 10) grab(mc, "tour_toad_" + names[i]);
+        if (mc.level != null && toad != null && mc.level.getEntity(toad.getId()) instanceof com.slop.projectminecraft.abno.toad.BlubberingToad bt) {
+            int t0 = TOAD_ANIM0;
+            for (int[] sg : TOAD_SEGS) {
+                if (w == t0) {
+                    bt.setAnim(sg[0]);
+                    bt.setBroken(sg[0] == com.slop.projectminecraft.abno.toad.BlubberingToad.EYE_BREAK_L ? 1 : sg[0] == com.slop.projectminecraft.abno.toad.BlubberingToad.EYE_BREAK_R ? 2 : 0);
+                }
+                if (w >= t0 && w < t0 + sg[1] && (w - t0) % 2 == 0)
+                    grab(mc, String.format("tour_toad_%s_%03d", com.slop.projectminecraft.abno.toad.BlubberingToad.ANIMS[sg[0]], (w - t0) / 2));
+                t0 += sg[1];
+            }
+        }
+        if (w == TOAD_END + 1) mc.setCameraEntity(mc.player);
+        if (w == TOAD_END + 4) mc.options.hideGui = false;
+    }
+
     static net.minecraft.world.entity.Entity silt, siltCam;
     static BlockPos siltPad;
     /** Its animations in the look stop: {anim, ticks}. */
@@ -1954,6 +2087,283 @@ public final class LCorpTour {
         if (w == end - 4) grab(mc, "tour_silt_egg");
         if (w == end + 3) mc.setCameraEntity(mc.player);
         if (w == end + 6) mc.options.hideGui = false;
+    }
+
+    static com.slop.projectminecraft.toad.ToadCavePiece toadFPiece;
+    static int toadFStep, toadWeights;
+    static volatile int toadSit = -1;
+    static volatile int toadFServer;
+
+    /**
+     * The toad's fight, smoke-tested in a fresh cave: first "sit and wait" (you, crouched and empty-handed beside it asleep: it
+     * offers its eyeball); then three tagged golems wake it and it runs its cycle (Eyeball Weight lands once, then a clash is forced
+     * in the next wind-up), both eyes broken by forced hits (the reel, the cry check failed once, then passed), and a forced kill
+     * into its egg (the grave saved). Lockstep with the server like silt_fight.
+     */
+    static void toadFightStop(Minecraft mc, MinecraftServer server, int w) {
+        if (w == 1) soundLogger();
+        if (w == 0) {
+            toadFStep = 0;
+            toadFServer = -1;
+            toadWeights = 0;
+            toadSit = -1;
+        }
+        if (toadFStep > 1900 || toadFServer < toadFStep - 1) return;
+        int step = toadFStep++;
+        toadFightStep(mc, server, step);
+        onServer(server, p -> toadFServer = step);
+    }
+
+    static com.slop.projectminecraft.abno.toad.BlubberingToad toadBoss(ServerLevel level) {
+        if (toadFPiece == null) return null;
+        var l = level.getEntitiesOfClass(com.slop.projectminecraft.abno.toad.BlubberingToad.class, new net.minecraft.world.phys.AABB(toadFPiece.centre()).inflate(40, 30, 40));
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    static void toadFightStep(Minecraft mc, MinecraftServer server, int w) {
+        if (w == 1) soundLogger();
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            if (w == 0) {
+                p.setGameMode(GameType.SPECTATOR);
+                level.setDayTime(6000);
+                toadFPiece = null;
+                for (int[] o : new int[][]{{900, -700}, {-900, 700}, {1600, 300}, {-400, -1500}}) {
+                    if (toadFPiece != null) break;
+                    var f1 = level.findClosestBiome3d(h -> h.is(net.minecraft.world.level.biome.Biomes.PLAINS), p.blockPosition().offset(o[0], 0, o[1]), 6400, 32, 64);
+                    BlockPos at = f1 == null ? p.blockPosition().offset(o[0], 0, o[1]) : f1.getFirst();
+                    for (int k = 0; k < 36 && toadFPiece == null; k++)
+                        toadFPiece = com.slop.projectminecraft.toad.ToadServer.place(level, at.offset((k % 6) * 128, 0, (k / 6) * 128).atY(level.getSeaLevel() + 1));
+                }
+                if (toadFPiece == null) {
+                    com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad fight: no cave");
+                    return;
+                }
+                com.slop.projectminecraft.abno.toad.BlubberingToad.sleeping(level, toadFPiece.centre());
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad fight cave at {}", toadFPiece.centre().toShortString());
+            }
+            var pc = toadFPiece;
+            if (pc == null) return;
+            Vec3 c = Vec3.atBottomCenterOf(pc.centre());
+            var boss = toadBoss(level);
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 400, 0, false, false));
+            // sit and wait: you beside it, crouched, empty-handed
+            // (its entity shows once the cave's chunks are loaded round the camera)
+            if (w >= 30 && toadSit < 0 && boss != null) {
+                toadSit = w;
+                p.setGameMode(GameType.SURVIVAL);
+                p.getInventory().clearContent();
+                p.getPersistentData().remove("projectminecraft.toad_gifted");
+                Vec3 side = boss.position().add(boss.getLookAngle().multiply(1, 0, 1).normalize().scale(5.5));
+                p.teleportTo(side.x, c.y, side.z);
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad sit and wait: player at {}", p.blockPosition().toShortString());
+            }
+            if (toadSit >= 0 && w < toadSit + 300 && boss != null) {
+                Vec3 side = boss.position().add(new Vec3(-net.minecraft.util.Mth.sin(boss.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD), 0, net.minecraft.util.Mth.cos(boss.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD)).scale(5.5));
+                p.connection.teleport(side.x, c.y, side.z, boss.getYRot() + 180, 15);
+            }
+            if (toadSit >= 0 && w == toadSit + 300) {
+                int eyes = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(20),
+                        it -> it.getItem().is(com.slop.projectminecraft.abno.toad.ToadItems.MELTED_EYEBALL.get())).size()
+                        + p.getInventory().countItem(com.slop.projectminecraft.abno.toad.ToadItems.MELTED_EYEBALL.get());
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad sit and wait: eyeballs offered {}, gifted flag {}", eyes, p.getPersistentData().getBoolean("projectminecraft.toad_gifted"));
+                p.getInventory().clearContent();
+                level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+                p.setGameMode(GameType.SPECTATOR);
+            }
+            if (toadSit >= 0 && w == Math.max(360, toadSit + 320)) {
+                double[][] at = {{-5, -9}, {-10, -3}, {3, -10}};
+                for (double[] a : at) {
+                    var g = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level);
+                    g.moveTo(c.x + a[0], c.y + 0.5, c.z + a[1], 0, 0);
+                    g.setNoAi(true);
+                    g.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+                    g.setHealth(1000);
+                    g.addTag(com.slop.projectminecraft.abno.toad.ToadFight.TARGET_TAG);
+                    level.addFreshEntity(g);
+                }
+            }
+            if (w >= 350) {
+                // side on to it, the golems ahead of it (its slams and lashes cross the frame)
+                Vec3 d = new Vec3(-4, 0, -7.3).normalize(), side = new Vec3(-d.z, 0, d.x);
+                look(p, c.add(d.scale(3.5)).add(side.scale(12)).add(0, 4.5, 0), c.add(d.scale(4)).add(0, 1.6, 0));
+            } else if (w >= 2 && toadSit < 0) look(p, c.add(-10, 5, -8), c.add(0, 2, 0));
+            if (boss != null && w >= 380 && w < 1050) {
+                // Eyeball Weight: the first lands; in the next one's wind-up it's hit hard (a clash)
+                if (boss.anim() == com.slop.projectminecraft.abno.toad.BlubberingToad.EYEBALL_WEIGHT && boss.animTicks() == 1) {
+                    toadWeights++;
+                    com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad Eyeball Weight #{}", toadWeights);
+                }
+                if (toadWeights >= 2 && boss.anim() == com.slop.projectminecraft.abno.toad.BlubberingToad.EYEBALL_WEIGHT && boss.animTicks() == 20)
+                    toadHit(level, boss, -1, 30);
+            }
+            if (boss != null && w >= 1050 && w < 1090 && w % 10 == 0) toadHit(level, boss, 0, 30);   // its left eye
+            if (boss != null && w >= 1250 && w < 1290 && w % 10 == 0) toadHit(level, boss, 1, 30);   // its right eye: the cry check comes (and fails)
+            if (boss != null && w == 1480) boss.fight.forceWail(level);
+            if (boss != null && w >= 1500 && w < 1540 && w % 10 == 0) toadHit(level, boss, -1, 15);  // ... and is stopped
+            if (boss != null && w == 1760) {
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad forced kill (hp {})", (int) boss.getHealth());
+                boss.setHealth(1);
+                boss.hurt(level.damageSources().genericKill(), 1000);
+            }
+            if (w == 1885) {
+                boolean egg = false;
+                for (BlockPos b : BlockPos.betweenClosed(pc.centre().offset(-20, -3, -20), pc.centre().offset(20, 8, 20)))
+                    if (level.getBlockState(b).is(com.slop.projectminecraft.toad.ToadBlocks.EGG.get())) egg = true;
+                int drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(30)).size();
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad egg in the cave: {}, boss gone: {}, drops {}", egg, toadBoss(level) == null, drops);
+            }
+            if (w == 1900) {
+                level.getEntitiesOfClass(net.minecraft.world.entity.animal.IronGolem.class, new net.minecraft.world.phys.AABB(c, c).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
+                p.setGameMode(GameType.CREATIVE);
+            }
+        });
+        int sit = toadSit;
+        mc.options.keyShift.setDown(sit >= 0 && w > sit + 2 && w < sit + 298);
+        if (w == 360) mc.options.gamma().set(1.0);
+        if (w >= 4 && w < 1900) {
+            mc.options.hideGui = true;
+            mc.options.setCameraType(sit >= 0 && w < sit + 300 ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
+        }
+        if (w == 1900) mc.options.gamma().set(0.5);
+        if (w == 20) grab(mc, "tour_toad_fight_asleep");
+        if (sit >= 0 && (w == sit + 120 || w == sit + 240 || w == sit + 285)) grab(mc, "tour_toad_fight_sit_" + (w - sit));
+        if (w >= 370 && w < 1050 && w % 4 == 0) grab(mc, String.format("tour_toad_fight_a%04d", w));
+        if (w >= 1050 && w < 1760 && w % 10 == 0) grab(mc, String.format("tour_toad_fight_b%04d", w));
+        if (w >= 1810 && w < 1860) grab(mc, String.format("tour_toad_fight_death%04d", w));
+        if (w == 1902) mc.options.hideGui = false;
+    }
+
+    /** A forced blow on the toad from one of the golems: {@code part} 0 / 1 its left / right eye, -1 its body. */
+    static void toadHit(ServerLevel level, com.slop.projectminecraft.abno.toad.BlubberingToad boss, int part, float dmg) {
+        var g = level.getEntitiesOfClass(net.minecraft.world.entity.animal.IronGolem.class, boss.getBoundingBox().inflate(30)).stream().findFirst().orElse(null);
+        if (g == null) return;
+        boss.invulnerableTime = 0;
+        boolean took = part < 0 ? boss.hurt(level.damageSources().mobAttack(g), dmg) : boss.getParts()[part].hurt(level.damageSources().mobAttack(g), dmg);
+        com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad hit {} for {}: {} (hp {}, broken {})", part < 0 ? "body" : part == 0 ? "left eye" : "right eye", (int) dmg, took,
+                (int) boss.getHealth(), boss.broken());
+    }
+
+    static com.slop.projectminecraft.toad.ToadCavePiece toadCavePiece, toadNatural;
+    static int toadCStep;
+    static volatile int toadCServer;
+
+    /**
+     * The toad's cave: carved under plains, seen from the air (the hole and its resin rim), down the tunnel, from its mouth across
+     * the dome (as the battle map), round the dome, the toad asleep in the middle, left behind (the gloom off); then a natural
+     * one placed the way world generation would (/place structure) and looked into. Lockstep with the server like silt_island.
+     */
+    static void toadCave(Minecraft mc, MinecraftServer server, int w) {
+        if (w == 0) {
+            toadCStep = 0;
+            toadCServer = -1;
+        }
+        if (toadCStep > 1200 || toadCServer < toadCStep - 1) return;
+        int step = toadCStep++;
+        toadCaveStep(mc, server, step);
+        onServer(server, p -> toadCServer = step);
+    }
+
+    static void toadCaveStep(Minecraft mc, MinecraftServer server, int w) {
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            if (w == 0) {
+                p.setGameMode(GameType.SPECTATOR);
+                level.setDayTime(6000);
+                // well away from the other stops' platforms (they'd read as the ground)
+                var f1 = level.findClosestBiome3d(h -> h.is(net.minecraft.world.level.biome.Biomes.PLAINS), p.blockPosition().offset(900, 0, -700), 6400, 32, 64);
+                BlockPos at = f1 == null ? p.blockPosition().offset(900, 0, -700) : f1.getFirst();
+                for (int k = 0; k < 36 && toadCavePiece == null; k++)   // a 6x6 grid: plenty of plains are cut by rivers
+                    toadCavePiece = com.slop.projectminecraft.toad.ToadServer.place(level, at.offset((k % 6) * 128, 0, (k / 6) * 128).atY(level.getSeaLevel() + 1));
+                if (toadCavePiece == null) {
+                    com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad cave: no land would hold it near {}", at.toShortString());
+                    return;
+                }
+                var t = com.slop.projectminecraft.abno.toad.BlubberingToad.sleeping(level, toadCavePiece.centre());
+                if (t != null) t.setNoAi(true);
+                toad = t;
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad cave at {}, tunnel out at {}", toadCavePiece.centre().toShortString(),
+                        toadCavePiece.entrance().toShortString());
+            }
+            var pc = toadCavePiece;
+            if (pc == null) return;
+            Vec3 c = Vec3.atBottomCenterOf(pc.centre());
+            Vec3 ent = Vec3.atBottomCenterOf(pc.entrance());
+            Vec3 mouth = pc.tunnel(0.04f), inT = pc.tunnel(0.12f), out = pc.tunnel(0.8f), down = pc.tunnel(0.55f);
+            Vec3 dir = mouth.subtract(c).normalize();
+            if (w >= 2 && w < 90) look(p, ent.add(-9, 10, -9), ent.add(0, -2, 0));                     // the hole in the ground
+            if (w >= 90 && w < 170) look(p, out.add(0, 2.2, 0), down.add(0, 1.6, 0));                  // down the tunnel
+            if (w >= 170 && w < 260) look(p, c.add(dir.scale(com.slop.projectminecraft.toad.ToadCavePiece.RW - 10)).add(0, 4, 0), c.add(0, 1.5, 0)); // just in from the mouth, across the dome
+            if (w >= 260 && w < 340) look(p, c.subtract(dir.scale(16)).add(0, 5, 0), mouth.add(0, 2.5, 0)); // back at the lit mouth
+            if (w >= 340 && w < 420) look(p, c.add(dir.z * 16, 7, -dir.x * 16), c.subtract(dir.z * 12, -1, -dir.x * 12)); // across, side on
+            if (w >= 420 && w < 500) look(p, c.add(dir.x * 7 + dir.z * 5, 3.5, dir.z * 7 - dir.x * 5), c.add(0, 2.5, 0)); // the toad, close
+            if (w >= 500 && w < 580) look(p, c.add(0, 18, 0), c.add(0.1, 0, 0.1));                      // from the ceiling down
+            if (w >= 580 && w < 660) look(p, ent.add(-24, 18, -24), ent);                              // left behind: off
+            if (w == 660) {
+                // the tour world is made without structures: one placed the way world generation would (/place structure)
+                BlockPos spot = pc.centre();
+                int res = 0;
+                // some spots won't hold one (a river in reach, too steep a climb): worldgen would skip them too, so try further on
+                for (int k = 0; k < 64 && res <= 0; k++) {
+                    spot = pc.centre().offset(400 + (k % 8) * 128, 0, (k / 8) * 128);
+                    // laid out first on the terrain noise (as worldgen does, no chunks loaded): only a spot that holds one is loaded and placed
+                    var st0 = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(com.slop.projectminecraft.ProjectMinecraft.id("toad_cave"));
+                    var gen0 = level.getChunkSource().getGenerator();
+                    var ss0 = st0.generate(level.registryAccess(), gen0, gen0.getBiomeSource(), level.getChunkSource().randomState(), level.getStructureManager(),
+                            level.getSeed(), new net.minecraft.world.level.ChunkPos(spot), 0, level, b -> true);
+                    if (!ss0.isValid()) continue;
+                    var bb = ss0.getBoundingBox();
+                    for (int cx = bb.minX() >> 4; cx <= bb.maxX() >> 4; cx++)
+                        for (int cz = bb.minZ() >> 4; cz <= bb.maxZ() >> 4; cz++) level.getChunk(cx, cz);
+                    try {
+                        res = server.getCommands().getDispatcher().execute("place structure projectminecraft:toad_cave "
+                                + spot.getX() + " 64 " + spot.getZ(), server.createCommandSourceStack().withSuppressedOutput());
+                    } catch (Exception ex) {
+                        com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad place structure at {}: {}", spot.toShortString(), ex.getMessage());
+                        res = 0;
+                    }
+                }
+                toadNatural = null;
+                if (res > 0) {
+                    // /place structure keeps no start in the chunk: lay the same one out again (same seed and chunk, so the same piece)
+                    var st = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(com.slop.projectminecraft.ProjectMinecraft.id("toad_cave"));
+                    var gen = level.getChunkSource().getGenerator();
+                    var ss = st.generate(level.registryAccess(), gen, gen.getBiomeSource(), level.getChunkSource().randomState(), level.getStructureManager(),
+                            level.getSeed(), new net.minecraft.world.level.ChunkPos(spot), 0, level, b -> true);
+                    if (ss.isValid())
+                        for (var piece : ss.getPieces()) if (piece instanceof com.slop.projectminecraft.toad.ToadCavePiece tc) toadNatural = tc;
+                }
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("[tour] toad natural cave via worldgen near {}: {} {}", spot.toShortString(), res > 0 ? "placed" : "refused",
+                        toadNatural == null ? "(piece not found)" : "at " + toadNatural.centre().toShortString());
+            }
+            if (toadNatural != null) {
+                Vec3 nc = Vec3.atBottomCenterOf(toadNatural.centre()), ne = Vec3.atBottomCenterOf(toadNatural.entrance());
+                if (w >= 662 && w < 760) look(p, ne.add(-10, 12, -10), ne.add(0, -2, 0));
+                if (w >= 760 && w < 860) look(p, toadNatural.tunnel(0.1f).add(0, 2.4, 0), nc.add(0, 2, 0));
+            }
+            if (w == 862) {
+                if (toad != null) toad.discard();
+                p.setGameMode(GameType.CREATIVE);
+            }
+        });
+        if (w >= 4 && w < 862) {
+            mc.options.hideGui = true;
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+        }
+        if (w == 86) grab(mc, "tour_toadcave_hole");
+        if (w == 166) grab(mc, "tour_toadcave_tunnel");
+        if (w == 250) grab(mc, "tour_toadcave_dome");
+        if (w == 252) mc.options.gamma().set(1.0);
+        if (w == 256) grab(mc, "tour_toadcave_dome_bright");
+        if (w == 258) mc.options.gamma().set(0.5);
+        if (w == 336) grab(mc, "tour_toadcave_mouth");
+        if (w == 416) grab(mc, "tour_toadcave_side");
+        if (w == 496) grab(mc, "tour_toadcave_toad");
+        if (w == 576) grab(mc, "tour_toadcave_above");
+        if (w == 656) grab(mc, "tour_toadcave_left");
+        if (w == 756) grab(mc, "tour_toadcave_natural_hole");
+        if (w == 856) grab(mc, "tour_toadcave_natural_dome");
+        if (w == 864) mc.options.hideGui = false;
     }
 
     static BlockPos siltReef, siltNatural;
@@ -2401,6 +2811,311 @@ public final class LCorpTour {
         if (w == 262) mc.setScreen(null);
     }
 
+    /** Cavernous Wailing, to look at and at work: the suit from all round, the crown and boots close, the maul in first and third
+     *  person, the icons; then Hong Lu's burst on a husk (the blob), Sinclair's round you (the bubble, its eye, the ring and spines),
+     *  blows on the bubble until it pops, and the gift on a heavy blow, all logged. */
+    static void toadGear(Minecraft mc, MinecraftServer server, int w) {
+        double[][] cams = {{16, 0, 2.8, 0}, {28, 60, 2.8, 0}, {40, 180, 2.8, 0}, {52, 300, 2.8, 0}, {64, 20, 1.2, 0.75}, {76, 30, 1.8, -0.9}};
+        String[] names = {"front", "side", "back", "left", "crown", "boots"};
+        if (w == 1) soundLogger();
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            if (w == 0) {
+                server.setDifficulty(Difficulty.NORMAL, true);
+                level.setDayTime(6000);
+                p.setGameMode(GameType.SURVIVAL);
+                p.getAbilities().invulnerable = true;
+                gearPad = new BlockPos(p.blockPosition().getX(), 200, p.blockPosition().getZ() + 60);
+                for (int dx = -8; dx <= 8; dx++) for (int dz = -6; dz <= 12; dz++) {
+                    level.setBlock(gearPad.offset(dx, -1, dz), net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ.defaultBlockState(), 3);
+                    for (int dy = 0; dy < 6; dy++) level.setBlock(gearPad.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                }
+                p.getInventory().clearContent();
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.CROWN.get()));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.SUIT.get()));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.LEGGINGS.get()));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.BOOTS.get()));
+                p.setData(com.slop.projectminecraft.abno.GiftSlots.GIFTS, new java.util.ArrayList<>());
+                boolean g = com.slop.projectminecraft.abno.GiftSlots.insert(p, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.MELTED_EYEBALL.get()));
+                p.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.MACE.get()));
+                int k = 1;
+                for (var it : com.slop.projectminecraft.abno.toad.ToadItems.GEAR) if (k < 8 && it.get() != com.slop.projectminecraft.abno.toad.ToadItems.MACE.get())
+                    p.getInventory().setItem(k++, new net.minecraft.world.item.ItemStack(it.get()));
+                p.getInventory().setItem(8, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.MELTED_EYEBALL.get()));
+                p.getInventory().selected = 0;
+                p.teleportTo(level, gearPad.getX() + 0.5, gearPad.getY(), gearPad.getZ() + 0.5, 180, 0);
+                var cam = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
+                cam.setInvisible(true);
+                cam.setNoGravity(true);
+                cam.moveTo(gearPad.getX() + 0.5, gearPad.getY(), gearPad.getZ() - 2);
+                level.addFreshEntity(cam);
+                gearCam = cam;
+                var rs = com.slop.projectminecraft.abno.ExtractionRecipes.all().stream().filter(r -> r.abno().equals("blubbering_toad")).toList();
+                log("toad gear: gift worn " + g + ", armour " + p.getArmorValue() + ", recipes " + rs.stream().map(r -> r.result().getItem() + "/" + r.pe()).toList());
+            }
+            double px = gearPad.getX() + 0.5, py = gearPad.getY(), pz = gearPad.getZ() + 0.5;
+            for (double[] c : cams) if (w == (int) c[0] - 4 && gearCam != null) {
+                double a = Math.toRadians(c[1]), d = c[2];
+                double cx = px - Math.sin(a) * d, cz = pz - Math.cos(a) * d;
+                float yaw = (float) Math.toDegrees(Math.atan2(-(px - cx), pz - cz));
+                gearCam.moveTo(cx, py - 0.25 + c[3], cz, yaw, c[3] > 0 ? 12 : c[3] < 0 ? 18 : 4);
+                gearCam.setYHeadRot(yaw);
+            }
+            if (w == 88) p.teleportTo(level, px, py, pz, 0, 0);
+            // the bursts: husks ahead (+z), the camera off to the side
+            if (w == 190) {
+                siltHusks.forEach(net.minecraft.world.entity.Entity::discard);
+                siltHusks.clear();
+                p.teleportTo(level, px, py, pz, 0, 0);
+                siltHusk(level, px, py, pz + 2.3);
+                siltHusk(level, px - 2.2, py, pz + 1.6);
+                siltHusk(level, px + 2.4, py, pz - 1.2);
+                if (gearCam != null) {
+                    gearCam.moveTo(px + 6.5, py + 0.6, pz + 1.0, 90, 10);
+                    gearCam.setYHeadRot(90);
+                }
+                p.resetAttackStrengthTicker();
+            }
+            var main = siltHusks.isEmpty() ? null : siltHusks.get(0);
+            if (w == 214) {
+                p.getInventory().selected = 0;
+                p.getMainHandItem().use(level, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                log("toad gear: Hong Lu's: primed " + com.slop.projectminecraft.abno.toad.CavernousWailing.primed(p.getMainHandItem(), level));
+            }
+            if (w == 222 && main != null) {
+                float hb = main.getHealth();
+                p.attack(main);
+                p.resetAttackStrengthTicker();
+                log(String.format("toad gear: the blow: %.1f, Tremor %d, primed after %s", hb - main.getHealth(), com.slop.projectminecraft.abno.toad.ToadEffects.tremor(main),
+                        com.slop.projectminecraft.abno.toad.CavernousWailing.primed(p.getMainHandItem(), level)));
+                toadHb = main.getHealth();
+            }
+            if (w == 240 && main != null) log("toad gear: the bubble waits on it: " + (com.slop.projectminecraft.abno.toad.WailingFx.bubbleOn(main) != null));
+            if (w == 252 && main != null) {
+                p.attack(main);
+                p.resetAttackStrengthTicker();
+                log(String.format("toad gear: the second blow bursts it: %.1f in all, Tremor now %d, effects %s, bubble left %s", toadHb - main.getHealth(),
+                        com.slop.projectminecraft.abno.toad.ToadEffects.tremor(main), effects(main), com.slop.projectminecraft.abno.toad.WailingFx.bubbleOn(main) != null));
+            }
+            if (w == 300) {
+                p.getCooldowns().removeCooldown(com.slop.projectminecraft.abno.toad.ToadItems.MACE.get());
+                p.setShiftKeyDown(true);
+                toadHps = hp(siltHusks);
+                p.getMainHandItem().use(level, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                p.setShiftKeyDown(false);
+            }
+            if (w == 300 + com.slop.projectminecraft.abno.toad.WailingFx.BURST_AT + 2) {
+                log("toad gear: Sinclair's burst: husks " + toadHps + " -> " + hp(siltHusks) + ", " + siltHusks.stream().map(LCorpTour::effects).toList());
+                log(String.format("toad gear: on me: absorption %.1f, effects %s", p.getAbsorptionAmount(), effects(p)));
+            }
+            // blows on the bubble until it pops; the gift answers the heavy one
+            if (w == 352 && main != null) {
+                p.getAbilities().invulnerable = false;
+                p.invulnerableTime = 0;
+                float hb = p.getHealth(), ab = p.getAbsorptionAmount();
+                p.hurt(level.damageSources().mobAttack(main), 3);
+                log(String.format("toad gear: a 3 blow on the bubble: health %.1f -> %.1f, absorption %.1f -> %.1f, the husk %s", hb, p.getHealth(), ab, p.getAbsorptionAmount(), effects(main)));
+            }
+            if (w == 364 && main != null) {
+                p.invulnerableTime = 0;
+                float hb = p.getHealth(), ab = p.getAbsorptionAmount();
+                p.hurt(level.damageSources().mobAttack(main), 10);
+                log(String.format("toad gear: a 10 blow: health %.1f -> %.1f, absorption %.1f -> %.1f, me %s, the husk %s", hb, p.getHealth(), ab, p.getAbsorptionAmount(), effects(p), effects(main)));
+            }
+            if (w == 372 && main != null) log("toad gear: after the pop: me " + effects(p) + ", the husk " + effects(main));
+            if (w == 410) {
+                siltHusks.forEach(net.minecraft.world.entity.Entity::discard);
+                siltHusks.clear();
+                p.getAbilities().invulnerable = false;
+                p.setGameMode(GameType.CREATIVE);
+            }
+        });
+        boolean camOn = (w >= 4 && w < 88) || (w >= 194 && w < 344);
+        if (camOn) {
+            mc.options.hideGui = true;
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            if (gearCam != null && mc.level != null) {
+                var c = mc.level.getEntity(gearCam.getId());
+                if (c != null && mc.getCameraEntity() != c) mc.setCameraEntity(c);
+            }
+        }
+        for (int i = 0; i < cams.length; i++) if (w == (int) cams[i][0] + 6) grab(mc, "tour_toad_gear_" + names[i]);
+        if (w == 88 || w == 344) {
+            mc.setCameraEntity(mc.player);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui = false;
+        }
+        if (w == 100) grab(mc, "tour_toad_gear_fp");
+        if (w == 106) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        if (w == 116) grab(mc, "tour_toad_gear_hand");
+        if (w == 120) mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        if (w == 130) grab(mc, "tour_toad_gear_hand_front");
+        if (w == 134) mc.options.setCameraType(CameraType.FIRST_PERSON);
+        if (w == 150) mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+        if (w == 166) grab(mc, "tour_toad_gear_icons");
+        if (w == 172) mc.setScreen(null);
+        if (w >= 216 && w < 272 && w % 2 == 0) grab(mc, String.format("tour_toad_gear_blob%03d", w));
+        if (w >= 302 && w < 344 && w % 2 == 0) grab(mc, String.format("tour_toad_gear_bubble%03d", w - 30));
+        if (w == 354) grab(mc, "tour_toad_gear_bubbled_fp");
+    }
+
+    static final java.util.List<net.minecraft.world.entity.monster.Zombie> resoZ = new java.util.ArrayList<>();
+    static double[] resoAt = new double[3];
+
+    /** Cavernous Wailing's resonance: Endless Croohoo on zombies near (not far), then Reverb: bursts, true damage, thrown up, stunned. */
+    static void toadReso(Minecraft mc, MinecraftServer server, int w) {
+        if (w == 1) soundLogger();
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            if (w == 0) {
+                server.setDifficulty(Difficulty.NORMAL, true);
+                level.setDayTime(6000);
+                p.setGameMode(GameType.SURVIVAL);
+                p.getAbilities().invulnerable = true;
+                gearPad = new BlockPos(p.blockPosition().getX(), 200, p.blockPosition().getZ() + 60);
+                for (int dx = -16; dx <= 16; dx++) for (int dz = -16; dz <= 16; dz++) {
+                    level.setBlock(gearPad.offset(dx, -1, dz), net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ.defaultBlockState(), 3);
+                    for (int dy = 0; dy < 6; dy++) level.setBlock(gearPad.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                }
+                p.getInventory().clearContent();
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.CROWN.get()));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.SUIT.get()));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.LEGGINGS.get()));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.BOOTS.get()));
+                p.setData(com.slop.projectminecraft.abno.GiftSlots.GIFTS, new java.util.ArrayList<>());
+                com.slop.projectminecraft.abno.GiftSlots.insert(p, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.MELTED_EYEBALL.get()));
+                p.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.abno.toad.ToadItems.MACE.get()));
+                p.getInventory().selected = 0;
+                p.teleportTo(level, gearPad.getX() + 0.5, gearPad.getY(), gearPad.getZ() + 0.5, 0, 0);
+                var cam = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
+                cam.setInvisible(true);
+                cam.setNoGravity(true);
+                cam.moveTo(gearPad.getX() + 11.5, gearPad.getY() + 4, gearPad.getZ() + 3.5, 90, 22);
+                cam.setYHeadRot(90);
+                level.addFreshEntity(cam);
+                gearCam = cam;
+                log("toad reso: resonating " + com.slop.projectminecraft.abno.toad.CroohooResonance.resonating(p));
+            }
+            double px = gearPad.getX() + 0.5, py = gearPad.getY(), pz = gearPad.getZ() + 0.5;
+            if (w == 10) {
+                resoZ.forEach(net.minecraft.world.entity.Entity::discard);
+                resoZ.clear();
+                double[][] at = {{0, 4}, {-3, 6}, {0, 13}};
+                for (double[] a : at) {
+                    var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+                    z.moveTo(px + a[0], py, pz + a[1], 180, 0);
+                    z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
+                    z.setHealth(200);
+                    z.setPersistenceRequired();
+                    z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER_HELMET));
+                    level.addFreshEntity(z);
+                    resoZ.add(z);
+                }
+                com.slop.projectminecraft.abno.toad.ToadEffects.addTremor(resoZ.get(0), 6);
+                resoZ.get(0).addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 400, 0));
+            }
+            if (w == 40) {
+                StringBuilder b = new StringBuilder();
+                for (var z : resoZ) b.append(String.format("%.1f blocks %s; ", z.distanceTo(p), effects(z)));
+                log("toad reso: Endless Croohoo: " + b);
+                // hold them where they are for the burst (the near two, close; the far one, out of reach)
+                resoZ.get(0).teleportTo(px, py, pz + 3);
+                resoZ.get(1).teleportTo(px - 3, py, pz + 4);
+                resoZ.get(2).teleportTo(px, py, pz + 13);
+            }
+            if (w == 60) {
+                com.slop.projectminecraft.abno.toad.CroohooResonance.press(p);
+                log("toad reso: Reverb: " + com.slop.projectminecraft.abno.toad.CroohooResonance.last);
+                for (int i = 0; i < 3; i++) resoAt[i] = resoZ.get(i).getY();
+            }
+            if (w == 66) log(String.format("toad reso: thrown up: %.2f, %.2f; the far one %.2f",
+                    resoZ.get(0).getY() - resoAt[0], resoZ.get(1).getY() - resoAt[1], resoZ.get(2).getY() - resoAt[2]));
+            if (w == 70) {
+                for (int i = 0; i < 3; i++) resoAt[i] = resoZ.get(i).position().horizontalDistance();
+                p.getAbilities().invulnerable = false;
+                p.setHealth(20);
+            }
+            if (w == 86) {
+                StringBuilder b = new StringBuilder();
+                for (var z : resoZ) b.append(String.format("stunned %s moved %.2f; ", com.slop.projectminecraft.abno.toad.CroohooResonance.stunned(z),
+                        Math.abs(z.position().horizontalDistance() - resoAt[resoZ.indexOf(z)])));
+                log("toad reso: stun: " + b + "my health " + p.getHealth());
+                com.slop.projectminecraft.abno.toad.CroohooResonance.press(p);
+            }
+            if (w == 92) {
+                for (int i = 0; i < 3; i++) resoAt[i] = resoZ.get(i).position().horizontalDistance();
+                log("toad reso: stunned after 1.5 s: " + resoZ.stream().map(com.slop.projectminecraft.abno.toad.CroohooResonance::stunned).toList());
+            }
+            if (w == 130) {
+                StringBuilder b = new StringBuilder();
+                for (var z : resoZ) b.append(String.format("moved %.2f; ", Math.abs(z.position().horizontalDistance() - resoAt[resoZ.indexOf(z)])));
+                log("toad reso: free again: " + b + "my health " + p.getHealth());
+                p.getAbilities().invulnerable = true;
+            }
+            // close on a zombie (Tremor's spikes; the stun's stars; Hong Lu's burst), then back out wide
+            java.util.function.Consumer<net.minecraft.world.entity.LivingEntity> close = z -> {
+                if (gearCam != null) {
+                    gearCam.moveTo(z.getX() + 2.6, z.getY() + 1.2, z.getZ() + 0.3, 90, 14);
+                    gearCam.setYHeadRot(90);
+                }
+            };
+            if (w == 20 || w == 72) close.accept(resoZ.get(0));
+            if ((w == 50 || w == 96) && gearCam != null) {
+                gearCam.moveTo(px + 11, py + 4, pz + 3.5, 90, 22);
+                gearCam.setYHeadRot(90);
+            }
+            if (w == 146) {
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.slop.projectminecraft.abno.toad.ToadEffects.TREMOR, 400, 4));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.slop.projectminecraft.abno.toad.ToadEffects.GLOOMINESS, 400, 0));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.slop.projectminecraft.abno.toad.ToadEffects.BLUBBERBUBBLE, 400, 1));
+            }
+            if (w == 168) {
+                p.removeEffect(com.slop.projectminecraft.abno.toad.ToadEffects.TREMOR);
+                p.removeEffect(com.slop.projectminecraft.abno.toad.ToadEffects.GLOOMINESS);
+                var z = resoZ.get(1);
+                z.teleportTo(px - 1, py, pz + 3);
+                z.setNoAi(true);
+                com.slop.projectminecraft.abno.toad.ToadEffects.addTremor(z, 5);
+                com.slop.projectminecraft.abno.toad.WailingFx.start(level, com.slop.projectminecraft.abno.toad.WailingFx.BLOB, z, p);
+            }
+            if (w == 172) close.accept(resoZ.get(1));
+            if (w == 186) {
+                var fx = com.slop.projectminecraft.abno.toad.WailingFx.bubbleOn(resoZ.get(1));
+                if (fx != null) fx.hitAgain(p);
+                log("toad reso: Hong Lu's burst for its drops: " + (fx != null));
+            }
+            if (w == 240) {
+                resoZ.forEach(net.minecraft.world.entity.Entity::discard);
+                resoZ.clear();
+                p.getAbilities().invulnerable = false;
+                p.setGameMode(GameType.CREATIVE);
+            }
+        });
+        boolean camOn = (w >= 4 && w < 140) || (w >= 170 && w < 220);
+        if (camOn) {
+            mc.options.hideGui = true;
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            if (gearCam != null && mc.level != null) {
+                var c = mc.level.getEntity(gearCam.getId());
+                if (c != null && mc.getCameraEntity() != c) mc.setCameraEntity(c);
+            }
+        }
+        if (w >= 24 && w < 48 && w % 2 == 0) grab(mc, String.format("tour_toad_reso_spikes%03d", w));
+        if (w >= 56 && w < 72 && w % 2 == 0) grab(mc, String.format("tour_toad_reso_reverb%03d", w));
+        if (w >= 74 && w < 92 && w % 2 == 0) grab(mc, String.format("tour_toad_reso_stun%03d", w));
+        if (w >= 184 && w < 210 && w % 2 == 0) grab(mc, String.format("tour_toad_reso_drops%03d", w));
+        if ((w == 140 || w == 220) && mc.player != null) {
+            mc.setCameraEntity(mc.player);
+            mc.options.hideGui = false;
+        }
+        if (w == 150) mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+        if (w == 160) grab(mc, "tour_toad_reso_icons");
+        if (w == 164) mc.setScreen(null);
+    }
+
+    static float toadHb;
+    static String toadHps = "";
+
     static final java.util.List<net.minecraft.world.entity.monster.Husk> siltHusks = new java.util.ArrayList<>();
     static net.minecraft.world.entity.animal.Cow siltCow;
 
@@ -2751,6 +3466,469 @@ public final class LCorpTour {
 
     static BlockPos clockAt;
     static net.minecraft.world.entity.raid.Raid clockRaid;
+
+    /** Every abnormality: a second one standing out in the ruin (left by a breach whose chunk loaded late) is removed, and
+     *  one off its spot in its unit is put back on it (Scorched Girl left behind her door). */
+    static void strays(Minecraft mc, MinecraftServer server, int w) {
+        String[] abnos = {"dreaming", "onesin", "scorched", "mountain", "freischutz"};
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            if (w == 40) for (String a : abnos) {
+                var c = consoleOf(level, a);
+                if (c == null) {
+                    log("strays: no console for " + a);
+                    continue;
+                }
+                var in = level.getEntitiesOfClass(c.profile().resident(), c.cell());
+                if (in.isEmpty()) {
+                    log("strays: " + a + " has nobody in its unit yet");
+                    continue;
+                }
+                var e = in.get(0).getType().create(level);
+                var cc = c.cell().getCenter();
+                var out = Vec3.atBottomCenterOf(c.getBlockPos()).add(Vec3.atBottomCenterOf(c.getBlockPos()).subtract(cc.x, c.getBlockPos().getY(), cc.z).normalize().scale(2));
+                e.moveTo(out.x, c.getBlockPos().getY(), out.z, 0, 0);
+                if (e instanceof net.minecraft.world.entity.Mob m) m.setPersistenceRequired();
+                level.addFreshEntity(e);
+                if (a.equals("scorched")) {
+                    var her = in.get(0);
+                    her.moveTo(c.cell().minX + 0.6, her.getY(), c.cell().minZ + 0.6, her.getYRot(), 0);
+                    log("strays: scorched moved off her spot to " + her.blockPosition().toShortString() + ", home " + c.home().toShortString());
+                }
+                log("strays: " + a + " stray placed at " + e.blockPosition().toShortString() + "; in ruin now " + count(level, c));
+            }
+            if (w == 120) for (String a : abnos) {
+                var c = consoleOf(level, a);
+                if (c == null) continue;
+                var in = level.getEntitiesOfClass(c.profile().resident(), c.cell());
+                String spot = in.isEmpty() ? "" : String.format(" (%.2f from its spot)", Math.sqrt(in.get(0).position().distanceToSqr(Vec3.atBottomCenterOf(c.home()))));
+                log("strays: " + a + " after: " + count(level, c) + spot);
+            }
+        });
+    }
+
+    static String count(ServerLevel level, com.slop.projectminecraft.abno.WorkConsoleBlockEntity c) {
+        var all = level.getEntitiesOfClass(c.profile().resident(), c.cell().inflate(48, 8, 48));
+        long inCell = all.stream().filter(e -> c.cell().contains(e.position())).count();
+        return all.size() + " near, " + inCell + " in the unit";
+    }
+
+    static BlockPos pcPos, tapPos, farPc;
+    static long workStart = -1;
+    static int xpBefore;
+
+    /** The facility PC and the tap: an old ruin's lectern swapped for them, LC-OS (boot, desktop, a file part locked, one open,
+     *  the upgrades, facility, logs, manual), buying upgrades, a work's exp and faster boxes, Medical Bay, the tap, drinking up
+     *  to the overdose, and Emergency Recall to a second PC. */
+    static void terminal(Minecraft mc, MinecraftServer server, int w) {
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            var e = com.slop.projectminecraft.abno.Enkephalin.get(level);
+            if (w == 0) {
+                pcPos = piece.world(LCorpRuinsPiece.PC_X, 1, LCorpRuinsPiece.PC_Z);
+                tapPos = piece.world(LCorpRuinsPiece.PC_X, 1, LCorpRuinsPiece.TAP_Z);
+                log("terminal: pc " + level.getBlockState(pcPos).getBlock() + " at " + pcPos.toShortString() + ", tap " + level.getBlockState(tapPos).getBlock());
+                // as in a ruin from before: the lectern back, the console not knowing
+                level.setBlock(pcPos, net.minecraft.world.level.block.Blocks.LECTERN.defaultBlockState(), 3);
+                level.setBlock(tapPos, net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 3);
+                var c = consoleOf(level, "freischutz");
+                if (c != null) c.forgetPcRoom();
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 100000, 0, false, false));
+                e.add(server, e.capacity() - e.amount());
+                for (var u : com.slop.projectminecraft.ruins.Facility.UPGRADES) e.setUpgrade(server, u.id(), 0);
+                e.setObservation("onesin", 4);
+                e.setObservation("scorched", 1);
+                e.setBeaten("fluchschutze", true);
+            }
+            if (w == 50) log("terminal: after the retrofit: " + level.getBlockState(pcPos).getBlock() + ", " + level.getBlockState(tapPos).getBlock());
+            if (w == 60) {
+                var f = level.getBlockState(pcPos).getValue(com.slop.projectminecraft.ruins.LCorpBlocks.Facing.FACING);
+                Vec3 front = Vec3.atBottomCenterOf(pcPos).add(f.getStepX() * 2.6, 1.4, f.getStepZ() * 2.6).add(f.getClockWise().getStepX() * 0.8, 0, f.getClockWise().getStepZ() * 0.8);
+                look(p, front, Vec3.atCenterOf(pcPos).add(0, 0.3, 0).add(f.getClockWise().getStepX() * 0.6, 0, f.getClockWise().getStepZ() * 0.6));
+            }
+            if (w == 90) com.slop.projectminecraft.ruins.Facility.open(p, pcPos);
+            if (w == 180) {
+                int before = e.amount();
+                com.slop.projectminecraft.ruins.Facility.action(p, pcPos, com.slop.projectminecraft.ruins.Facility.BUY, 0);
+                com.slop.projectminecraft.ruins.Facility.action(p, pcPos, com.slop.projectminecraft.ruins.Facility.BUY, 0);
+                com.slop.projectminecraft.ruins.Facility.action(p, pcPos, com.slop.projectminecraft.ruins.Facility.BUY, 3);
+                com.slop.projectminecraft.ruins.Facility.action(p, pcPos, com.slop.projectminecraft.ruins.Facility.BUY, 5);
+                com.slop.projectminecraft.ruins.Facility.action(p, pcPos, com.slop.projectminecraft.ruins.Facility.BUY, 7);
+                com.slop.projectminecraft.ruins.Facility.action(p, pcPos, com.slop.projectminecraft.ruins.Facility.BUY, 8);
+                log("terminal: bought: material recovery " + e.upgrade("material_recovery") + " (Facility.yield(0.3) = " + com.slop.projectminecraft.ruins.Facility.yield(level, 0.3f) + "), work speed " + e.upgrade("work_speed") + ", tank " + e.upgrade("enkephalin_tank") + " (capacity " + e.capacity()
+                        + "), medical " + e.upgrade("medical_bay") + ", recall " + e.upgrade("emergency_recall") + "; PE " + before + " -> " + e.amount());
+            }
+            if (w == 240) {
+                p.setGameMode(GameType.SURVIVAL);
+                var c = consoleOf(level, "onesin");
+                p.teleportTo(c.getBlockPos().getX() + 0.5, c.getBlockPos().getY() + 1, c.getBlockPos().getZ() + 0.5);
+                c.resetCooldown();
+                xpBefore = p.totalExperience;
+                workStart = level.getGameTime();
+                c.action(p, com.slop.projectminecraft.abno.WorkConsoleBlockEntity.INSIGHT);
+            }
+            if (w > 240 && workStart >= 0) {
+                var c = consoleOf(level, "onesin");
+                if (c != null && !c.working()) {
+                    log("terminal: work done in " + (level.getGameTime() - workStart) + " ticks (" + c.workBoxes() + " boxes, observation 4 at work speed II), "
+                            + c.successes() + " good, exp +" + (p.totalExperience - xpBefore));
+                    workStart = -1;
+                }
+            }
+            if (w == 340) {
+                p.teleportTo(pcPos.getX() + 0.5 - 2, pcPos.getY(), pcPos.getZ() + 0.5);
+                p.removeAllEffects();
+                p.setHealth(8);
+            }
+            if (w == 380) log("terminal: medical bay: health 8 -> " + p.getHealth() + " in 40 ticks by the PC");
+            if (w == 390) {
+                int before = e.amount();
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE, 4));
+                var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(tapPos), net.minecraft.core.Direction.UP, tapPos, false);
+                var r = level.getBlockState(tapPos).useItemOn(p.getMainHandItem(), level, p, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+                int got = 0;
+                for (var st : p.getInventory().items) if (st.is(com.slop.projectminecraft.ruins.Intoxication.BOTTLE.get())) got += st.getCount();
+                log("terminal: tap " + r + ": PE " + before + " -> " + e.amount() + ", bottles of Enkephalin " + got + ", glass left " + p.getMainHandItem().getCount());
+                p.setHealth(6);
+            }
+            if (w >= 400 && w < 480 && (w - 400) % 10 == 0 && p.isAlive()) {
+                float hp = p.getHealth();
+                com.slop.projectminecraft.ruins.Intoxication.drink(p);
+                log("terminal: drink " + ((w - 400) / 10 + 1) + ": stacks " + com.slop.projectminecraft.ruins.Intoxication.stacks(p) + ", health " + hp + " -> " + p.getHealth()
+                        + ", alive " + p.isAlive());
+            }
+            if (w == 405 || w == 435 || w == 455 || w == 465) {
+                StringBuilder fx = new StringBuilder();
+                for (var in : p.getActiveEffects()) fx.append(in.getEffect().unwrapKey().map(k -> k.location().getPath()).orElse("?")).append(" ").append(in.getAmplifier() + 1).append(", ");
+                log("terminal: effects at " + w + ": " + fx);
+            }
+            if (w == 500) {
+                farPc = pcPos.offset(0, 0, 0).atY(200).offset(60, 0, 0);
+                level.setBlock(farPc.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+                level.setBlock(farPc, com.slop.projectminecraft.ruins.LCorpBlocks.FACILITY_PC.get().defaultBlockState(), 3);
+                level.setBlock(farPc.north().below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+                log("terminal: alive " + p.isAlive() + "; second PC at " + farPc.toShortString() + ", network " + e.pcs().size());
+            }
+            if (w == 520 && p.isAlive()) {
+                p.teleportTo(pcPos.getX() + 0.5 - 2, pcPos.getY(), pcPos.getZ() + 0.5);
+                com.slop.projectminecraft.ruins.Facility.action(p, pcPos, com.slop.projectminecraft.ruins.Facility.RECALL, 0);
+                log("terminal: recall: now at " + p.blockPosition().toShortString() + " (second PC " + farPc.toShortString() + ")");
+                com.slop.projectminecraft.ruins.Facility.action(p, farPc, com.slop.projectminecraft.ruins.Facility.RECALL, 0);
+                log("terminal: recall again at once: still at " + p.blockPosition().toShortString());
+            }
+            if (w == 536) {
+                p.teleportTo(pcPos.getX() + 0.5 - 2, pcPos.getY(), pcPos.getZ() + 0.5);
+                com.slop.projectminecraft.ruins.Facility.open(p, pcPos);
+            }
+            if (w == 670) p.setGameMode(GameType.SPECTATOR);
+        });
+        var scr = mc.screen instanceof com.slop.projectminecraft.client.ruins.PcScreen ps ? ps : null;
+        if (w == 80) grab(mc, "tour_pc_room");
+        if (w == 96) grab(mc, "tour_pc_boot");
+        if (w == 130) grab(mc, "tour_pc_desktop");
+        if (scr != null) {
+            if (w == 140) scr.tourOpen(0, 1);
+            if (w == 150) scr.tourScroll(60);
+            if (w == 158) scr.tourOpen(0, 0);
+            if (w == 166) scr.tourOpen(3, 0);
+            if (w == 196) scr.tourOpen(5, 0);
+            if (w == 206) scr.tourOpen(4, 0);
+            if (w == 216) scr.tourOpen(1, 7);
+            if (w == 226) scr.tourOpen(0, 6);
+            if (w >= 556 && w < 640 && (w - 556) % 12 == 0) scr.tourCam((w - 556) / 12);
+            if (w == 645) {
+                scr.exitCams();
+                log("terminal: cams: " + scr.cams().size() + " on line; camera back on the player " + (mc.getCameraEntity() == mc.player));
+            }
+            if (w == 652) mc.setScreen(null);
+        }
+        if (w == 145) grab(mc, "tour_pc_scorched");
+        if (w == 155) grab(mc, "tour_pc_scorched_scrolled");
+        if (w == 163) grab(mc, "tour_pc_onesin");
+        if (w == 171) grab(mc, "tour_pc_upgrades");
+        if (w == 190) grab(mc, "tour_pc_upgrades_bought");
+        if (w == 201) grab(mc, "tour_pc_facility");
+        if (w == 211) grab(mc, "tour_pc_logs");
+        if (w == 221) grab(mc, "tour_pc_manual");
+        if (w == 231) grab(mc, "tour_pc_fluch");
+        if (w >= 556 && w < 640 && (w - 556) % 12 == 8) grab(mc, "tour_pc_cam_" + (w - 556) / 12);
+        if (w == 648) grab(mc, "tour_pc_cam_exit");
+        if (w == 236) mc.setScreen(null);
+        if (w == 392) grab(mc, "tour_pc_bottle");
+        if (w == 485 && mc.player != null && !mc.player.isAlive()) mc.player.respawn();
+        if (w == 530) grab(mc, "tour_pc_recalled");
+    }
+
+    static Vec3 upkeepAt;
+    static float upkeepHp;
+
+    /** Every upgrade that acts on its own, the Suppress button on the consoles that breach, the Mountain's drops, the eased Dreaming Current. */
+    static void upkeep(Minecraft mc, MinecraftServer server, int w) {
+        final String F = "com.slop.projectminecraft.ruins.Facility";
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            var e = com.slop.projectminecraft.abno.Enkephalin.get(level);
+            var S = com.slop.projectminecraft.abno.WorkConsoleBlockEntity.SUPPRESS;
+            if (w == 0) {
+                p.setGameMode(GameType.CREATIVE);
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 100000, 0, false, false));
+                e.add(server, e.capacity() - e.amount());
+                for (var u : com.slop.projectminecraft.ruins.Facility.UPGRADES) e.setUpgrade(server, u.id(), 0);
+                for (String a : new String[]{"onesin", "scorched", "dreaming", "mountain"}) e.setObservation(a, 4);
+                var c = consoleOf(level, "onesin");
+                p.teleportTo(c.getBlockPos().getX() + 0.5, c.getBlockPos().getY() + 1, c.getBlockPos().getZ() + 0.5);
+                c.action(p, S);
+                c.action(p, S);
+                log("upkeep: One Sin has a Suppress button " + c.profile().hasSuppress() + ", breached after two presses " + (c.event() != null));
+            }
+            // ---- Scorched Girl: Suppress twice, then Suppression Protocol on her
+            if (w == 10) {
+                var c = consoleOf(level, "scorched");
+                p.teleportTo(c.getBlockPos().getX() + 0.5, c.getBlockPos().getY() + 1, c.getBlockPos().getZ() + 0.5);
+                c.action(p, S);
+                log("upkeep: scorched after one press: breached " + (c.event() != null));
+            }
+            if (w == 14) {
+                var c = consoleOf(level, "scorched");
+                c.action(p, S);
+                log("upkeep: scorched after two presses: breached " + (c.event() != null) + ", Suppress button " + c.profile().hasSuppress());
+            }
+            if (w == 30 || w == 50) {
+                var c = consoleOf(level, "scorched");
+                var girls = level.getEntitiesOfClass(com.slop.projectminecraft.abno.scorched.ScorchedGirl.class, p.getBoundingBox().inflate(80), g -> g.breach != null);
+                if (girls.isEmpty()) log("upkeep: no breached Scorched Girl found");
+                else {
+                    var g = girls.get(0);
+                    e.setUpgrade(server, "suppression_protocol", w == 30 ? 0 : 2);
+                    g.invulnerableTime = 0;
+                    float before = g.getHealth();
+                    g.hurt(level.damageSources().playerAttack(p), 4f);
+                    log("upkeep: Suppression Protocol " + e.upgrade("suppression_protocol") + ": a 4-point blow took " + (before - g.getHealth()) + " (health " + g.getHealth() + ")");
+                }
+            }
+            if (w == 60) log("upkeep: scorched rewound " + consoleOf(level, "scorched").rewind());
+            // ---- the Mountain: Suppress twice, bring it down, count what it drops
+            if (w == 70) {
+                var c = consoleOf(level, "mountain");
+                p.teleportTo(c.getBlockPos().getX() + 0.5, c.getBlockPos().getY() + 1, c.getBlockPos().getZ() + 0.5);
+                c.action(p, S);
+                c.action(p, S);
+                log("upkeep: mountain breached after two presses " + (c.event() != null));
+            }
+            if (w == 160 || w == 166) {
+                var ms = level.getEntitiesOfClass(com.slop.projectminecraft.abno.mountain.Mountain.class, p.getBoundingBox().inflate(96), m -> m.breach != null);
+                if (ms.isEmpty()) log("upkeep: no breached Mountain found");
+                else {
+                    var m = ms.get(0);
+                    if (w == 160) m.setHealth(2);
+                    m.invulnerableTime = 0;
+                    m.hurt(level.damageSources().playerAttack(p), 5f);
+                    upkeepAt = m.position();
+                    log("upkeep: mountain hit at " + m.blockPosition().toShortString() + ", health " + m.getHealth());
+                }
+            }
+            if (w == 260) {
+                var c = consoleOf(level, "mountain");
+                int faces = 0, smiles = 0;
+                if (upkeepAt != null) for (var it : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(upkeepAt, upkeepAt).inflate(10))) {
+                    if (it.getItem().is(com.slop.projectminecraft.abno.mountain.MountainItems.MELTED_FACE.get())) faces += it.getItem().getCount();
+                    if (it.getItem().is(com.slop.projectminecraft.abno.mountain.MountainItems.SORROWFUL_SMILE.get())) smiles += it.getItem().getCount();
+                }
+                log("upkeep: mountain suppressed (breach over " + (c.event() == null) + "): dropped " + faces + " Melted Faces, " + smiles + " Sorrowful Smiles");
+            }
+            // ---- the Dreaming Current: Suppress twice; where each charge starts, against where you stand
+            if (w == 270) {
+                var c = consoleOf(level, "dreaming");
+                p.teleportTo(c.getBlockPos().getX() + 0.5, c.getBlockPos().getY() + 1, c.getBlockPos().getZ() + 0.5);
+                c.action(p, S);
+                c.action(p, S);
+                log("upkeep: dreaming breached after two presses " + (c.event() != null));
+                com.slop.projectminecraft.abno.dreaming.DreamingBreach.LOG = true;
+            }
+            if (w == 280) {
+                p.setGameMode(GameType.SURVIVAL);
+                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100000, 4, false, false));
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100000, 4, false, false));
+                p.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100000, 4, false, false));
+                BlockPos hall = piece.world(LCorpRuinsPiece.HALL_X, 1, 18);
+                p.teleportTo(hall.getX() + 0.5, hall.getY(), hall.getZ() + 0.5);
+                upkeepAt = p.position();
+            }
+            if (w > 280 && w < 600 && w % 5 == 0) {
+                double moved = p.position().distanceTo(upkeepAt);
+                if (moved > 1.5) log(String.format("upkeep: dreaming shoved me %.1f blocks in 5 ticks (at %d)", moved, w));
+                upkeepAt = p.position();
+            }
+            if (w == 600) {
+                var sharks = level.getEntitiesOfClass(com.slop.projectminecraft.abno.dreaming.DreamingCurrent.class, p.getBoundingBox().inflate(96), s -> s.breach != null);
+                if (!sharks.isEmpty()) {
+                    var s = sharks.get(0);
+                    log("upkeep: dreaming armour " + s.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) + " / toughness "
+                            + s.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS));
+                    s.setHealth(3);
+                    s.invulnerableTime = 0;
+                    s.hurt(level.damageSources().playerAttack(p), 10f);
+                }
+                com.slop.projectminecraft.abno.dreaming.DreamingBreach.LOG = false;
+            }
+            if (w == 680) log("upkeep: dreaming suppressed, breach over " + (consoleOf(level, "dreaming").event() == null));
+            // ---- Medical Bay, with natural regeneration off so only it can heal
+            BlockPos pc = piece.world(LCorpRuinsPiece.PC_X, 1, LCorpRuinsPiece.PC_Z);
+            if (w == 690) {
+                level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_NATURAL_REGENERATION).set(false, server);
+                p.removeAllEffects();
+                p.teleportTo(pc.getX() + 0.5 - 2, pc.getY(), pc.getZ() + 0.5);
+                e.setUpgrade(server, "medical_bay", 0);
+                p.setHealth(8);
+            }
+            if (w == 760) {
+                log("upkeep: by the PC without Medical Bay: health 8 -> " + p.getHealth() + " in 70 ticks");
+                e.setUpgrade(server, "medical_bay", 1);
+                p.setHealth(8);
+            }
+            if (w == 830) {
+                log("upkeep: by the PC with Medical Bay: health 8 -> " + p.getHealth() + " in 70 ticks");
+                level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_NATURAL_REGENERATION).set(true, server);
+            }
+            // ---- Refinery II: cheaper bottle, more healing, every other drink no stack
+            if (w == 840) {
+                p.removeAllEffects();
+                p.getPersistentData().remove("pmIntox");
+                p.getPersistentData().remove("pmIntoxSkip");
+                e.setUpgrade(server, "refinery", 0);
+                log("upkeep: a bottle costs " + com.slop.projectminecraft.ruins.Facility.tapCost(server) + " PE without Refinery");
+                e.setUpgrade(server, "refinery", 2);
+                log("upkeep: a bottle costs " + com.slop.projectminecraft.ruins.Facility.tapCost(server) + " PE with Refinery II");
+            }
+            if (w >= 845 && w < 885 && (w - 845) % 10 == 0) {
+                p.setHealth(2);
+                com.slop.projectminecraft.ruins.Intoxication.drink(p);
+                log("upkeep: Refinery II drink " + ((w - 845) / 10 + 1) + ": health 2 -> " + p.getHealth() + ", stacks " + com.slop.projectminecraft.ruins.Intoxication.stacks(p));
+            }
+            if (w == 890) {
+                p.removeAllEffects();
+                p.getPersistentData().remove("pmIntox");
+                p.setGameMode(GameType.SPECTATOR);
+            }
+        });
+    }
+
+    static Vec3 mobLast;
+    static boolean mobDone;
+
+    /** The Mountain let out with Suppress and fought down the way a player does (sword blows, not set health): remains about the ruin, then its drops. */
+    static void mobFight(Minecraft mc, MinecraftServer server, int w) {
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            var c = consoleOf(level, "mountain");
+            if (w == 0) {
+                mobDone = false;
+                mobLast = null;
+                com.slop.projectminecraft.abno.mountain.MountainBreach.LOG = true;
+                p.setGameMode(GameType.SURVIVAL);
+                p.removeAllEffects();
+                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100000, 4, false, false));
+                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 100000, 9, false, false));
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 100000, 0, false, false));
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NETHERITE_SWORD));
+                p.teleportTo(c.getBlockPos().getX() + 0.5, c.getBlockPos().getY() + 1, c.getBlockPos().getZ() + 0.5);
+                int before = level.getEntitiesOfClass(com.slop.projectminecraft.abno.mountain.Remains.class, p.getBoundingBox().inflate(96)).size();
+                c.action(p, com.slop.projectminecraft.abno.WorkConsoleBlockEntity.SUPPRESS);
+                c.action(p, com.slop.projectminecraft.abno.WorkConsoleBlockEntity.SUPPRESS);
+                int after = level.getEntitiesOfClass(com.slop.projectminecraft.abno.mountain.Remains.class, p.getBoundingBox().inflate(96)).size();
+                log("mob: breached " + (c.event() != null) + "; remains in the ruin " + before + " -> " + after);
+            }
+            if (w >= 80 && !mobDone && w % 6 == 0) {
+                var ms = level.getEntitiesOfClass(com.slop.projectminecraft.abno.mountain.Mountain.class, p.getBoundingBox().inflate(120), m -> m.breach != null);
+                if (ms.isEmpty()) {
+                    if (c.event() == null) {
+                        int faces = 0, smiles = 0;
+                        if (mobLast != null) for (var it : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(mobLast, mobLast).inflate(12))) {
+                            if (it.getItem().is(com.slop.projectminecraft.abno.mountain.MountainItems.MELTED_FACE.get())) faces += it.getItem().getCount();
+                            if (it.getItem().is(com.slop.projectminecraft.abno.mountain.MountainItems.SORROWFUL_SMILE.get())) smiles += it.getItem().getCount();
+                        }
+                        log("mob: breach over at " + w + ": " + faces + " Melted Faces, " + smiles + " Sorrowful Smiles near where it fell");
+                        mobDone = true;
+                    }
+                    return;
+                }
+                var m = ms.get(0);
+                mobLast = m.position();
+                Vec3 f = Vec3.directionFromRotation(0, m.getYRot());
+                Vec3 at = m.position().add(f.scale(m.getBbWidth() / 2 + 1.2));
+                look(p, at.add(0, 0.2, 0), m.position().add(0, m.getBbHeight() * 0.5, 0));
+                p.resetAttackStrengthTicker();
+                float hp = m.getHealth();
+                p.attack(m);
+                if (w % 30 == 0) log("mob: hit " + hp + " -> " + m.getHealth() + " (balls " + m.balls() + ")");
+            }
+            if (w == 1390) {
+                com.slop.projectminecraft.abno.mountain.MountainBreach.LOG = false;
+                if (!mobDone) log("mob: not over by the end (event " + (c.event() != null) + ")");
+                p.removeAllEffects();
+                p.setGameMode(GameType.SPECTATOR);
+            }
+        });
+    }
+
+    /** The gift pity: with no luck at all, the 15th eligible Good work brings it; ineligible works don't count; a gift resets it. */
+    static void gifts(Minecraft mc, MinecraftServer server, int w) {
+        if (w != 5) return;
+        onServer(server, p -> {
+            StringBuilder b = new StringBuilder();
+            for (int i = 1; i <= 16; i++) {
+                if (i == 3) b.append(com.slop.projectminecraft.abno.AbnoProfile.giftLuck(p, "mountain", false, 0f) ? "!" : "-");
+                b.append(com.slop.projectminecraft.abno.AbnoProfile.giftLuck(p, "mountain", true, 0f) ? "G" : ".");
+            }
+            log("gifts: 16 eligible works at 0% (one ineligible at 3): " + b + "; at 100%: " + com.slop.projectminecraft.abno.AbnoProfile.giftLuck(p, "onesin", true, 1f));
+        });
+    }
+
+    /** Every page of LC-OS at full clearance, each file in each folder, scrolled down a page at a time (screenshots to look over). */
+    static final int[][] AUDIT = {{0, 9}, {1, 8}, {2, 9}, {4, 5}, {3, 1}, {5, 1}};
+
+    static void pcAudit(Minecraft mc, MinecraftServer server, int w) {
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            var e = com.slop.projectminecraft.abno.Enkephalin.get(level);
+            if (w == 0) {
+                p.setGameMode(GameType.CREATIVE);
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 100000, 0, false, false));
+                for (String a : com.slop.projectminecraft.ruins.Facility.ABNOS) {
+                    e.setObservation(a, 4);
+                    e.setBeaten(a, true);
+                }
+                e.log(server, "Dev installed Work Speed I.");
+                e.log(server, "Mountain of Smiling Bodies breached containment.");
+            }
+            if (w == 20) {
+                BlockPos pc = piece.world(LCorpRuinsPiece.PC_X, 1, LCorpRuinsPiece.PC_Z);
+                p.teleportTo(pc.getX() + 0.5 - 2, pc.getY(), pc.getZ() + 0.5);
+                com.slop.projectminecraft.ruins.Facility.open(p, pc);
+            }
+        });
+        var scr = mc.screen instanceof com.slop.projectminecraft.client.ruins.PcScreen ps ? ps : null;
+        if (w == 66) grab(mc, "audit_desktop");
+        int t = w - 70, slot = 0;
+        if (t < 0 || scr == null) return;
+        // abnormality files: every tab, two pages each; other files: four pages
+        for (int[] f : AUDIT)
+            for (int i = 0; i < f[1]; i++) {
+                int tabs = f[0] == 0 ? 6 : 1;
+                for (int tb = 0; tb < tabs; tb++, slot++) {
+                    int k = t - slot * 26;
+                    if (k == 0) {
+                        scr.tourOpen(f[0], i);
+                        if (f[0] == 0) scr.tourTab(tb);
+                    }
+                    int pages = f[0] == 0 ? 2 : 4;
+                    for (int pg = 0; pg < pages; pg++) {
+                        if (k == 2 + pg * 6) scr.tourScroll(pg * 110);
+                        if (k == 5 + pg * 6) grab(mc, f[0] == 0 ? String.format("audit_%d_%d_t%d_%d", f[0], i, tb, pg) : String.format("audit_%d_%d_%d", f[0], i, pg));
+                    }
+                }
+            }
+    }
 
     static com.slop.projectminecraft.abno.WorkConsoleBlockEntity consoleOf(ServerLevel level, String abno) {
         var box = piece.getBoundingBox();
@@ -3545,7 +4723,7 @@ public final class LCorpTour {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.sound.PlaySoundEvent e) -> {
             String id = e.getSound() == null ? "" : e.getSound().getLocation().toString();
             if (id.contains("dreaming.") || id.contains("ecstasy.") || id.contains("onesin.") || id.contains("penitence.") || id.contains("scorched.") || id.contains("fourth_match.") || id.contains("mountain.") || id.contains("smile.")
-                    || id.contains("siltcurrent.") || id.contains("blind_obsession.")) log("sound played: " + id);
+                    || id.contains("siltcurrent.") || id.contains("blind_obsession.") || id.contains("toad.") || id.contains("cavernous_wailing.")) log("sound played: " + id);
         });
     }
 

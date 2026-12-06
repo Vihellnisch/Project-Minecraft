@@ -1,0 +1,71 @@
+{
+ "texture": "projectminecraft:textures/entity/wildhunt_ghosts/hindley_parts.png",
+ "parts": [
+  {
+   "name": "tails_r",
+   "parent": "right_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      40
+     ],
+     "from": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      4,
+      8.5,
+      4
+     ],
+     "inflate": 0.35
+    }
+   ]
+  },
+  {
+   "name": "tails_l",
+   "parent": "left_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      20,
+      40
+     ],
+     "from": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      4,
+      8.5,
+      4
+     ],
+     "inflate": 0.35
+    }
+   ]
+  }
+ ]
+}

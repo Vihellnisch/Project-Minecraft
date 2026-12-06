@@ -33,6 +33,7 @@ public class ProjectMinecraft {
         com.slop.projectminecraft.abno.scorched.ScorchedItems.init();
         com.slop.projectminecraft.abno.mountain.MountainItems.init();
         com.slop.projectminecraft.abno.siltcurrent.SiltItems.init();
+        com.slop.projectminecraft.abno.toad.ToadItems.init();
         com.slop.projectminecraft.abno.tools.OldFaith.init();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.abno.ServerReset::onStopped);
         com.slop.projectminecraft.abno.tools.BackwardClock.init();
@@ -50,14 +51,22 @@ public class ProjectMinecraft {
         com.slop.projectminecraft.siltcurrent.SiltBlocks.BLOCKS.register(modBus);
         com.slop.projectminecraft.siltcurrent.SiltBlocks.BLOCK_ENTITIES.register(modBus);
         com.slop.projectminecraft.abno.siltcurrent.SiltEffects.EFFECTS.register(modBus);
+        com.slop.projectminecraft.abno.toad.ToadEffects.EFFECTS.register(modBus);
         com.slop.projectminecraft.siltcurrent.SiltReef.TYPES.register(modBus);
         com.slop.projectminecraft.siltcurrent.SiltReef.PIECES.register(modBus);
+        com.slop.projectminecraft.toad.ToadBlocks.BLOCKS.register(modBus);
+        com.slop.projectminecraft.toad.ToadBlocks.BLOCK_ENTITIES.register(modBus);
+        com.slop.projectminecraft.toad.ToadCave.TYPES.register(modBus);
+        com.slop.projectminecraft.toad.ToadCave.PIECES.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         com.slop.projectminecraft.registry.ModParticles.PARTICLES.register(modBus);
         com.slop.projectminecraft.abno.DarkFlame.EFFECTS.register(modBus);
+        com.slop.projectminecraft.wildhunt.WildHunt.EFFECTS.register(modBus);
+        com.slop.projectminecraft.ruins.Intoxication.EFFECTS.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
         ModTabs.TABS.register(modBus);
         com.slop.projectminecraft.arsenal.EyeSlot.ATTACHMENTS.register(modBus);
+        com.slop.projectminecraft.identity.Identity.ATTACHMENTS.register(modBus);
         com.slop.projectminecraft.abno.MouthSlot.ATTACHMENTS.register(modBus);
         modBus.addListener(ModEntities::onAttributes);
         modBus.addListener(Network::register);
@@ -80,6 +89,12 @@ public class ProjectMinecraft {
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.arsenal.ClawServer.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.quest.HitlistTrail.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.arsenal.EyeSlot.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.Identity.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.BusCalls.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.WildHuntKit.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.ThreadRuns.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.ruins.Facility.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.ruins.Intoxication.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.arsenal.GladiusServer.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.command.ProjectMinecraftCommand.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.Enkephalin.class);
@@ -97,6 +112,9 @@ public class ProjectMinecraft {
         NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.abno.MagicBulletRifle::onAttributes);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.warzone.WarzoneServer.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.siltcurrent.SiltServer.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.toad.ToadServer.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.wildhunt.WildHunt.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.wildhunt.WildHuntEvent.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.siltcurrent.SiltEffects.class);
     }
 

@@ -1,0 +1,7 @@
+{
+  "type": "projectminecraft:toad_cave",
+  "biomes": "#projectminecraft:has_structure/toad_cave",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

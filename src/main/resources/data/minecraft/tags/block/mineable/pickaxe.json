@@ -24,6 +24,11 @@
     "projectminecraft:war_razor_wire",
     "projectminecraft:war_wreckage",
     "projectminecraft:reef_stone",
-    "projectminecraft:reef_stone_veined"
+    "projectminecraft:reef_stone_veined",
+    "projectminecraft:facility_pc",
+    "projectminecraft:enkephalin_tap",
+    "projectminecraft:gloom_rock",
+    "projectminecraft:gloom_rock_veined",
+    "projectminecraft:gloom_floor"
   ]
 }

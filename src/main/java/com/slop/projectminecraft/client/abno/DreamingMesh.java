@@ -180,6 +180,41 @@ public final class DreamingMesh {
         return out;
     }
 
+    /**
+     * Where group {@code group} has been moved to by animation {@code anim} at {@code time} s: the matrix taking its rest-pose
+     * points to their animated place (mesh px); identity for an unknown group. (Wild Hunt Heathcliff rides Dullahan's body by it.)
+     */
+    public Matrix4f bone(String anim, float time, String group) {
+        Anim a = anims.get(anim);
+        float t = 0;
+        if (a != null) t = a.loop ? (time % a.length + a.length) % a.length : Math.min(time, a.length);
+        Matrix4f[] world = new Matrix4f[names.length];
+        float[] r = new float[3], p = new float[3];
+        for (int g = 0; g < names.length; g++) {
+            float rx = rests[g][0], ry = rests[g][1], rz = rests[g][2];
+            Matrix4f m = g == 0 || parents[g] < 0 ? new Matrix4f() : new Matrix4f(world[parents[g]]);
+            if (a != null && sample(a.pos.get(names[g]), t, p) != null) m.translate(p[0], p[1], p[2]);
+            if (a != null && sample(a.rot.get(names[g]), t, r) != null) {
+                rx += r[0];
+                ry += r[1];
+                rz += r[2];
+            }
+            float[] o = pivots[g];
+            m.translate(o[0], o[1], o[2]);
+            m.rotateZ((float) Math.toRadians(rz)).rotateY((float) Math.toRadians(ry)).rotateX((float) Math.toRadians(rx));
+            m.translate(-o[0], -o[1], -o[2]);
+            world[g] = m;
+            if (names[g].equals(group)) return m;
+        }
+        return new Matrix4f();
+    }
+
+    /** The position channel of {@code group} in {@code anim} at {@code time} s (already clamped or wrapped), or null. */
+    public float[] pos(String anim, float time, String group) {
+        Anim a = anims.get(anim);
+        return a == null ? null : sample(a.pos.get(group), time, new float[3]);
+    }
+
     /** Draws him posed by animation {@code anim} at {@code time} s (looping ones wrap, the others hold their last frame). */
     public void render(PoseStack pose, VertexConsumer vc, int light, int overlay, String anim, float time) {
         render(pose, vc, light, overlay, anim, time, null);
@@ -187,6 +222,16 @@ public final class DreamingMesh {
 
     /** As {@link #render}, leaving out the groups {@code skip} names (their children still follow them). */
     public void render(PoseStack pose, VertexConsumer vc, int light, int overlay, String anim, float time, java.util.function.Predicate<String> skip) {
+        render(pose, vc, light, overlay, anim, time, skip, null);
+    }
+
+    /** A change to a group's place before its own animation is applied (in its parent's space): its children follow it. */
+    public interface Adjust {
+        void apply(String group, Matrix4f m, float time);
+    }
+
+    /** As {@link #render}, with {@code adjust} changing groups' places first (the Blubbering Toad's tongue stretched to reach). */
+    public void render(PoseStack pose, VertexConsumer vc, int light, int overlay, String anim, float time, java.util.function.Predicate<String> skip, Adjust adjust) {
         Anim a = anims.get(anim);
         float t = 0;
         if (a != null) t = a.loop ? (time % a.length + a.length) % a.length : Math.min(time, a.length);
@@ -197,6 +242,7 @@ public final class DreamingMesh {
         for (int g = 0; g < names.length; g++) {
             float rx = rests[g][0], ry = rests[g][1], rz = rests[g][2];
             Matrix4f m = g == 0 || parents[g] < 0 ? new Matrix4f() : new Matrix4f(world[parents[g]]);
+            if (adjust != null) adjust.apply(names[g], m, t);
             // a "lid" group (the Mountain's shut mouths) is only drawn while its animation lifts it to y 1000 (shut), placed back down
             // ... and its "teeth" group (the open mouth's teeth) is hidden while that lid is shut
             if (names[g].startsWith("teeth") && shut.contains(names[g].substring(5))) {

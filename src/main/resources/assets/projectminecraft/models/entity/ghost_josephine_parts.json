@@ -1,0 +1,133 @@
+{
+ "texture": "projectminecraft:textures/entity/wildhunt_ghosts/josephine_parts.png",
+ "parts": [
+  {
+   "name": "mane",
+   "parent": "head",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0.1,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      0
+     ],
+     "from": [
+      -6.5,
+      -8.8,
+      3.3
+     ],
+     "size": [
+      13,
+      17,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mane_r",
+   "parent": "head",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0.16
+   ],
+   "boxes": [
+    {
+     "uv": [
+      36,
+      0
+     ],
+     "from": [
+      -6.8,
+      -8.6,
+      -3.2
+     ],
+     "size": [
+      3,
+      13,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mane_l",
+   "parent": "head",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    -0.16
+   ],
+   "boxes": [
+    {
+     "uv": [
+      36,
+      28
+     ],
+     "from": [
+      3.8,
+      -8.6,
+      -3.2
+     ],
+     "size": [
+      3,
+      13,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "name": "towel",
+   "parent": "body",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      30
+     ],
+     "from": [
+      0.6,
+      9.0,
+      -3.1
+     ],
+     "size": [
+      4.6,
+      9,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

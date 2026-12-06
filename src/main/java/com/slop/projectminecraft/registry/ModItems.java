@@ -44,6 +44,18 @@ public final class ModItems {
     public static final DeferredItem<Item> VERGILIUS_SPAWN_EGG = ITEMS.register("vergilius_spawn_egg",
             () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.VERGILIUS, 0x2A2A2E, 0xC81C22, new Item.Properties()));
 
+    // the Wild Hunt (1.4): Thread, for upties (Erlking Heathcliff's reward)
+    public static final DeferredItem<Item> WILD_HUNT_THREAD = ITEMS.register("wild_hunt_thread",
+            () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+
+    // ---- Identities (1.4): the bus card, the LCB-PDA, the ID cards, their bound weapons
+    public static final DeferredItem<Item> BUS_CARD = ITEMS.register("bus_card", com.slop.projectminecraft.identity.IdentityItems.BusCard::new);
+    public static final DeferredItem<Item> LCB_PDA = ITEMS.register("lcb_pda", com.slop.projectminecraft.identity.IdentityItems.Pda::new);
+    public static final DeferredItem<Item> WILD_HUNT_CARD = ITEMS.register("wild_hunt_card",
+            () -> new com.slop.projectminecraft.identity.IdentityItems.Card(com.slop.projectminecraft.identity.Identity.WILD_HUNT));
+    public static final DeferredItem<Item> WILD_HUNT_GREATSWORD = ITEMS.register("wild_hunt_greatsword",
+            () -> new com.slop.projectminecraft.identity.IdentityItems.Bound(com.slop.projectminecraft.identity.Identity.WILD_HUNT, 5, -3.0f));
+
     private static DeferredItem<Item> part(String id, net.minecraft.world.item.Rarity rarity) {
         return ITEMS.register(id, () -> new com.slop.projectminecraft.item.ClawItems.Part(id, rarity));
     }

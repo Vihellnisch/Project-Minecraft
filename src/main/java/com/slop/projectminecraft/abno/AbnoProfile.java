@@ -62,12 +62,41 @@ public abstract class AbnoProfile {
         return Math.min(0.95f, w.base + (obs >= 2 ? 0.05f : 0) + (obs >= 4 ? 0.05f : 0));
     }
 
+    /** Good works in a row without its gift after which the next one is sure to bring it. */
+    public static final int GIFT_PITY = 15;
+
+    /**
+     * A gift roll for a work that could earn it ({@code eligible}: Good, and observed enough): {@code chance}, or for certain
+     * once this player has gone {@link #GIFT_PITY} such works without it (counted per player and abnormality, reset by a gift).
+     */
+    public static boolean giftLuck(ServerPlayer p, String abno, boolean eligible, float chance) {
+        if (!eligible) return false;
+        // kept in the part of the player's data that survives death
+        var root = p.getPersistentData();
+        if (!root.contains(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG)) root.put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, new net.minecraft.nbt.CompoundTag());
+        var kept = root.getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        String key = "pmGiftDry_" + abno;
+        int dry = kept.getInt(key) + 1;
+        if (p.getRandom().nextFloat() < chance || dry >= GIFT_PITY) {
+            kept.remove(key);
+            return true;
+        }
+        kept.putInt(key, dry);
+        return false;
+    }
+
+    /** The rate shown to a worker of this XP level (most ignore it; the Mountain goes by it). */
+    public float rateFor(byte action, int obs, int xpLevel) {
+        return rate(action, obs);
+    }
+
     public boolean hasTalk() {
         return false;
     }
 
+    /** A Suppress button on its console: anything with a counter can be let out on purpose, for its suppression's rewards. */
     public boolean hasSuppress() {
-        return false;
+        return maxQliphoth > 0;
     }
 
     /** The panel's portrait (and how many pixels a block). */
@@ -131,4 +160,9 @@ public abstract class AbnoProfile {
 
     /** Class of the unit's resident (shots and such leave it alone). */
     public abstract Class<? extends Entity> resident();
+
+    /** Whether it sits on its spot in the unit (put back if it's found off it); Der Freischuetz walks about his. */
+    public boolean staysPut() {
+        return true;
+    }
 }

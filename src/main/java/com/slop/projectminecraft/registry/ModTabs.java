@@ -21,7 +21,8 @@ public final class ModTabs {
                         ModItems.LIBRARY_INVITATION, ModItems.BLACK_SILENCE_MASK, ModItems.ROLAND_SPAWN_EGG,
                         ModItems.BLACK_SILENCE_BOOK, ModItems.CLAW_MASK, ModItems.BROKEN_CLAW, ModItems.BROKEN_SERUM_K, ModItems.BROKEN_SERUM_R, ModItems.BROKEN_SERUM_W,
                         ModItems.CLAW_ARM, ModItems.SERUM_K, ModItems.SERUM_R, ModItems.SERUM_W, ModItems.HANDMADE_CLAW, ModItems.CLAW_SPAWN_EGG,
-                        ModItems.HITLIST, ModItems.WHITE_HOT_GLADIUS, ModItems.VERGILIUS_EYES, ModItems.VERGILIUS_SPAWN_EGG)) {
+                        ModItems.HITLIST, ModItems.WHITE_HOT_GLADIUS, ModItems.VERGILIUS_EYES, ModItems.VERGILIUS_SPAWN_EGG,
+                        ModItems.WILD_HUNT_THREAD, ModItems.BUS_CARD, ModItems.LCB_PDA, ModItems.WILD_HUNT_CARD)) {
                     out.accept(item.get());
                 }
             })
@@ -34,8 +35,10 @@ public final class ModTabs {
             .icon(() -> new ItemStack(com.slop.projectminecraft.ruins.LCorpBlocks.TANK_GLASS.get()))
             .displayItems((params, out) -> {
                 for (var b : com.slop.projectminecraft.ruins.LCorpBlocks.ALL) out.accept(b.get());
+                out.accept(com.slop.projectminecraft.ruins.Intoxication.BOTTLE.get());
                 for (var b : com.slop.projectminecraft.warzone.WarzoneBlocks.ALL) out.accept(b.get());
                 for (var b : com.slop.projectminecraft.siltcurrent.SiltBlocks.ALL) out.accept(b.get());
+                for (var b : com.slop.projectminecraft.toad.ToadBlocks.ALL) out.accept(b.get());
                 out.accept(com.slop.projectminecraft.ruins.LCorpBlocks.CONTAINMENT_DOOR.get());
                 // Der Freischütz
                 out.accept(ModItems.MAGIC_BULLET.get());
@@ -53,6 +56,8 @@ public final class ModTabs {
                 out.accept(com.slop.projectminecraft.abno.mountain.MountainItems.DISPLAY.get());
                 for (var i : com.slop.projectminecraft.abno.siltcurrent.SiltItems.GEAR) out.accept(i.get());
                 out.accept(com.slop.projectminecraft.abno.siltcurrent.SiltItems.DISPLAY.get());
+                for (var i : com.slop.projectminecraft.abno.toad.ToadItems.GEAR) out.accept(i.get());
+                out.accept(com.slop.projectminecraft.toad.ToadBlocks.EGG_DISPLAY_ITEM.get());
                 out.accept(com.slop.projectminecraft.abno.tools.OldFaith.BLOCK.get());
                 out.accept(com.slop.projectminecraft.abno.tools.OldFaith.PORTABLE.get());
                 out.accept(com.slop.projectminecraft.abno.tools.BackwardClock.BLOCK.get());

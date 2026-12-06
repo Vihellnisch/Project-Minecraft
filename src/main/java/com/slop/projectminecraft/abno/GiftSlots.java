@@ -48,7 +48,7 @@ public final class GiftSlots {
         return Map.of(AbnoItems.DARKFLAME_PIPE.get(), "mouth", FellItems.PENDANT.get(), "neck", FellItems.BANDOLIER.get(), "chest",
                 com.slop.projectminecraft.abno.dreaming.DreamingItems.GIFT.get(), "mouth", com.slop.projectminecraft.abno.onesin.OneSinItems.CROWN.get(), "head",
                 com.slop.projectminecraft.abno.scorched.ScorchedItems.GIFT.get(), "mouth", com.slop.projectminecraft.abno.mountain.MountainItems.GIFT.get(), "eye",
-                com.slop.projectminecraft.abno.siltcurrent.SiltItems.GIFT.get(), "back");
+                com.slop.projectminecraft.abno.siltcurrent.SiltItems.GIFT.get(), "back", com.slop.projectminecraft.abno.toad.ToadItems.MELTED_EYEBALL.get(), "cheek");
     }
 
     public static boolean isGift(ItemStack s) {

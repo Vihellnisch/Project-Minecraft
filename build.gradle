@@ -92,6 +92,7 @@ neoForge {
             systemProperty 'projectminecraft.tour.clawtrailer', System.getProperty('tourClawTrailer', 'false')
             systemProperty 'projectminecraft.tour.vergilius', System.getProperty('tourVergilius', 'false')
             systemProperty 'projectminecraft.tour.ruins', System.getProperty('tourRuins', 'false')
+            systemProperty 'projectminecraft.tour.identity', System.getProperty('tourIdentity', 'false')
             systemProperty 'projectminecraft.tour.only', System.getProperty('tourOnly', '')
             systemProperty 'projectminecraft.tour.dreamOnly', System.getProperty('dreamOnly', '')
         }

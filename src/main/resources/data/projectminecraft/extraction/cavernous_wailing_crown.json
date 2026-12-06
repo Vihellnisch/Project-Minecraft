@@ -1,0 +1,18 @@
+{
+  "abno": "blubbering_toad",
+  "beaten": true,
+  "color": "3C62E0",
+  "order": 3,
+  "result": "projectminecraft:cavernous_wailing_crown",
+  "pe": 120,
+  "inputs": [
+    {
+      "item": "projectminecraft:venomous_skin",
+      "count": 2
+    },
+    {
+      "item": "projectminecraft:crystal_wart",
+      "count": 1
+    }
+  ]
+}

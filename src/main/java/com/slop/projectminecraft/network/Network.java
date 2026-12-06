@@ -23,13 +23,19 @@ public final class Network {
         r.playToClient(PipePayload.TYPE, PipePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.pipe(p)));
         r.playToClient(WarzonePayload.TYPE, WarzonePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.warzone(p)));
         r.playToClient(SiltPayload.TYPE, SiltPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.silt(p)));
+        r.playToClient(ToadPayload.TYPE, ToadPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.toad(p)));
         r.playToClient(SiltTubesPayload.TYPE, SiltTubesPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.siltTubes(p)));
         r.playToClient(AbnoBannerPayload.TYPE, AbnoBannerPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.banner(p)));
         r.playToClient(DarkFlamePayload.TYPE, DarkFlamePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.darkFlame(p)));
         r.playToClient(RifleBackPayload.TYPE, RifleBackPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.rifleBack(p)));
+        r.playToClient(GhostPayload.TYPE, GhostPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.ghost(p)));
         r.playToClient(TerminalStatePayload.TYPE, TerminalStatePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.terminalState(p)));
         r.playToServer(TerminalBuyPayload.TYPE, TerminalBuyPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.abno.Extraction.buy(sp, p.pos(), p.index());
+        }));
+        r.playToClient(PcStatePayload.TYPE, PcStatePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientNet.pcState(p)));
+        r.playToServer(PcActionPayload.TYPE, PcActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.ruins.Facility.action(sp, p.pos(), p.action(), p.arg());
         }));
         r.playToServer(FellFirePayload.TYPE, FellFirePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.abno.FellBulletRifle.fire(sp, p.fell());
@@ -60,6 +66,12 @@ public final class Network {
         r.playToServer(ConsoleActionPayload.TYPE, ConsoleActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp && sp.level().isLoaded(p.pos())
                     && sp.level().getBlockEntity(p.pos()) instanceof com.slop.projectminecraft.abno.WorkConsoleBlockEntity be) be.action(sp, p.action());
+        }));
+        r.playToClient(IdentityPayload.TYPE, IdentityPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.IdentityClient.receive(p)));
+        r.playToClient(KitPayload.TYPE, KitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.KitClient.receive(p)));
+        r.playToClient(MirrorPayload.TYPE, MirrorPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.IdentityClient.mirror(p)));
+        r.playToServer(IdentityActionPayload.TYPE, IdentityActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.identity.Identity.action(sp, p.action(), p.a(), p.b());
         }));
         r.playToServer(ArsenalActionPayload.TYPE, ArsenalActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.arsenal.ArsenalServer.onAction(sp, p);

@@ -57,7 +57,7 @@ public final class BlindResonance {
     }
 
     /** Someone the tubes take: anything hostile or wild, never a player, a pet, a villager, a golem or a beast of the field. */
-    static boolean enemy(LivingEntity e, Player p) {
+    public static boolean enemy(LivingEntity e, Player p) {
         if (!e.isAlive() || e == p || e instanceof Player || e.isAlliedTo(p) || e instanceof net.minecraft.world.entity.decoration.ArmorStand) return false;
         if (e instanceof OwnableEntity o && o.getOwnerUUID() != null) return false;
         if (e instanceof AbstractVillager || e instanceof AbstractGolem || e instanceof Animal) return false;

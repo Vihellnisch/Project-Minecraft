@@ -115,6 +115,9 @@ public final class FellGearClient {
         // ... and Blind Obsession's Ishmael's E.G.O, in its resonance
         if (down && !keyWasDown && mc.player != null && mc.screen == null && com.slop.projectminecraft.abno.siltcurrent.BlindResonance.resonating(mc.player))
             PacketDistributor.sendToServer(ArsenalActionPayload.of(ArsenalActionPayload.BLIND_OBSESSION));
+        // ... and Cavernous Wailing's Reverb, in its resonance
+        if (down && !keyWasDown && mc.player != null && mc.screen == null && com.slop.projectminecraft.abno.toad.CroohooResonance.resonating(mc.player))
+            PacketDistributor.sendToServer(ArsenalActionPayload.of(ArsenalActionPayload.TOAD_REVERB));
         keyWasDown = down;
         for (Heart h : HEARTS) h.age()[0]++;
         HEARTS.removeIf(h -> h.age()[0] > 34);
@@ -223,66 +226,7 @@ public final class FellGearClient {
         return 0xFF000000 | r << 16 | gg << 8 | bl;
     }
 
-    // ------------------------------------------------------------------ the gift slots, beside the inventory
-
-    static int[] slot(InventoryScreen s, int i) {
-        return new int[]{s.getGuiLeft() + 180, s.getGuiTop() + 20 + i * 20};
-    }
-
-    static int over(InventoryScreen s, double mx, double my) {
-        for (int i = 0; i < GiftSlots.max(); i++) {
-            int[] p = slot(s, i);
-            if (mx >= p[0] - 1 && mx < p[0] + 17 && my >= p[1] - 1 && my < p[1] + 17) return i;
-        }
-        return -1;
-    }
-
-    @SubscribeEvent
-    public static void onInventoryRender(ScreenEvent.Render.Post e) {
-        if (!(e.getScreen() instanceof InventoryScreen s) || s.getRecipeBookComponent().isVisible() || GiftSlots.max() <= 0) return;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) return;
-        GuiGraphics g = e.getGuiGraphics();
-        int n = GiftSlots.max();
-        int px = s.getGuiLeft() + 174, py = s.getGuiTop() + 4;
-        // a small panel stuck to the inventory's right edge, in its colours
-        g.fill(px, py, px + 28, py + 18 + n * 20, 0xFF555555);
-        g.fill(px, py + 1, px + 27, py + 17 + n * 20, 0xFFC6C6C6);
-        g.fill(px, py + 1, px + 1, py + 17 + n * 20, 0xFFFFFFFF);
-        g.drawString(mc.font, "Gift", px + 3, py + 5, 0xFF404040, false);
-        List<String> worn = GIFTS.getOrDefault(mc.player.getId(), List.of());
-        int hover = over(s, e.getMouseX(), e.getMouseY());
-        for (int i = 0; i < n; i++) {
-            int[] p = slot(s, i);
-            int x = p[0], y = p[1];
-            g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF373737);
-            g.fill(x, y, x + 17, y + 17, 0xFFFFFFFF);
-            g.fill(x, y, x + 16, y + 16, 0xFF8B8B8B);
-            String id = i < worn.size() ? worn.get(i) : "";
-            if (!id.isEmpty()) g.renderItem(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))), x, y);
-            else {
-                // a ribbon, drawn faintly while empty
-                g.fill(x + 4, y + 5, x + 12, y + 7, 0xFF6E6E6E);
-                g.fill(x + 7, y + 7, x + 9, y + 12, 0xFF6E6E6E);
-                g.fill(x + 5, y + 11, x + 7, y + 13, 0xFF6E6E6E);
-                g.fill(x + 9, y + 11, x + 11, y + 13, 0xFF6E6E6E);
-            }
-            if (hover == i) {
-                g.fill(x, y, x + 16, y + 16, 0x80FFFFFF);
-                if (s.getMenu().getCarried().isEmpty())
-                    g.renderTooltip(mc.font, Component.literal(!id.isEmpty() ? "Click to take it off" : "Gift slot: an abnormality's gift (one per part of the body)"), e.getMouseX(), e.getMouseY());
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onInventoryClick(ScreenEvent.MouseButtonPressed.Pre e) {
-        if (!(e.getScreen() instanceof InventoryScreen s) || s.getRecipeBookComponent().isVisible() || e.getButton() != 0) return;
-        int i = over(s, e.getMouseX(), e.getMouseY());
-        if (i < 0) return;
-        PacketDistributor.sendToServer(new ArsenalActionPayload(ArsenalActionPayload.GIFT_SLOT, 0, 0, 0, new int[]{i}, new float[0]));
-        e.setCanceled(true);
-    }
+    // (the gift slots are drawn on the inventory's side panel: client/identity/InventoryPanel)
 
     // ------------------------------------------------------------------ on the player
 

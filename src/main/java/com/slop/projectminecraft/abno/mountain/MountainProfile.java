@@ -67,6 +67,13 @@ public final class MountainProfile extends AbnoProfile {
         return Math.min(0.95f, 0.4f + (obs >= 2 ? 0.03f : 0) + (obs >= 4 ? 0.03f : 0));
     }
 
+    /** What a work really gives a worker of this level (what {@link #workStart} turns the 40% into): the panel shows this. */
+    @Override
+    public float rateFor(byte action, int obs, int xpLevel) {
+        float base = rate(action, obs);
+        return base <= 0 || xpRate(xpLevel) <= 0 ? 0 : Math.min(0.95f, base + xpRate(xpLevel) - 0.4f);
+    }
+
     @Override
     public Supplier<? extends EntityType<?>> portrait() {
         return ModEntities.MOUNTAIN;
@@ -111,19 +118,26 @@ public final class MountainProfile extends AbnoProfile {
     }
 
     /** What its collapse leaves where it fell: Melted Faces, and now and then a Sorrowful Smile. */
-    public static void suppressDrops(ServerLevel level, Vec3 at) {
+    public static List<net.minecraft.world.item.ItemStack> suppressDrops(ServerLevel level, Vec3 at) {
+        return suppressDrops(level, at, Vec3.ZERO);
+    }
+
+    /** As above, tossed along {@code toward} (flat, unit length or zero); returns what dropped. */
+    public static List<net.minecraft.world.item.ItemStack> suppressDrops(ServerLevel level, Vec3 at, Vec3 toward) {
         var r = level.random;
         List<net.minecraft.world.item.ItemStack> drops = new ArrayList<>();
         drops.add(new net.minecraft.world.item.ItemStack(MountainItems.MELTED_FACE.get(), 2 + r.nextInt(2)));
-        if (r.nextFloat() < 0.35f) drops.add(new net.minecraft.world.item.ItemStack(MountainItems.SORROWFUL_SMILE.get()));
+        if (r.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.35f)) drops.add(new net.minecraft.world.item.ItemStack(MountainItems.SORROWFUL_SMILE.get()));
         for (var st : drops) {
             var it = new net.minecraft.world.entity.item.ItemEntity(level, at.x, at.y + 0.6, at.z, st);
-            it.setDeltaMovement((r.nextDouble() - 0.5) * 0.25, 0.3, (r.nextDouble() - 0.5) * 0.25);
+            it.setDeltaMovement((r.nextDouble() - 0.5) * 0.15 + toward.x * 0.25, 0.3, (r.nextDouble() - 0.5) * 0.15 + toward.z * 0.25);
+            it.setGlowingTag(true);   // easy to spot among the gore
             level.addFreshEntity(it);
         }
+        return drops;
     }
 
-    public static float GIFT_CHANCE = 0.01f;   // (tours raise it)
+    public static float GIFT_CHANCE = 0.05f;   // (LobCorp's 1% meant ~100 Good works; tours raise it)
 
     /**
      * What good work earns: its gift, the melted face over the eye (LobCorp's 1%, on Good work from observation 3), and Melted
@@ -132,12 +146,12 @@ public final class MountainProfile extends AbnoProfile {
     @Override
     public void giftRoll(WorkConsoleBlockEntity console, ServerLevel level, ServerPlayer p, int result, int obsBefore) {
         List<net.minecraft.world.item.ItemStack> got = new ArrayList<>();
-        if (result == 2 && obsBefore >= 3 && level.random.nextFloat() < GIFT_CHANCE) {
+        if (giftLuck(p, "mountain", result == 2 && obsBefore >= 3, GIFT_CHANCE)) {
             got.add(new net.minecraft.world.item.ItemStack(MountainItems.GIFT.get()));
             p.sendSystemMessage(Component.literal("A face comes loose from the Mountain and rolls to the edge of the pit. It is smiling at you.")
                     .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
         }
-        if (result == 2 && level.random.nextFloat() < 0.3f || result == 1 && level.random.nextFloat() < 0.125f)
+        if (result == 2 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.3f) || result == 1 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.125f))
             got.add(new net.minecraft.world.item.ItemStack(MountainItems.MELTED_FACE.get()));
         for (var s : got) if (!p.getInventory().add(s)) p.drop(s, false);
     }

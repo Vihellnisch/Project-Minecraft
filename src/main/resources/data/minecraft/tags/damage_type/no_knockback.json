@@ -3,6 +3,8 @@
   "values": [
     "projectminecraft:claw_warp",
     "projectminecraft:dark_flame",
-    "projectminecraft:bleed"
+    "projectminecraft:bleed",
+    "projectminecraft:overdose",
+    "projectminecraft:sonic"
   ]
 }

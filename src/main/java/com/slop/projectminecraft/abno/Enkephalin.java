@@ -2,6 +2,7 @@ package com.slop.projectminecraft.abno;
 
 import com.slop.projectminecraft.Config;
 import com.slop.projectminecraft.network.EnkephalinPayload;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
@@ -27,6 +28,21 @@ public final class Enkephalin extends SavedData {
     private final Map<UUID, Integer> requests = new HashMap<>();
     private final java.util.Set<UUID> pipes = new java.util.HashSet<>();
     private final java.util.Set<String> beaten = new java.util.HashSet<>();
+    /** The facility upgrades bought at the PCs (id -> level), the facility log (newest last), and every PC known (for Recall). */
+    private final Map<String, Integer> upgrades = new HashMap<>();
+    private final java.util.List<String> log = new java.util.ArrayList<>();
+    private final java.util.List<net.minecraft.core.GlobalPos> pcs = new java.util.ArrayList<>();
+    /** The Enkephalin Tank upgrade's level, for {@link #capacity()} (static: everything asks it without a server at hand). */
+    private static int tankLevel;
+    public static final int LOG_SIZE = 12;
+
+    public static void clearStatics() {
+        tankLevel = 0;
+    }
+
+    public Enkephalin() {
+        tankLevel = 0;
+    }
 
     public static Enkephalin get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Enkephalin::new, Enkephalin::load, null), "projectminecraft_enkephalin");
@@ -36,8 +52,47 @@ public final class Enkephalin extends SavedData {
         return get(level.getServer());
     }
 
+    /** The tanks' capacity: the config's, +25% for each level of the Enkephalin Tank upgrade. */
     public static int capacity() {
-        return Config.PE_CAPACITY.get();
+        return (int) Math.round(Config.PE_CAPACITY.get() * (1 + 0.25 * tankLevel));
+    }
+
+    public int upgrade(String id) {
+        return upgrades.getOrDefault(id, 0);
+    }
+
+    public void setUpgrade(MinecraftServer server, String id, int level) {
+        if (level <= 0) upgrades.remove(id);
+        else upgrades.put(id, level);
+        tankLevel = upgrade("enkephalin_tank");
+        setDirty();
+        sync(server);
+    }
+
+    public java.util.List<String> log() {
+        return log;
+    }
+
+    /** A line in the facility log (the day it happened in front), the oldest dropped past {@link #LOG_SIZE}. */
+    public void log(MinecraftServer server, String line) {
+        log.add("Day " + (server.overworld().getDayTime() / 24000L + 1) + "  " + line);
+        while (log.size() > LOG_SIZE) log.remove(0);
+        setDirty();
+    }
+
+    public java.util.List<net.minecraft.core.GlobalPos> pcs() {
+        return pcs;
+    }
+
+    public void addPc(net.minecraft.core.GlobalPos at) {
+        if (!pcs.contains(at)) {
+            pcs.add(at);
+            setDirty();
+        }
+    }
+
+    public void removePc(net.minecraft.core.GlobalPos at) {
+        if (pcs.remove(at)) setDirty();
     }
 
     public int amount() {
@@ -137,6 +192,20 @@ public final class Enkephalin extends SavedData {
         net.minecraft.nbt.ListTag bt = new net.minecraft.nbt.ListTag();
         for (String b : beaten) bt.add(net.minecraft.nbt.StringTag.valueOf(b));
         tag.put("Beaten", bt);
+        CompoundTag up = new CompoundTag();
+        upgrades.forEach(up::putInt);
+        tag.put("Upgrades", up);
+        net.minecraft.nbt.ListTag lg = new net.minecraft.nbt.ListTag();
+        for (String l : log) lg.add(net.minecraft.nbt.StringTag.valueOf(l));
+        tag.put("Log", lg);
+        net.minecraft.nbt.ListTag pc = new net.minecraft.nbt.ListTag();
+        for (var g : pcs) {
+            CompoundTag t = new CompoundTag();
+            t.putString("Dim", g.dimension().location().toString());
+            t.putLong("Pos", g.pos().asLong());
+            pc.add(t);
+        }
+        tag.put("Pcs", pc);
         return tag;
     }
 
@@ -149,6 +218,15 @@ public final class Enkephalin extends SavedData {
         for (String k : r.getAllKeys()) e.requests.put(UUID.fromString(k), r.getInt(k));
         for (net.minecraft.nbt.Tag t : tag.getList("Pipes", net.minecraft.nbt.Tag.TAG_STRING)) e.pipes.add(UUID.fromString(t.getAsString()));
         for (net.minecraft.nbt.Tag t : tag.getList("Beaten", net.minecraft.nbt.Tag.TAG_STRING)) e.beaten.add(t.getAsString());
+        CompoundTag up = tag.getCompound("Upgrades");
+        for (String k : up.getAllKeys()) e.upgrades.put(k, up.getInt(k));
+        tankLevel = e.upgrade("enkephalin_tank");
+        for (net.minecraft.nbt.Tag t : tag.getList("Log", net.minecraft.nbt.Tag.TAG_STRING)) e.log.add(t.getAsString());
+        for (net.minecraft.nbt.Tag t : tag.getList("Pcs", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) t;
+            var dim = net.minecraft.resources.ResourceLocation.tryParse(c.getString("Dim"));
+            if (dim != null) e.pcs.add(net.minecraft.core.GlobalPos.of(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dim), BlockPos.of(c.getLong("Pos"))));
+        }
         return e;
     }
 

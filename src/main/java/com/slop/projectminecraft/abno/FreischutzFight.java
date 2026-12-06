@@ -363,7 +363,7 @@ public final class FreischutzFight {
             e.markBeaten(c.abno);
             e.sync(level.getServer());
             Vec3 drop = Vec3.atCenterOf(c.home).add(0, 0.5, 0);
-            give(drop, new ItemStack(AbnoItems.MAGIC_BULLET_SHELL.get(), 3 + level.random.nextInt(3)));
+            give(drop, new ItemStack(AbnoItems.MAGIC_BULLET_SHELL.get(), 3 + level.random.nextInt(3) + com.slop.projectminecraft.ruins.Facility.level(level.getServer(), "material_recovery")));
             give(drop, new ItemStack(AbnoItems.DARK_FLAME_EMBER.get(), 1 + level.random.nextInt(2)));
             say("\"...The seventh was mine after all.\"");
             c.toEgg(level, Config.REFORM_DAYS.get() * 24000L);

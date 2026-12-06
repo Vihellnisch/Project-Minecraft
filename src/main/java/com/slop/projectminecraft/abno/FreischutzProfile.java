@@ -61,7 +61,7 @@ public final class FreischutzProfile extends AbnoProfile {
     @Override
     public void giftRoll(WorkConsoleBlockEntity console, ServerLevel level, ServerPlayer p, int result, int obsBefore) {
         // his gift, now and then, for work done well
-        if (result == 2 && obsBefore >= 2 && level.random.nextFloat() < (obsBefore >= 4 ? 0.08f : 0.04f)) {
+        if (giftLuck(p, "freischutz", result == 2 && obsBefore >= 2, obsBefore >= 4 ? 0.15f : 0.10f)) {
             ItemStack pipe = new ItemStack(AbnoItems.DARKFLAME_PIPE.get());
             if (!p.getInventory().add(pipe)) p.drop(pipe, false);
             p.sendSystemMessage(Component.literal("Der Freischütz: \"Something for the road. Light it when the night is long.\"").withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
@@ -85,5 +85,10 @@ public final class FreischutzProfile extends AbnoProfile {
     @Override
     public Class<? extends Entity> resident() {
         return Freischutz.class;
+    }
+
+    @Override
+    public boolean staysPut() {
+        return false;
     }
 }

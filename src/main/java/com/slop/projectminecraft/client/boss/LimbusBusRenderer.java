@@ -170,6 +170,12 @@ public class LimbusBusRenderer extends EntityRenderer<LimbusBus> {
         if (fade >= 1) return;
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-Mth.lerp(partial, bus.yRotO, bus.getYRot())));
+        if (bus.broken()) {
+            // broken down: nose dipped into the grass, leaning onto one side
+            pose.translate(0, -0.18, 0);
+            pose.mulPose(Axis.XP.rotationDegrees(-3.5f));
+            pose.mulPose(Axis.ZP.rotationDegrees(6.5f));
+        }
         pose.scale(-SCALE, -SCALE, SCALE);
         int alpha = (int) (255 * (1 - fade)), color = FastColor.ARGB32.color(alpha, 255, 255, 255);
         int ov = OverlayTexture.NO_OVERLAY;

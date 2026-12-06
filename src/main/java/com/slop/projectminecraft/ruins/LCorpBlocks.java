@@ -87,6 +87,12 @@ public final class LCorpBlocks {
     public static final DeferredBlock<TankGlass> TANK_GLASS = reg("enkephalin_tank_glass", TankGlass::new,
             sealed(MapColor.COLOR_CYAN).noOcclusion().sound(SoundType.GLASS).lightLevel(s -> s.getValue(TankGlass.FILL) * 3));
 
+    // ------------------------------------------------------------------ the records room's desk: the facility PC and the Enkephalin tap (they break and drop)
+    public static final DeferredBlock<FacilityBlocks.Pc> FACILITY_PC = reg("facility_pc", FacilityBlocks.Pc::new,
+            metal(MapColor.SAND).noOcclusion().lightLevel(s -> 7));
+    public static final DeferredBlock<FacilityBlocks.Tap> ENKEPHALIN_TAP = reg("enkephalin_tap", FacilityBlocks.Tap::new,
+            metal(MapColor.COLOR_GRAY).noOcclusion().lightLevel(s -> 4));
+
     // ------------------------------------------------------------------ the Extraction Department: the machine (drawn by its renderer, no item) and its sign
     public static final DeferredBlock<com.slop.projectminecraft.abno.Extractor.Core> EXTRACTOR = BLOCKS.register("extractor",
             () -> new com.slop.projectminecraft.abno.Extractor.Core(sealed(MapColor.SAND).noOcclusion().lightLevel(s -> 6)));

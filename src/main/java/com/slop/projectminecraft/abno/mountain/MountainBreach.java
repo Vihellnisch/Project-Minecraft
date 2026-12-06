@@ -132,7 +132,30 @@ public class MountainBreach implements ConsoleEvent {
             sp.displayClientMessage(Component.literal("Qliphoth meltdown: the Mountain of Smiling Bodies has breached. It is hungry.").withStyle(ChatFormatting.RED), true);
         level.playSound(null, m.blockPosition(), com.slop.projectminecraft.registry.ModSounds.MOUNTAIN_GROW.get(), SoundSource.HOSTILE, 3.0f, 1.0f);
         log("started at {} (dawn at {})", m.blockPosition(), dawn);
+        scatterRemains();
         return true;
+    }
+
+    /**
+     * The facility it breaks into is never clean: 3 to 5 heaps of remains lie about the ruin's open floor (halls and rooms,
+     * apart from each other) for it to hunt from the start, so it can grow without anyone dying first.
+     */
+    void scatterRemains() {
+        int want = 3 + level.random.nextInt(3), placed = 0;
+        List<BlockPos> got = new ArrayList<>();
+        for (int tries = 0; tries < 200 && placed < want; tries++) {
+            BlockPos p = world(2 + level.random.nextInt(LCorpRuinsPiece.UNIT_FRONT - 3), 1 + level.random.nextInt(34));
+            if (!level.isLoaded(p) || !level.getBlockState(p).getCollisionShape(level, p).isEmpty() || !level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()
+                    || !level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) continue;
+            if (got.stream().anyMatch(o -> o.distSqr(p) < 36)) continue;
+            Remains r = ModEntities.REMAINS.get().create(level);
+            if (r == null) return;
+            r.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, level.random.nextFloat() * 360, 0);
+            level.addFreshEntity(r);
+            got.add(p);
+            placed++;
+        }
+        com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("Mountain breach: {} heaps of remains about the ruin at {}", placed, got);
     }
 
     /**
@@ -177,7 +200,10 @@ public class MountainBreach implements ConsoleEvent {
     public boolean tick() {
         if (over) return false;
         if (m == null || !m.isAlive()) {
-            end("stopped");
+            // killed outright by something that gets past its guard (an execution, /kill): still a suppression, still pays
+            boolean killed = m != null && (m.isDeadOrDying() || m.getRemovalReason() == net.minecraft.world.entity.Entity.RemovalReason.KILLED) && phase != Phase.HOME;
+            if (killed) suppressAt(m.position());
+            end(killed ? "suppressed" : "stopped");
             return false;
         }
         t++;
@@ -639,17 +665,33 @@ public class MountainBreach implements ConsoleEvent {
 
     /** Suppressed: it collapses into a heap, the suppression pays PE, and it reforms in its pit. */
     void suppress() {
-        Vec3 c = m.position();
+        suppressAt(m.position());
+        end("suppressed");
+    }
+
+    /** Its collapse at {@code c}: blood, the sound, its drops, the PE. */
+    void suppressAt(Vec3 c) {
         blood(c.add(0, 1, 0), 120);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, c.x, c.y + 1, c.z, 40, 1, 0.8, 1, 0.02);
         level.playSound(null, m.blockPosition(), com.slop.projectminecraft.registry.ModSounds.MOUNTAIN_COLLAPSE.get(), SoundSource.HOSTILE, 3.0f, 1.0f);
-        MountainProfile.suppressDrops(level, c);
+        // dropped clear of its body (inside the collapsing heap they were out of sight), tossed toward whoever is nearest, and said
+        ServerPlayer near = null;
+        for (ServerPlayer sp : MountainProfile.inRuin(level, console)) if (near == null || sp.distanceToSqr(c) < near.distanceToSqr(c)) near = sp;
+        Vec3 dir = near == null ? Vec3.ZERO : near.position().subtract(c).multiply(1, 0, 1);
+        dir = dir.lengthSqr() < 1e-4 ? Vec3.ZERO : dir.normalize();
+        Vec3 out = near == null ? c : c.add(dir.scale(Math.min(m.getBbWidth() / 2 + 1.0, Math.sqrt(near.distanceToSqr(c)))));
+        var drops = MountainProfile.suppressDrops(level, out, dir);
+        StringBuilder said = new StringBuilder();
+        for (var st : drops) said.append(said.length() == 0 ? "" : ", ").append(st.getCount()).append("x ").append(st.getHoverName().getString());
+        for (ServerPlayer sp : MountainProfile.inRuin(level, console))
+            sp.sendSystemMessage(Component.literal("The Mountain of Smiling Bodies leaves behind: " + said).withStyle(ChatFormatting.GOLD));
+        com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("Mountain suppressed at {}: dropped {} at {}", BlockPos.containing(c).toShortString(), said, BlockPos.containing(out).toShortString());
         int pe = Config.MOUNTAIN_SUPPRESS_PE.get();
         Enkephalin.get(level).add(level.getServer(), pe);
+        Enkephalin.get(level).markBeaten(console.abno());
         for (ServerPlayer sp : MountainProfile.inRuin(level, console))
             sp.displayClientMessage(Component.literal("The Mountain of Smiling Bodies collapses into a heap of bodies. It reforms in its pit.  +" + pe + " PE").withStyle(ChatFormatting.GREEN), true);
         log("suppressed: +{} PE", pe);
-        end("suppressed");
     }
 
     /** Dawn: it heads for its window and drops back into its pit. */
@@ -699,7 +741,9 @@ public class MountainBreach implements ConsoleEvent {
     /** It's over: the bar gone, the window whole, it back in its pit curled up, the counter full. */
     void end(String how) {
         if (over) return;
-        log("ended: {} (mountain {}, phase {}, t {})", how, m == null ? "none" : m.isAlive() ? "alive" : "gone: " + m.getRemovalReason(), phase, t);
+        // always logged: how a breach ended is what tells a missing drop apart from a breach that never got suppressed
+        com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("Mountain breach ended: {} (mountain {}, phase {}, {} s)", how,
+                m == null ? "none" : m.isAlive() ? "alive" : "gone: " + m.getRemovalReason(), phase, t / 20);
         over = true;
         outcome = how;
         phase = Phase.DONE;

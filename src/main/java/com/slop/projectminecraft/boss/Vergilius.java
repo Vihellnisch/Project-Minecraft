@@ -672,6 +672,8 @@ public class Vergilius extends Monster {
                 level.addFreshEntity(bus);
             }
             fx(position(), lane, VergiliusMoves.FX_BUS, getId(), bus == null ? -1 : bus.getId(), p == null ? -1 : p.getId());
+            // whoever's here when the bus comes has met Limbus (the Wild Hunt can find them in a storm from now on)
+            for (ServerPlayer o : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(64))) com.slop.projectminecraft.wildhunt.WildHunt.setMetLimbus(o);
             level.playSound(null, busStop.x - lane.x * 30, busStop.y + 1, busStop.z - lane.z * 30, ModSounds.BUS_HORN.get(), SoundSource.HOSTILE, 4.0f, 1.0f);
         }
         if (bus != null && busStop != null && lane != null) driveBus(level);

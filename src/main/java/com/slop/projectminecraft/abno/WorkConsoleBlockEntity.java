@@ -78,6 +78,8 @@ public class WorkConsoleBlockEntity extends BlockEntity {
     boolean dreamRoom;
     /** Whether One Sin's chapel has been built into this console's ruin (old worlds get it once). */
     boolean oneSinRoom, scorchedRoom, mountainRoom;
+    /** Whether the records room has its PC and Enkephalin tap (old ruins get them in place of the lectern, from Der Freischütz's console). */
+    boolean pcRoom;
     /** The abnormality's own saved state (its profile reads and writes it: candy fed today and such). */
     public final CompoundTag data = new CompoundTag();
     /** What the abnormality is doing outside its unit (a breach), run by this console; and one saved, to tidy up after on load. */
@@ -132,6 +134,7 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         this.oneSinRoom = true;
         this.scorchedRoom = true;
         this.mountainRoom = true;
+        this.pcRoom = true;
         setChanged();
     }
 
@@ -246,6 +249,7 @@ public class WorkConsoleBlockEntity extends BlockEntity {
     /** Starts something outside the unit (a breach). */
     public void startEvent(ConsoleEvent e) {
         if (event != null) event.stop();
+        else if (level instanceof ServerLevel sl) Enkephalin.get(sl).log(sl.getServer(), profile().name + " breached containment.");
         event = e;
         setChanged();
     }
@@ -340,12 +344,22 @@ public class WorkConsoleBlockEntity extends BlockEntity {
             if (sl.getGameTime() < confirmUntil) {
                 confirmUntil = 0;
                 p.closeContainer();
-                fight = new FreischutzFight(this, sl);
-                fight.start();
+                Enkephalin.get(sl).log(sl.getServer(), "Suppression of " + prof.name + " began.");
+                if (prof instanceof FreischutzProfile) {
+                    fight = new FreischutzFight(this, sl);
+                    fight.start();
+                } else {
+                    // let out on purpose: its breach, exactly as if the counter hit 0 (and its suppression pays the same)
+                    com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("{}: breached on purpose by {}", abno, p.getGameProfile().getName());
+                    qliphoth = prof.maxQliphoth;
+                    prof.meltdown(this, sl);
+                    setChanged();
+                }
                 return;
             }
             confirmUntil = sl.getGameTime() + 80;
-            p.displayClientMessage(Component.literal("Suppress Der Freischütz? Press Suppress again to begin.").withStyle(ChatFormatting.GOLD), true);
+            p.displayClientMessage(Component.literal(prof instanceof FreischutzProfile ? "Suppress Der Freischütz? Press Suppress again to begin."
+                    : "Release " + prof.name + " to suppress it? Press Suppress again: it breaches.").withStyle(ChatFormatting.GOLD), true);
             sl.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.7f, 0.5f);
             return;
         }
@@ -393,7 +407,9 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         // walking away (or leaving) fails what's left of the work
         boolean there = p != null && p.isAlive() && p.level() == level && p.distanceToSqr(worldPosition.getCenter()) <= 36;
         float r = profile().rate(work, obs);
-        boolean ok = there && (profile().forcesSuccess(this) || level.random.nextFloat() < (r <= 0 ? 0 : Math.min(0.95f, r + workBonus)));
+        // the Work Accuracy upgrade: +4% a box for each level (a work that never takes still never takes)
+        float acc = 0.04f * e.upgrade("work_accuracy");
+        boolean ok = there && (profile().forcesSuccess(this) || level.random.nextFloat() < (r <= 0 ? 0 : Math.min(0.95f, r + workBonus + acc)));
         if (ok) {
             successes++;
             boxMask |= 1L << boxes;
@@ -409,7 +425,8 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         }
         profile().workBox(this, level, p, boxes, ok);
         boxes++;
-        nextBox = level.getGameTime() + boxTicks(obs);
+        // the Work Speed upgrade: 15% quicker boxes for each level
+        nextBox = level.getGameTime() + Math.max(3, Math.round(boxTicks(obs) * (1 - 0.15f * e.upgrade("work_speed"))));
         if (boxes >= workBoxes) finishWork(level, p, e);
         else if (p != null) sendState(p, false);
     }
@@ -424,13 +441,25 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         worker = null;
         cooldownUntil = level.getGameTime() + 200;
         AbnoProfile prof = profile();
+        String[] names = {"Bad", "Normal", "Good"};
+        AbnoProfile.Work wk = prof.work(work);
+        e.log(level.getServer(), (wk == null ? "Work" : wk.name() + " work") + " on " + prof.name + ": " + names[lastResult] + " (" + successes + "/" + workBoxes + ")");
         if (p != null) {
-            String[] names = {"Bad", "Normal", "Good"};
+            // experience: one point a box done well, and a bonus for the result
+            int xp = (int) Math.round((successes + (lastResult == 2 ? 8 : lastResult == 1 ? 3 : 0)) * Config.WORK_XP.get());
+            if (xp > 0) p.giveExperiencePoints(xp);
             ChatFormatting[] colors = {ChatFormatting.RED, ChatFormatting.YELLOW, ChatFormatting.GREEN};
-            p.displayClientMessage(Component.literal("Work result: " + names[lastResult] + " (" + successes + "/" + workBoxes + ")  +" + lastPe + " PE").withStyle(colors[lastResult]), true);
+            p.displayClientMessage(Component.literal("Work result: " + names[lastResult] + " (" + successes + "/" + workBoxes + ")  +" + lastPe + " PE"
+                    + (xp > 0 ? "  +" + xp + " XP" : "")).withStyle(colors[lastResult]), true);
         }
         prof.workEnd(this, level, p, work, lastResult);
-        if (event == null && fight == null && prof.lowersQliphoth(lastResult, p)) {
+        boolean lowers = event == null && fight == null && prof.lowersQliphoth(lastResult, p);
+        // the Qliphoth Stabilizer upgrade: 25% a level that the counter holds
+        if (lowers && level.random.nextFloat() < 0.25f * e.upgrade("qliphoth_stabilizer")) {
+            lowers = false;
+            if (p != null) p.sendSystemMessage(Component.literal("Qliphoth Stabilizer: the counter held.").withStyle(ChatFormatting.AQUA));
+        }
+        if (lowers) {
             qliphoth--;
             if (qliphoth <= 0) {
                 qliphoth = prof.maxQliphoth;
@@ -654,6 +683,10 @@ public class WorkConsoleBlockEntity extends BlockEntity {
             be.mountainRoom = true;
             be.setChanged();
         }
+        if (!be.pcRoom && "freischutz".equals(be.abno) && com.slop.projectminecraft.ruins.LCorpRuinsPiece.retrofitPc(sl, pos)) {
+            be.pcRoom = true;
+            be.setChanged();
+        }
         be.tickUnit(sl);
         be.drawTank(sl);
     }
@@ -674,9 +707,49 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         if (event != null || eventTag != null) return;
         // only once the unit's saved entities are in (they load after the blocks): else it looks empty and gets a second one
         if (!level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(home))) return;
-        var residents = level.getEntitiesOfClass(profile().resident(), cell());
+        AABB cell = cell();
+        // strays: one of its kind out in the ruin with nothing running here. A breach's chunk can load after this one has
+        // tidied up (you died mid-breach and came back from the other side), so the tidy-up never found it and a fresh one
+        // was put in the unit: the old one stood frozen where it was, one more every time. Checked every second, so it goes
+        // as soon as its chunk is in (the unit gets a fresh one if it's empty).
+        if (ruinA != null && ruinB != null) {
+            AABB ruin = new AABB(Vec3.atLowerCornerOf(ruinA), Vec3.atLowerCornerOf(ruinB)).inflate(1, 0, 1).expandTowards(0, 8, 0).minmax(cell).inflate(4, 2, 4);
+            // another unit of its kind close by (a neighbouring ruin, whose box overlaps this one) owns what's in its cell, and
+            // its breach is out on purpose: neither is a stray (taking them made the two units fight over one every second and
+            // ended that breach with nothing dropped)
+            if (!kinBusy(level)) for (var stray : level.getEntitiesOfClass(profile().resident(), ruin, e -> e.isAlive() && !cell.contains(e.position()) && !inKinCell(level, e.position()))) {
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("{}: a stray out in its ruin at {}, removed", abno, stray.blockPosition().toShortString());
+                stray.discard();
+            }
+        }
+        var residents = level.getEntitiesOfClass(profile().resident(), cell);
         for (int i = 1; i < residents.size(); i++) residents.get(i).discard();   // one is enough (an old duplicate)
+        // the ones that sit still: back on their spot if they're off it (left by the door when a breach was cut short)
+        if (profile().staysPut() && !residents.isEmpty()) {
+            var r = residents.get(0);
+            Vec3 h = Vec3.atBottomCenterOf(home);
+            double dx = r.getX() - h.x, dz = r.getZ() - h.z;
+            if (dx * dx + dz * dz > 0.36 || Math.abs(r.getY() - h.y) > 1.5) {
+                com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("{}: off its spot at {}, put back", abno, r.blockPosition().toShortString());
+                r.moveTo(h.x, h.y, h.z, r.getYRot(), 0);
+                r.setDeltaMovement(Vec3.ZERO);
+            }
+        }
         profile().keepInUnit(this, level);
+    }
+
+    /** Whether another loaded console of this abnormality has a breach or fight running (its resident is out on purpose). */
+    boolean kinBusy(ServerLevel level) {
+        for (WorkConsoleBlockEntity o : LOADED)
+            if (o != this && !o.isRemoved() && o.getLevel() == level && abno.equals(o.abno) && (o.event != null || o.eventTag != null || o.fight != null || o.fightTag != null)) return true;
+        return false;
+    }
+
+    /** Whether {@code at} is inside the unit of another loaded console of this abnormality. */
+    boolean inKinCell(ServerLevel level, Vec3 at) {
+        for (WorkConsoleBlockEntity o : LOADED)
+            if (o != this && !o.isRemoved() && o.getLevel() == level && abno.equals(o.abno) && o.home != null && o.cell().contains(at)) return true;
+        return false;
     }
 
     /** The glass fills from the bottom layer up: 4 steps a layer, 12 for a full tank. */
@@ -749,9 +822,15 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         tag.putBoolean("OneSinRoom", oneSinRoom);
         tag.putBoolean("ScorchedRoom", scorchedRoom);
         tag.putBoolean("MountainRoom", mountainRoom);
+        tag.putBoolean("PcRoom", pcRoom);
         if (event != null) tag.put("Event", event.save());
         else if (eventTag != null) tag.put("Event", eventTag);
         tag.put("ProfileData", data.copy());
+    }
+
+    /** Tours: forget the records room's PC was put in, as in a world from before it. */
+    public void forgetPcRoom() {
+        pcRoom = false;
     }
 
     /** Tours: forget the Extraction Department was built, as in a world from before it. */
@@ -795,6 +874,7 @@ public class WorkConsoleBlockEntity extends BlockEntity {
         oneSinRoom = tag.getBoolean("OneSinRoom");
         scorchedRoom = tag.getBoolean("ScorchedRoom");
         mountainRoom = tag.getBoolean("MountainRoom");
+        pcRoom = tag.getBoolean("PcRoom");
         eventTag = tag.contains("Event") ? tag.getCompound("Event") : null;
         for (String k : java.util.List.copyOf(data.getAllKeys())) data.remove(k);
         data.merge(tag.getCompound("ProfileData"));

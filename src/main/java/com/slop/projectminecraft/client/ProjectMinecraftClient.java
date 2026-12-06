@@ -36,12 +36,21 @@ public class ProjectMinecraftClient {
         modBus.addListener(ProjectMinecraftClient::onKeys);
         modBus.addListener(ProjectMinecraftClient::onGuiLayers);
         modBus.addListener(ProjectMinecraftClient::onLayerDefinitions);
+        modBus.addListener(com.slop.projectminecraft.client.wildhunt.GhostRenderTypes::onRegisterShaders);
         modBus.addListener(ProjectMinecraftClient::onAddLayers);
         modBus.addListener(ProjectMinecraftClient::onAdditionalModels);
         modBus.addListener(ProjectMinecraftClient::onRenderers);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent e) -> {
             e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.ENKEPHALIN_BUBBLE.get(), com.slop.projectminecraft.client.abno.EnkephalinBubble.Provider::new);
             e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.DARK_FLAME.get(), com.slop.projectminecraft.client.abno.DarkFlame.Provider::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.TREMOR_SPIKE.get(), com.slop.projectminecraft.client.abno.ToadParticles.SpikeP::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.TREMOR_BURST.get(), com.slop.projectminecraft.client.abno.ToadParticles.BurstP::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.TREMOR_WAVE.get(), com.slop.projectminecraft.client.abno.ToadParticles.WaveP::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.STUN_STAR.get(), com.slop.projectminecraft.client.abno.ToadParticles.StarP::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.CROAK_RING.get(), com.slop.projectminecraft.client.abno.ToadParticles.RingP::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.CROAK_HIT.get(), com.slop.projectminecraft.client.abno.ToadParticles.HitP::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.RESIN_DROP.get(), com.slop.projectminecraft.client.abno.ToadParticles.DropP::new);
+            e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.RESIN_BUBBLE.get(), com.slop.projectminecraft.client.abno.ToadParticles.BubbleP::new);
         });
         modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> {
             var egg = new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
@@ -54,6 +63,21 @@ public class ProjectMinecraftClient {
                 }
             };
             e.registerItem(egg, com.slop.projectminecraft.ruins.LCorpBlocks.FREISCHUTZ_EGG.get().asItem(), com.slop.projectminecraft.ruins.LCorpBlocks.FREISCHUTZ_EGG_DISPLAY.get().asItem());
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
+
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (r == null) r = new com.slop.projectminecraft.client.identity.IdentityRender.Greatsword();
+                    return r;
+                }
+
+                @Override
+                public boolean applyForgeHandTransform(com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.player.LocalPlayer player, net.minecraft.world.entity.HumanoidArm arm,
+                        net.minecraft.world.item.ItemStack stack, float partial, float equip, float swing) {
+                    return com.slop.projectminecraft.client.identity.FirstPersonKit.hand(pose, player, arm, stack, partial, equip, swing);
+                }
+            }, com.slop.projectminecraft.registry.ModItems.WILD_HUNT_GREATSWORD.get());
             e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
                 net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
 
@@ -72,6 +96,15 @@ public class ProjectMinecraftClient {
                     return r;
                 }
             }, com.slop.projectminecraft.warzone.WarzoneBlocks.FELL_EGG.get().asItem(), com.slop.projectminecraft.warzone.WarzoneBlocks.FELL_EGG_DISPLAY.get().asItem());
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
+
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (r == null) r = new com.slop.projectminecraft.client.abno.ToadEggRenderer.Item();
+                    return r;
+                }
+            }, com.slop.projectminecraft.toad.ToadBlocks.EGG_DISPLAY_ITEM.get());
             e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
                 net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
 
@@ -234,6 +267,24 @@ public class ProjectMinecraftClient {
                     return r;
                 }
             }, com.slop.projectminecraft.abno.siltcurrent.SiltItems.DISPLAY.get().asItem());
+            // The Blubbering Toad's E.G.O, Cavernous Wailing: the maul (its resin lit), the suit, crown, leggings and boots
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
+
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (r == null) r = new com.slop.projectminecraft.client.abno.ToadGearClient.WeaponItem();
+                    return r;
+                }
+            }, com.slop.projectminecraft.abno.toad.ToadItems.MACE.get());
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                @Override
+                public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.item.ItemStack stack,
+                        net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
+                    return com.slop.projectminecraft.client.abno.ToadGearClient.armorModel(entity, slot, original);
+                }
+            }, com.slop.projectminecraft.abno.toad.ToadItems.CROWN.get(), com.slop.projectminecraft.abno.toad.ToadItems.SUIT.get(),
+                    com.slop.projectminecraft.abno.toad.ToadItems.LEGGINGS.get(), com.slop.projectminecraft.abno.toad.ToadItems.BOOTS.get());
             // The Dreaming Current's E.G.O, Ecstasy: the weapon (his head as a hand cannon, held up in both hands), the suit, his figure
             e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
                 net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
@@ -317,11 +368,13 @@ public class ProjectMinecraftClient {
         NeoForge.EVENT_BUS.register(ClientFx.class);
         NeoForge.EVENT_BUS.register(WarzoneClient.class);
         NeoForge.EVENT_BUS.register(SiltAtmosphere.class);
+        NeoForge.EVENT_BUS.register(ToadAtmosphere.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.abno.DashClient.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.abno.SiltGearClient.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.abno.SnipeView.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.abno.AbnoGearClient.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.abno.FellGearClient.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.identity.InventoryPanel.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.abno.RifleAnim.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.abno.DarkFlameClient.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.arsenal.ArsenalClient.class);
@@ -335,6 +388,7 @@ public class ProjectMinecraftClient {
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.boss.ClawEntrance.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.boss.VergiliusClient.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.boss.GladiusClient.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.client.wildhunt.GhostRender.class);
     }
 
     /** The Black Silence's gloves (and Furioso's weapons), and the Handmade Claw, on every player model. */
@@ -342,6 +396,13 @@ public class ProjectMinecraftClient {
         for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr) {
                 pr.addLayer(new GloveLayer(pr, event.getEntityModels().bakeLayer(GloveLayer.LAYER)));
+                {
+                    boolean slim = skin == net.minecraft.client.resources.PlayerSkin.Model.SLIM;
+                    var models = event.getEntityModels();
+                    pr.addLayer(new com.slop.projectminecraft.client.identity.IdentityGearLayer(pr,
+                            new net.minecraft.client.model.PlayerModel<>(models.bakeLayer(slim ? com.slop.projectminecraft.client.identity.IdentityGearLayer.SLIM : com.slop.projectminecraft.client.identity.IdentityGearLayer.WIDE), slim),
+                            new com.slop.projectminecraft.client.wildhunt.PartsModel("wild_hunt_gear", models.bakeLayer(com.slop.projectminecraft.client.identity.IdentityGearLayer.PARTS)), slim));
+                }
                 pr.addLayer(new com.slop.projectminecraft.client.boss.ClawHands.Layer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.RifleAnim.Layer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.FellGearClient.FireLayer(pr));
@@ -354,9 +415,20 @@ public class ProjectMinecraftClient {
                 pr.addLayer(new com.slop.projectminecraft.client.abno.SmileClient.MaskLayer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.SiltGearClient.TubesLayer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.SiltGearClient.GlowLayer(pr));
+                pr.addLayer(new com.slop.projectminecraft.client.abno.ToadGearClient.GlowLayer(pr));
+                pr.addLayer(new com.slop.projectminecraft.client.abno.ToadGearClient.GiftLayer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.boss.GladiusClient.Layer(pr, event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.boss.VergiliusRenderer.EXTRAS_LAYER)));
+                pr.addLayer(new com.slop.projectminecraft.client.wildhunt.GhostLayer<>(pr));
             }
         }
+        // the Wild Hunt's ghost look, on any living thing
+        for (net.minecraft.world.entity.EntityType<?> type : event.getEntityTypes())
+            if (event.getRenderer(type) instanceof net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> lr) addGhost(lr);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void addGhost(net.minecraft.client.renderer.entity.LivingEntityRenderer lr) {
+        lr.addLayer(new com.slop.projectminecraft.client.wildhunt.GhostLayer(lr));
     }
 
     /** Furioso's weapons have no item: load their models on their own. */
@@ -376,6 +448,16 @@ public class ProjectMinecraftClient {
         event.registerLayerDefinition(com.slop.projectminecraft.client.boss.ClawRenderer.EXTRAS_LAYER, com.slop.projectminecraft.client.boss.ClawRenderer::createExtras);
         event.registerLayerDefinition(com.slop.projectminecraft.client.boss.VergiliusRenderer.EXTRAS_LAYER, com.slop.projectminecraft.client.boss.VergiliusRenderer::createExtras);
         event.registerLayerDefinition(com.slop.projectminecraft.client.boss.LimbusBusRenderer.LAYER, com.slop.projectminecraft.client.boss.LimbusBusRenderer::create);
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.WIDE, () -> com.slop.projectminecraft.client.identity.IdentityGearLayer.create(false));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.SLIM, () -> com.slop.projectminecraft.client.identity.IdentityGearLayer.create(true));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("wild_hunt_gear"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.HeathcliffRenderer.PARTS_LAYER, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("heathcliff"));
+        for (int i = 0; i < 4; i++) {
+            int k = i;
+            event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer.PARTS_LAYERS[i],
+                    () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("ghost_" + new String[]{"henchman", "josephine", "linton", "hindley"}[k]));
+        }
+        event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.ErlkingRenderer.PARTS_LAYER, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("erlking"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.FreischutzRenderer.LAYER, com.slop.projectminecraft.client.abno.FreischutzRenderer::create);
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.FluchschutzeRenderer.LAYER, com.slop.projectminecraft.client.abno.FluchschutzeMesh::create);
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.GCorpSoldierModel.LAYER, com.slop.projectminecraft.client.abno.GCorpSoldierMesh::create);
@@ -399,18 +481,27 @@ public class ProjectMinecraftClient {
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.SmileSuitModel.SLIM, () -> com.slop.projectminecraft.client.abno.SmileSuitModel.create(true));
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.SiltSuitModel.LAYER, () -> com.slop.projectminecraft.client.abno.SiltSuitModel.create(false));
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.SiltSuitModel.SLIM, () -> com.slop.projectminecraft.client.abno.SiltSuitModel.create(true));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.abno.ToadSuitModel.LAYER, () -> com.slop.projectminecraft.client.abno.ToadSuitModel.create(false));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.abno.ToadSuitModel.SLIM, () -> com.slop.projectminecraft.client.abno.ToadSuitModel.create(true));
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.DreamingGearClient.SUIT_SLIM, () -> com.slop.projectminecraft.client.abno.DreamingGearClient.createSuit(true));
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.DreamingGearClient.TROUSERS, com.slop.projectminecraft.client.abno.DreamingGearClient::createTrousers);
     }
 
     private static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.ROLAND.get(), RolandRenderer::new);
+        event.registerEntityRenderer(ModEntities.HEATHCLIFF.get(), com.slop.projectminecraft.client.wildhunt.HeathcliffRenderer::new);
+        event.registerEntityRenderer(ModEntities.ERLKING_HEATHCLIFF.get(), com.slop.projectminecraft.client.wildhunt.ErlkingRenderer::new);
+        event.registerEntityRenderer(ModEntities.DULLAHAN.get(), com.slop.projectminecraft.client.wildhunt.DullahanRenderer::new);
+        event.registerEntityRenderer(ModEntities.WILD_HUNT_GHOST.get(), com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer::new);
+        event.registerEntityRenderer(ModEntities.REAVED_LAMENTER.get(), com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer.Lamenter::new);
         event.registerEntityRenderer(ModEntities.DREAMING_CURRENT.get(), com.slop.projectminecraft.client.abno.DreamingCurrentRenderer::new);
         event.registerEntityRenderer(ModEntities.ONE_SIN.get(), com.slop.projectminecraft.client.abno.OneSinRenderer::new);
         event.registerEntityRenderer(ModEntities.SCORCHED_GIRL.get(), com.slop.projectminecraft.client.abno.ScorchedGirlRenderer::new);
         event.registerEntityRenderer(ModEntities.MOUNTAIN.get(), com.slop.projectminecraft.client.abno.MountainRenderer::new);
         event.registerEntityRenderer(ModEntities.REMAINS.get(), com.slop.projectminecraft.client.abno.RemainsRenderer::new);
         event.registerEntityRenderer(ModEntities.SILTCURRENT.get(), com.slop.projectminecraft.client.abno.SiltcurrentRenderer::new);
+        event.registerEntityRenderer(ModEntities.BLUBBERING_TOAD.get(), com.slop.projectminecraft.client.abno.BlubberingToadRenderer::new);
+        event.registerEntityRenderer(ModEntities.WAILING_FX.get(), com.slop.projectminecraft.client.abno.ToadGearClient.FxRenderer::new);
         event.registerEntityRenderer(com.slop.projectminecraft.registry.ModEntities.SILT_FLOTSAM.get(), com.slop.projectminecraft.client.abno.FlotsamRenderer::new);
         event.registerEntityRenderer(com.slop.projectminecraft.registry.ModEntities.ANCHOR_HOOK.get(), com.slop.projectminecraft.client.abno.SiltGearClient.HookRenderer::new);
         event.registerEntityRenderer(ModEntities.ROLAND_KIN.get(), RolandKinRenderer::new);
@@ -430,6 +521,7 @@ public class ProjectMinecraftClient {
         event.registerBlockEntityRenderer(com.slop.projectminecraft.warzone.WarzoneBlocks.FALLEN.get(), com.slop.projectminecraft.client.abno.FallenSoldierRenderer::new);
         event.registerBlockEntityRenderer(com.slop.projectminecraft.warzone.WarzoneBlocks.FELL_EGG_BE.get(), com.slop.projectminecraft.client.abno.FluchschutzeEggRenderer::new);
         event.registerBlockEntityRenderer(com.slop.projectminecraft.siltcurrent.SiltBlocks.EGG_BE.get(), com.slop.projectminecraft.client.abno.SiltEggRenderer::new);
+        event.registerBlockEntityRenderer(com.slop.projectminecraft.toad.ToadBlocks.EGG_BE.get(), com.slop.projectminecraft.client.abno.ToadEggRenderer::new);
         event.registerBlockEntityRenderer(com.slop.projectminecraft.abno.tools.OldFaith.BE.get(), com.slop.projectminecraft.client.abno.OldFaithRenderer::new);
         event.registerBlockEntityRenderer(com.slop.projectminecraft.abno.tools.BackwardClock.BE.get(), com.slop.projectminecraft.client.abno.ClockRenderer::new);
     }
@@ -441,6 +533,7 @@ public class ProjectMinecraftClient {
 
     private static void onKeys(RegisterKeyMappingsEvent event) {
         event.register(GloveClient.WHEEL_KEY);
+        event.register(com.slop.projectminecraft.client.identity.IdentityClient.WHEEL_KEY);
     }
 
     private static void onGuiLayers(RegisterGuiLayersEvent event) {
@@ -453,6 +546,8 @@ public class ProjectMinecraftClient {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("vergilius_hud"), com.slop.projectminecraft.client.boss.VergiliusClient::renderHud);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("gladius_hud"), com.slop.projectminecraft.client.boss.GladiusClient::renderHud);
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("drugged"), com.slop.projectminecraft.client.abno.DreamingClient::render);
+        event.registerAboveAll(ProjectMinecraft.id("mirror_vision"), com.slop.projectminecraft.client.identity.MirrorVision::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("wild_hunt_kit"), com.slop.projectminecraft.client.identity.KitClient::render);
     }
 
     /** Cutscene letterbox, name cards and screen flashes. */

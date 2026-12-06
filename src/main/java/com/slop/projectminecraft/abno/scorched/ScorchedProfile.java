@@ -167,16 +167,16 @@ public final class ScorchedProfile extends AbnoProfile {
     @Override
     public void giftRoll(WorkConsoleBlockEntity console, ServerLevel level, ServerPlayer p, int result, int obsBefore) {
         List<net.minecraft.world.item.ItemStack> got = new ArrayList<>();
-        if (result == 2 && obsBefore >= 2 && level.random.nextFloat() < GIFT_CHANCE) {
+        if (giftLuck(p, "scorched", result == 2 && obsBefore >= 2, GIFT_CHANCE)) {
             got.add(new net.minecraft.world.item.ItemStack(ScorchedItems.GIFT.get()));
             p.sendSystemMessage(Component.literal("A match is left on the floor of her unit, still burning.").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
         }
-        if (result == 2 && level.random.nextFloat() < 0.3f || result == 1 && level.random.nextFloat() < 0.125f)
+        if (result == 2 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.3f) || result == 1 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.125f))
             got.add(new net.minecraft.world.item.ItemStack(ScorchedItems.BURNT_MATCH.get()));
         for (var s : got) if (!p.getInventory().add(s)) p.drop(s, false);
     }
 
-    public static float GIFT_CHANCE = 0.05f;   // (tours raise it)
+    public static float GIFT_CHANCE = 0.10f;   // (LobCorp's 5% was too rare here; tours raise it)
 
     /** Everyone in the ruin (its two corners, generously), or near the console if it knows no ruin. */
     static List<ServerPlayer> inRuin(ServerLevel level, WorkConsoleBlockEntity console) {

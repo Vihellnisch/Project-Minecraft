@@ -18,6 +18,7 @@ public class MobSheet extends Screen {
     private final boolean walk;
     private float zoom = 1, swing = -1, focus = 1.25f;
     private LivingEntity mob;
+    private java.util.function.Consumer<LivingEntity> each;
 
     MobSheet(Function<Level, LivingEntity> make) {
         this(make, false);
@@ -39,6 +40,12 @@ public class MobSheet extends Screen {
     /** Framed this many blocks above the feet when zoomed (the chest by default). */
     MobSheet focus(float focus) {
         this.focus = focus;
+        return this;
+    }
+
+    /** Called on the mob every frame before it's drawn (a tour stepping it through poses). */
+    MobSheet each(java.util.function.Consumer<LivingEntity> each) {
+        this.each = each;
         return this;
     }
 
@@ -65,6 +72,7 @@ public class MobSheet extends Screen {
         if (mob == null && mc.level != null) mob = make.apply(mc.level);
         if (mob == null) return;
         mob.tickCount = (int) (mc.level.getGameTime() % 100000);
+        if (each != null) each.accept(mob);
         if (swing >= 0) {
             mob.attackAnim = swing;
             mob.oAttackAnim = swing;

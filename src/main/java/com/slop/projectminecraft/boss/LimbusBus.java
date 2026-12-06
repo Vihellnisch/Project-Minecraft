@@ -17,6 +17,11 @@ public class LimbusBus extends Entity {
     private static final EntityDataAccessor<Byte> DATA_DOOR = SynchedEntityData.defineId(LimbusBus.class, EntityDataSerializers.BYTE);
     /** 0..10: how faded out it is as it drives off. */
     private static final EntityDataAccessor<Byte> DATA_FADE = SynchedEntityData.defineId(LimbusBus.class, EntityDataSerializers.BYTE);
+    /** Broken down (the Wild Hunt's storm): it sits tilted, nose down, smoking from the engine. */
+    private static final EntityDataAccessor<Boolean> DATA_BROKEN = SynchedEntityData.defineId(LimbusBus.class, EntityDataSerializers.BOOLEAN);
+    /** Called with the bus card: its door can be clicked (Faust's Mirror terminal). */
+    private static final EntityDataAccessor<Boolean> DATA_CALLED = SynchedEntityData.defineId(LimbusBus.class, EntityDataSerializers.BOOLEAN);
+    @org.jetbrains.annotations.Nullable java.util.UUID owner;
     /** Client: how far the wheels have turned (radians), from how far it moved. */
     public float wheelSpin, wheelSpinO;
 
@@ -27,7 +32,7 @@ public class LimbusBus extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder b) {
-        b.define(DATA_DOOR, (byte) 0).define(DATA_FADE, (byte) 0);
+        b.define(DATA_DOOR, (byte) 0).define(DATA_FADE, (byte) 0).define(DATA_BROKEN, false).define(DATA_CALLED, false);
     }
 
     public float door() {
@@ -36,6 +41,37 @@ public class LimbusBus extends Entity {
 
     public void setDoor(float d) {
         entityData.set(DATA_DOOR, (byte) Math.round(Math.max(0, Math.min(1, d)) * 10));
+    }
+
+    public boolean broken() {
+        return entityData.get(DATA_BROKEN);
+    }
+
+    public void setBroken(boolean b) {
+        entityData.set(DATA_BROKEN, b);
+    }
+
+    /** Called by this player's bus card (BusCalls): clickable, for them. */
+    public void setOwner(java.util.UUID id) {
+        owner = id;
+        entityData.set(DATA_CALLED, true);
+    }
+
+    public boolean called() {
+        return entityData.get(DATA_CALLED);
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult interact(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        if (!called()) return net.minecraft.world.InteractionResult.PASS;
+        if (!level().isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp && hand == net.minecraft.world.InteractionHand.MAIN_HAND)
+            com.slop.projectminecraft.identity.BusCalls.interact(this, sp);
+        return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    @Override
+    public boolean isAttackable() {
+        return false;
     }
 
     public float fade() {
@@ -54,12 +90,19 @@ public class LimbusBus extends Entity {
             double moved = Math.sqrt(Math.pow(getX() - xo, 2) + Math.pow(getZ() - zo, 2));
             // wheel radius ~0.55 blocks
             wheelSpin += (float) (moved / 0.55);
+            if (broken()) {
+                // smoke pouring out of the engine up front, sparks now and then (seen from far off)
+                net.minecraft.world.phys.Vec3 f = net.minecraft.world.phys.Vec3.directionFromRotation(0, getYRot()).scale(-3.6);
+                if (random.nextInt(2) == 0) level().addAlwaysVisibleParticle(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, true,
+                        getX() + f.x + random.nextGaussian() * 0.4, getY() + 2.4, getZ() + f.z + random.nextGaussian() * 0.4, 0, 0.07, 0);
+                if (random.nextInt(14) == 0) level().addParticle(net.minecraft.core.particles.ParticleTypes.LAVA, getX() + f.x, getY() + 1.6, getZ() + f.z, 0, 0, 0);
+            }
         }
     }
 
     @Override
     public boolean isPickable() {
-        return false;
+        return called() && fade() <= 0;
     }
 
     @Override

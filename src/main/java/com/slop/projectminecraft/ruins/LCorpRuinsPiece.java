@@ -321,7 +321,7 @@ public class LCorpRuinsPiece extends StructurePiece {
         for (int x = 18; x <= 30; x++) for (int y = 1; y <= 3; y++) if (roll(x, y, 34, 9) < 0.85f) set(x, y, 34, Blocks.BOOKSHELF.defaultBlockState());
         for (int z = 29; z <= 33; z++) for (int y = 1; y <= 2; y++) if (roll(18, y, z, 10) < 0.8f) set(18, y, z, Blocks.BARREL.defaultBlockState());
         for (int z = 29; z <= 33; z++) set(30, 1, z, Blocks.SMOOTH_STONE_SLAB.defaultBlockState());
-        set(30, 1, 31, Blocks.LECTERN.defaultBlockState());
+        pcCorner();
         createChest(level, box, random, 21, 1, 31, RECORDS_LOOT);
         createChest(level, box, random, 27, 1, 32, RECORDS_LOOT);
         lamp(24, 6, 31);
@@ -469,6 +469,37 @@ public class LCorpRuinsPiece extends StructurePiece {
             piece.clip = piece.getBoundingBox();
             piece.extraction();
             com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("Built the Extraction Department into the L Corp ruin at {}", piece.world(EX_CORE_X, 1, EX_CORE_Z));
+            return true;
+        }
+        return true;
+    }
+
+    /** The records room's desk: the facility PC (LC-OS) where the lectern was, and the Enkephalin tap at its end, both facing the room. */
+    void pcCorner() {
+        set(PC_X, 1, PC_Z, state(LCorpBlocks.FACILITY_PC).setValue(LCorpBlocks.Facing.FACING, NX));
+        set(PC_X, 1, TAP_Z, state(LCorpBlocks.ENKEPHALIN_TAP).setValue(LCorpBlocks.Facing.FACING, NX));
+    }
+
+    /** Where the PC and the tap stand (local). */
+    public static final int PC_X = 30, PC_Z = 31, TAP_Z = 33;
+
+    /**
+     * Old worlds: the records room's lectern becomes the PC (and the tap goes in beside it), the first time Der Freischütz's
+     * console runs with that spot loaded. Only while the lectern is still there. True once done, or if there's nothing to do.
+     */
+    public static boolean retrofitPc(net.minecraft.server.level.ServerLevel level, BlockPos console) {
+        net.minecraft.world.level.levelgen.structure.StructureStart start = level.structureManager().getStructureWithPieceAt(console,
+                h -> h.value() instanceof LCorpRuins);
+        if (!start.isValid()) return true;
+        for (StructurePiece p : start.getPieces()) {
+            if (!(p instanceof LCorpRuinsPiece piece)) continue;
+            BlockPos pc = piece.world(PC_X, 1, PC_Z), tap = piece.world(PC_X, 1, TAP_Z);
+            if (!level.isLoaded(pc) || !level.isLoaded(tap)) return false;
+            if (!level.getBlockState(pc).is(Blocks.LECTERN)) return true;
+            piece.level = level;
+            piece.clip = piece.getBoundingBox();
+            piece.pcCorner();
+            com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("Put the facility PC into the L Corp ruin's records room at {}", pc);
             return true;
         }
         return true;

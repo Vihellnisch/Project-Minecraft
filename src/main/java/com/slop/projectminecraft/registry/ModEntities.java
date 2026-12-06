@@ -32,6 +32,26 @@ public final class ModEntities {
             () -> EntityType.Builder.<com.slop.projectminecraft.boss.LimbusBus>of(com.slop.projectminecraft.boss.LimbusBus::new, MobCategory.MISC).sized(3.2f, 4.0f)
                     .clientTrackingRange(16).updateInterval(1).noSave().noSummon().build("limbus_bus"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.wildhunt.HeathcliffNpc>> HEATHCLIFF = ENTITIES.register("heathcliff",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.wildhunt.HeathcliffNpc::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.62f)
+                    .clientTrackingRange(12).build("heathcliff"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.wildhunt.ErlkingHeathcliff>> ERLKING_HEATHCLIFF = ENTITIES.register("erlking_heathcliff",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.wildhunt.ErlkingHeathcliff::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.62f)
+                    .clientTrackingRange(12).updateInterval(1).fireImmune().build("erlking_heathcliff"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.wildhunt.WildHuntGhost>> WILD_HUNT_GHOST = ENTITIES.register("wild_hunt_ghost",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.wildhunt.WildHuntGhost::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.62f)
+                    .clientTrackingRange(10).build("wild_hunt_ghost"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.wildhunt.WildHuntGhost>> REAVED_LAMENTER = ENTITIES.register("reaved_lamenter",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.wildhunt.WildHuntGhost::new, MobCategory.MONSTER).sized(2.4f, 3.4f).eyeHeight(2.6f)
+                    .clientTrackingRange(10).build("reaved_lamenter"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.wildhunt.Dullahan>> DULLAHAN = ENTITIES.register("dullahan",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.wildhunt.Dullahan::new, MobCategory.MISC).sized(1.3f, 2.6f).eyeHeight(2.4f)
+                    .clientTrackingRange(12).updateInterval(1).fireImmune().build("dullahan"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.Freischutz>> FREISCHUTZ = ENTITIES.register("freischutz",
             () -> EntityType.Builder.of(com.slop.projectminecraft.abno.Freischutz::new, MobCategory.MISC).sized(0.8f, 2.9f).eyeHeight(2.45f)
                     .clientTrackingRange(10).fireImmune().build("freischutz"));
@@ -47,12 +67,18 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.siltcurrent.Siltcurrent>> SILTCURRENT = ENTITIES.register("siltcurrent",
             () -> EntityType.Builder.of(com.slop.projectminecraft.abno.siltcurrent.Siltcurrent::new, MobCategory.MISC).sized(8.0f, 8.0f).eyeHeight(5.0f)
                     .clientTrackingRange(12).build("siltcurrent"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.toad.BlubberingToad>> BLUBBERING_TOAD = ENTITIES.register("blubbering_toad",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.abno.toad.BlubberingToad::new, MobCategory.MISC).sized(5.0f, 4.2f).eyeHeight(3.2f)
+                    .clientTrackingRange(12).build("blubbering_toad"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.siltcurrent.Flotsam>> SILT_FLOTSAM = ENTITIES.register("siltcurrent_flotsam",
             () -> EntityType.Builder.<com.slop.projectminecraft.abno.siltcurrent.Flotsam>of(com.slop.projectminecraft.abno.siltcurrent.Flotsam::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(1.8f, 1.4f).clientTrackingRange(10).build("siltcurrent_flotsam"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.siltcurrent.AnchorHook>> ANCHOR_HOOK = ENTITIES.register("anchor_hook",
             () -> EntityType.Builder.<com.slop.projectminecraft.abno.siltcurrent.AnchorHook>of(com.slop.projectminecraft.abno.siltcurrent.AnchorHook::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(0.7f, 0.7f).clientTrackingRange(8).updateInterval(1).build("anchor_hook"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.toad.WailingFx>> WAILING_FX = ENTITIES.register("wailing_fx",
+            () -> EntityType.Builder.<com.slop.projectminecraft.abno.toad.WailingFx>of(com.slop.projectminecraft.abno.toad.WailingFx::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(1).noSave().build("wailing_fx"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.abno.mountain.Remains>> REMAINS = ENTITIES.register("remains",
             () -> EntityType.Builder.<com.slop.projectminecraft.abno.mountain.Remains>of(com.slop.projectminecraft.abno.mountain.Remains::new, MobCategory.MISC).sized(0.9f, 0.35f)
                     .clientTrackingRange(8).build("remains"));
@@ -78,6 +104,11 @@ public final class ModEntities {
         event.put(ROLAND_KIN.get(), RolandKin.createAttributes().build());
         event.put(CLAW.get(), com.slop.projectminecraft.boss.Claw.createAttributes().build());
         event.put(VERGILIUS.get(), com.slop.projectminecraft.boss.Vergilius.createAttributes().build());
+        event.put(HEATHCLIFF.get(), com.slop.projectminecraft.wildhunt.HeathcliffNpc.createAttributes().build());
+        event.put(ERLKING_HEATHCLIFF.get(), com.slop.projectminecraft.wildhunt.ErlkingHeathcliff.createAttributes().build());
+        event.put(DULLAHAN.get(), com.slop.projectminecraft.wildhunt.Dullahan.createAttributes().build());
+        event.put(WILD_HUNT_GHOST.get(), com.slop.projectminecraft.wildhunt.WildHuntGhost.createAttributes().build());
+        event.put(REAVED_LAMENTER.get(), com.slop.projectminecraft.wildhunt.WildHuntGhost.createAttributes().build());
         event.put(FREISCHUTZ.get(), com.slop.projectminecraft.abno.Freischutz.createAttributes().build());
         event.put(FLUCHSCHUTZE.get(), com.slop.projectminecraft.abno.Fluchschutze.createAttributes().build());
         event.put(GCORP_SOLDIER.get(), com.slop.projectminecraft.abno.GCorpSoldier.createAttributes().build());
@@ -86,5 +117,6 @@ public final class ModEntities {
         event.put(SCORCHED_GIRL.get(), com.slop.projectminecraft.abno.scorched.ScorchedGirl.createAttributes().build());
         event.put(MOUNTAIN.get(), com.slop.projectminecraft.abno.mountain.Mountain.createAttributes().build());
         event.put(SILTCURRENT.get(), com.slop.projectminecraft.abno.siltcurrent.Siltcurrent.createAttributes().build());
+        event.put(BLUBBERING_TOAD.get(), com.slop.projectminecraft.abno.toad.BlubberingToad.createAttributes().build());
     }
 }

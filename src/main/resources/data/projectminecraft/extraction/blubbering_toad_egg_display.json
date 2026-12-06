@@ -1,0 +1,14 @@
+{
+  "abno": "blubbering_toad",
+  "order": 5,
+  "result": "projectminecraft:blubbering_toad_egg_display",
+  "inputs": [
+    {
+      "item": "projectminecraft:crystal_wart",
+      "count": 1
+    }
+  ],
+  "pe": 40,
+  "beaten": true,
+  "color": "3C62E0"
+}

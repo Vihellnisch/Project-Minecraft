@@ -1,0 +1,5 @@
+{
+  "providers": [
+    {"type": "ttf", "file": "projectminecraft:oswald.ttf", "shift": [0, 0], "size": 36, "oversample": 3.0}
+  ]
+}

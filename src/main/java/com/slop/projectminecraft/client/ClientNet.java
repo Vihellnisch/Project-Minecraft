@@ -38,6 +38,10 @@ public final class ClientNet {
         SiltAtmosphere.set(p.inside(), p.centre(), p.flood());
     }
 
+    public static void toad(com.slop.projectminecraft.network.ToadPayload p) {
+        ToadAtmosphere.set(p.inside(), p.centre());
+    }
+
     public static void warzone(com.slop.projectminecraft.network.WarzonePayload p) {
         WarzoneClient.set(p.inside(), p.glowYaw());
     }
@@ -51,6 +55,12 @@ public final class ClientNet {
         else com.slop.projectminecraft.client.abno.DarkFlameClient.BURNING.remove(p.entity());
     }
 
+    public static void ghost(com.slop.projectminecraft.network.GhostPayload p) {
+        if (p.on()) com.slop.projectminecraft.client.wildhunt.GhostLayer.GHOSTS.add(p.entity());
+        else com.slop.projectminecraft.client.wildhunt.GhostLayer.GHOSTS.remove(p.entity());
+        if (!p.on()) com.slop.projectminecraft.client.wildhunt.GhostLayer.forget(p.entity());
+    }
+
     public static void rifleBack(com.slop.projectminecraft.network.RifleBackPayload p) {
         if (p.slung()) com.slop.projectminecraft.client.abno.RifleAnim.BACKS.add(p.entity());
         else com.slop.projectminecraft.client.abno.RifleAnim.BACKS.remove(p.entity());
@@ -61,6 +71,14 @@ public final class ClientNet {
         pe = p.pe();
         if (mc.screen instanceof com.slop.projectminecraft.client.abno.ExtractionScreen s && s.shows(p)) s.update(p);
         else if (p.open()) mc.setScreen(new com.slop.projectminecraft.client.abno.ExtractionScreen(p));
+    }
+
+    public static void pcState(com.slop.projectminecraft.network.PcStatePayload p) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        pe = p.pe();
+        peCapacity = p.capacity();
+        if (mc.screen instanceof com.slop.projectminecraft.client.ruins.PcScreen s && s.shows(p)) s.update(p);
+        else if (p.open()) mc.setScreen(new com.slop.projectminecraft.client.ruins.PcScreen(p));
     }
 
     public static void gifts(com.slop.projectminecraft.network.GiftsPayload p) {

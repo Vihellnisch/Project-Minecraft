@@ -29,9 +29,12 @@ public class DreamingCurrent extends PathfinderMob {
         super(type, level);
     }
 
+    /** His armour (was 14 and 8: too hard to bring down). */
+    public static final double ARMOR = 13, TOUGHNESS = 6;
+
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes().add(Attributes.MAX_HEALTH, 600).add(Attributes.MOVEMENT_SPEED, 0.2)
-                .add(Attributes.ARMOR, 14).add(Attributes.ARMOR_TOUGHNESS, 8).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+                .add(Attributes.ARMOR, ARMOR).add(Attributes.ARMOR_TOUGHNESS, TOUGHNESS).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
 
     @Override
@@ -90,6 +93,11 @@ public class DreamingCurrent extends PathfinderMob {
 
     @Override
     public void knockback(double strength, double x, double z) {
+    }
+
+    /** His body doesn't shove what he swims through (ending a charge on you threw you back); only his hits and tongues do. */
+    @Override
+    protected void pushEntities() {
     }
 
     @Override

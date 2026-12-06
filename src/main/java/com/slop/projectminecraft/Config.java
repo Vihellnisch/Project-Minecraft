@@ -82,6 +82,30 @@ public final class Config {
     public static final ModConfigSpec.IntValue WORK_PE = C
             .comment("Enkephalin (PE) each well-done box of a work puts in the tanks (a work has 15 boxes).")
             .defineInRange("workPe", 2, 0, 1000);
+    public static final ModConfigSpec.DoubleValue WORK_XP = C
+            .comment("Experience a work gives (1 per well-done box, +8 for a Good result, +3 for Normal), as a multiple of that (0 = none).")
+            .defineInRange("workXp", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.DoubleValue UPGRADE_COST = C
+            .comment("The facility upgrades bought at the ruins' PC: their PE costs, as a multiple of the defaults.")
+            .defineInRange("upgradeCostScale", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.IntValue TAP_COST = C
+            .comment("PE a bottle of Enkephalin costs at the tap (the Refinery's second level takes a quarter off).")
+            .defineInRange("tapCost", 40, 0, 100000);
+    public static final ModConfigSpec.IntValue INTOX_NAUSEA = C
+            .comment("Bottled Enkephalin: each drink adds a stack of Intoxication. Stacks at which nausea sets in.")
+            .defineInRange("intoxicationNausea", 3, 1, 50);
+    public static final ModConfigSpec.IntValue INTOX_SLOW = C
+            .comment("Stacks at which you're slowed and weakened.")
+            .defineInRange("intoxicationSlow", 4, 1, 50);
+    public static final ModConfigSpec.IntValue INTOX_HEAVY = C
+            .comment("Stacks at which it gets bad (heavier slowness, mining fatigue, blackouts).")
+            .defineInRange("intoxicationHeavy", 6, 1, 50);
+    public static final ModConfigSpec.IntValue INTOX_OVERDOSE = C
+            .comment("Stacks that kill you (an overdose).")
+            .defineInRange("intoxicationOverdose", 8, 2, 50);
+    public static final ModConfigSpec.IntValue INTOX_DECAY = C
+            .comment("Seconds for one stack of Intoxication to wear off.")
+            .defineInRange("intoxicationDecaySeconds", 120, 5, 3600);
     public static final ModConfigSpec.IntValue GIFT_SLOTS = C
             .comment("How many abnormality gifts (the Darkflame Pipe, the Pendant of Nostalgia, the Torn Bandolier...) a player can wear at once. Only one gift on each part of the body (mouth, neck, chest...).")
             .defineInRange("giftSlots", 2, 0, 4);
@@ -256,6 +280,15 @@ public final class Config {
     public static final ModConfigSpec.IntValue SILT_RESPAWN_DAYS = C
             .comment("In-game days before the Siltcurrent hatches from its egg again after it's beaten.")
             .defineInRange("siltRespawnDays", 3, 0, 100);
+    public static final ModConfigSpec.DoubleValue TOAD_HEALTH = C
+            .comment("The Blubbering Toad's health (its body; each eye has 90 of its own).")
+            .defineInRange("toadHealth", 500.0, 1.0, 1024.0);
+    public static final ModConfigSpec.DoubleValue TOAD_DAMAGE = C
+            .comment("A multiplier on the damage of all the Blubbering Toad's blows.")
+            .defineInRange("toadDamage", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.IntValue TOAD_RESPAWN_DAYS = C
+            .comment("In-game days before the Blubbering Toad hatches from its egg again after it's beaten.")
+            .defineInRange("toadRespawnDays", 3, 0, 100);
     public static final ModConfigSpec.IntValue FELL_RESPAWN_DAYS = C
             .comment("In-game days before he stands on his mound again after he's beaten.")
             .defineInRange("fellRespawnDays", 3, 0, 100);
@@ -265,6 +298,37 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue FELL_RIFLE_ALLIES = C
             .comment("The Fell Bullet rifle: at 7 Torn Memory, its Fell Bullet aims at your own pets and allies first, and killing one gives the Fell Bullet buff (canon, and dark). False: allies are never its target.")
             .define("fellRifleAllies", true);
+    static { C.pop(); }
+    static { C.push("identities"); }
+    public static final ModConfigSpec.DoubleValue STORM_CHANCE = C
+            .comment("Once a player has met Limbus (the bus came for Vergilius), thunderstorms come this many times as often until they've",
+                    "faced the Wild Hunt (1 = vanilla).")
+            .defineInRange("stormChance", 2.0, 1.0, 20.0);
+    public static final ModConfigSpec.DoubleValue HEATHCLIFF_HEALTH = C
+            .comment("Heathcliff's health, by the broken-down bus (the hunt's ghosts can kill him; if he falls, the hunt rides off).")
+            .defineInRange("heathcliffHealth", 110.0, 10.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue HUNTER_HEALTH = C
+            .comment("The Wild Hunt's ghosts: their health as a multiple of the mob they were.")
+            .defineInRange("hunterHealth", 1.0, 0.1, 10.0);
+    public static final ModConfigSpec.DoubleValue WILD_HUNT_HEALTH = C
+            .comment("Wild Hunt Heathcliff's health (the hunt's master, who comes once its ghosts are beaten).")
+            .defineInRange("wildHuntHealth", 320.0, 20.0, 5000.0);
+    public static final ModConfigSpec.DoubleValue WILD_HUNT_DAMAGE = C
+            .comment("Wild Hunt Heathcliff's damage, as a multiple (his Coffin and Dullahan add to it).")
+            .defineInRange("wildHuntDamage", 1.0, 0.1, 10.0);
+    static { C.pop(); }
+
+    static { C.push("identities"); }
+    public static final ModConfigSpec.DoubleValue ID_DAMAGE = C
+            .comment("The Wild Hunt Identity's skills: their damage, as a multiple.")
+            .defineInRange("idDamage", 1.0, 0.1, 10.0);
+    public static final ModConfigSpec.IntValue ID_PROCESSION_CD = C.comment("Memorial Procession's cooldown after you get off Dullahan (seconds).").defineInRange("processionCooldown", 30, 0, 600);
+    public static final ModConfigSpec.IntValue ID_REQUIEM_CD = C.comment("Requiem's cooldown (seconds).").defineInRange("requiemCooldown", 8, 0, 600);
+    public static final ModConfigSpec.IntValue ID_LAMENT_CD = C.comment("Lament, Mourn, and Despair's cooldown (seconds).").defineInRange("lamentCooldown", 30, 0, 600);
+    public static final ModConfigSpec.IntValue THREAD_RUN_COST = C.comment("A Thread run at Faust's Mirror terminal: its cost in PE (Enkephalin).").defineInRange("threadRunCost", 150, 0, 100000);
+    public static final ModConfigSpec.IntValue THREAD_RUN_REWARD = C.comment("Threads for surviving a Thread run.").defineInRange("threadRunReward", 2, 1, 64);
+    public static final ModConfigSpec.IntValue UPTIE_2 = C.comment("Threads to uptie an Identity to tier 2 (Call of the Erlking).").defineInRange("uptie2", 3, 0, 64);
+    public static final ModConfigSpec.IntValue UPTIE_3 = C.comment("Threads to uptie an Identity to tier 3 (Lament, Mourn, and Despair).").defineInRange("uptie3", 5, 0, 64);
     static { C.pop(); }
     public static final ModConfigSpec COMMON_SPEC = C.build();
 

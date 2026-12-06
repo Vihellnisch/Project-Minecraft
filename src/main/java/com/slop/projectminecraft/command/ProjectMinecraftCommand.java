@@ -38,6 +38,7 @@ public final class ProjectMinecraftCommand {
     @SubscribeEvent
     public static void onRegister(RegisterCommandsEvent event) {
         register(event.getDispatcher());
+        com.slop.projectminecraft.identity.IdentityCommands.register(event.getDispatcher());
     }
 
     static void register(CommandDispatcher<CommandSourceStack> d) {
@@ -55,6 +56,18 @@ public final class ProjectMinecraftCommand {
                     var p = c.getSource().getPlayerOrException();
                     var centre = com.slop.projectminecraft.siltcurrent.SiltServer.place(p.serverLevel(), p.blockPosition());
                     c.getSource().sendSuccess(() -> Component.literal("Siltcurrent Reef raised at " + centre.toShortString() + "."), true);
+                    return 1;
+                }))
+                .then(Commands.literal("toadcave").executes(c -> {
+                    // carves a Blubbering Toad's cave under where you stand (testing): its tunnel comes up beside you
+                    var p = c.getSource().getPlayerOrException();
+                    var cave = com.slop.projectminecraft.toad.ToadServer.place(p.serverLevel(), p.blockPosition());
+                    if (cave == null) {
+                        c.getSource().sendFailure(Component.literal("The land here won't hold the toad's cave (it needs dry land over it)."));
+                        return 0;
+                    }
+                    c.getSource().sendSuccess(() -> Component.literal("The toad's cave lies under " + cave.centre().toShortString()
+                            + "; its tunnel comes up at " + cave.entrance().toShortString() + "."), true);
                     return 1;
                 }))
                 .then(Commands.literal("cooldowns")

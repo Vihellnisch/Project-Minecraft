@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/facility_pc"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/facility_pc",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/facility_pc",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/facility_pc",
+      "y": 270
+    }
+  }
+}

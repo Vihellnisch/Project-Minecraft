@@ -86,12 +86,12 @@ public final class DreamingProfile extends AbnoProfile {
     @Override
     public void giftRoll(WorkConsoleBlockEntity console, ServerLevel level, ServerPlayer p, int result, int obsBefore) {
         java.util.List<ItemStack> got = new java.util.ArrayList<>();
-        if (result == 2 && obsBefore >= 2 && level.random.nextFloat() < (obsBefore >= 4 ? 0.08f : 0.04f)) {
+        if (giftLuck(p, "dreaming", result == 2 && obsBefore >= 2, obsBefore >= 4 ? 0.15f : 0.10f)) {
             got.add(new ItemStack(DreamingItems.GIFT.get()));
             p.sendSystemMessage(Component.literal("He blows you a bubble. It doesn't burst.").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
         }
-        if (result == 2 && level.random.nextFloat() < 0.25f || result == 1 && level.random.nextFloat() < 0.125f) got.add(new ItemStack(DreamingItems.WRAPPER.get()));
-        if (result == 2 && level.random.nextFloat() < 0.0625f) got.add(new ItemStack(DreamingItems.DREAM_BUBBLE.get()));
+        if (result == 2 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.25f) || result == 1 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.125f)) got.add(new ItemStack(DreamingItems.WRAPPER.get()));
+        if (result == 2 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.0625f)) got.add(new ItemStack(DreamingItems.DREAM_BUBBLE.get()));
         for (ItemStack s : got) if (!p.getInventory().add(s)) p.drop(s, false);
     }
 

@@ -1,1 +1,7 @@
-{"replace": false, "values": ["projectminecraft:dark_flame"]}
+{
+  "replace": false,
+  "values": [
+    "projectminecraft:dark_flame",
+    "projectminecraft:overdose"
+  ]
+}

@@ -135,7 +135,7 @@ public class WorkConsoleScreen extends Screen {
     // ------------------------------------------------------------------ drawing
 
     /** A box with its top-left corner cut, a thin bronze edge. */
-    static void plate(GuiGraphics g, int x, int y, int w, int h, int cut, int edge, int fill) {
+    public static void plate(GuiGraphics g, int x, int y, int w, int h, int cut, int edge, int fill) {
         for (int i = 0; i < h; i++) {
             int inset = Math.max(0, cut - i);
             g.fill(x + inset, y + i, x + w, y + i + 1, edge);
@@ -143,7 +143,7 @@ public class WorkConsoleScreen extends Screen {
         }
     }
 
-    static void hazard(GuiGraphics g, int x, int y, int w, int h) {
+    public static void hazard(GuiGraphics g, int x, int y, int w, int h) {
         for (int i = 0; i < w; i++) for (int j = 0; j < h; j++) g.fill(x + i, y + j, x + i + 1, y + j + 1, ((i + j) % 10) < 5 ? 0xFFE8902F : 0xFF0A0604);
     }
 
@@ -239,7 +239,7 @@ public class WorkConsoleScreen extends Screen {
             int col = on || doing ? (s.confess() ? 0xFFF0C850 : wk.color()) : 0xFF4A4038;
             g.drawCenteredString(font, s.confess() ? "Confess" : wk.name(), c[0] + c[2] / 2, c[1] + 51, col);
             String rate = s.confess() ? "100%" : wk.action() == WorkConsoleBlockEntity.REQUEST ? Math.max(10, ClientNet.pe / 10) + " PE"
-                    : s.observation() >= wk.reveal() ? Math.round(prof.rate(wk.action(), s.observation()) * 100) + "%" : "??%";
+                    : s.observation() >= wk.reveal() ? Math.round(prof.rateFor(wk.action(), s.observation(), minecraft.player == null ? 0 : minecraft.player.experienceLevel) * 100) + "%" : "??%";
             g.drawCenteredString(font, rate, c[0] + c[2] / 2, c[1] + 62, on ? CREAM : 0xFF4A4038);
         }
         // the boxes and the status line
@@ -266,7 +266,8 @@ public class WorkConsoleScreen extends Screen {
         if (prof.hasTalk()) button(g, talkBtn(), "Talk", true, in(talkBtn(), mx, my));
         if (prof.hasSuppress()) {
             button(g, suppressBtn(), "Suppress", free(), in(suppressBtn(), mx, my));
-            if (in(suppressBtn(), mx, my)) g.renderComponentTooltip(font, List.of(Component.literal("Fight him in his unit."), Component.literal("(Comes in a later step.)")), mx, my);
+            if (in(suppressBtn(), mx, my)) g.renderComponentTooltip(font, prof.hasTalk() ? List.of(Component.literal("Fight him in his unit."), Component.literal("Press twice."))
+                    : List.of(Component.literal("Let it breach on purpose,"), Component.literal("then suppress it for PE and materials."), Component.literal("Press twice.")), mx, my);
         }
         for (int i = 0; i < works.length && i < 4; i++) {
             String[] tip = prof.workTooltip(works[i].action(), s.observation());

@@ -1,0 +1,14 @@
+{
+  "abno": "blubbering_toad",
+  "beaten": true,
+  "color": "3C62E0",
+  "order": 4,
+  "result": "projectminecraft:cavernous_wailing_boots",
+  "pe": 110,
+  "inputs": [
+    {
+      "item": "projectminecraft:venomous_skin",
+      "count": 2
+    }
+  ]
+}

@@ -271,7 +271,7 @@ public class ScorchedBreach implements ConsoleEvent {
         var r = level.random;
         java.util.List<net.minecraft.world.item.ItemStack> drops = new java.util.ArrayList<>();
         drops.add(new net.minecraft.world.item.ItemStack(ScorchedItems.BURNT_MATCH.get(), 2 + r.nextInt(2)));
-        if (r.nextFloat() < 0.35f) drops.add(new net.minecraft.world.item.ItemStack(ScorchedItems.ASHES.get()));
+        if (r.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.35f)) drops.add(new net.minecraft.world.item.ItemStack(ScorchedItems.ASHES.get()));
         for (var st : drops) {
             var it = new net.minecraft.world.entity.item.ItemEntity(level, c.x, c.y + 0.5, c.z, st);
             it.setDeltaMovement((r.nextDouble() - 0.5) * 0.2, 0.25, (r.nextDouble() - 0.5) * 0.2);
@@ -279,6 +279,7 @@ public class ScorchedBreach implements ConsoleEvent {
         }
         int pe = Config.SCORCHED_SUPPRESS_PE.get();
         Enkephalin.get(level).add(level.getServer(), pe);
+        Enkephalin.get(level).markBeaten(console.abno());
         for (ServerPlayer sp : ScorchedProfile.inRuin(level, console))
             sp.displayClientMessage(Component.literal("Scorched Girl crumbles to ash. She reforms in her unit.  +" + pe + " PE").withStyle(ChatFormatting.GREEN), true);
         end("suppressed");

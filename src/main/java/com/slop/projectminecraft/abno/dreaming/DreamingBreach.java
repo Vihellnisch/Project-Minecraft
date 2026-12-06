@@ -88,8 +88,23 @@ public class DreamingBreach implements ConsoleEvent {
         return Math.max(30, 60 - 10 * round);
     }
 
+    /** Blocks a tick down the lane (eased off from 1.6-2.4: he was too quick to get out of the way of, or to hit). */
     double dashSpeed() {
-        return Math.min(2.4, 1.6 + 0.2 * round);
+        return Math.min(1.7, 1.1 + 0.15 * round);
+    }
+
+    /** How far from every player a charge starts, where the lanes allow it: he comes at you, never out of you. */
+    static final double SAFE_START = 8;
+
+    /** The flat distance from {@code p} to the nearest player in the ruin (far if none). */
+    double nearestPlayer(Vec3 p) {
+        double best = 1e9;
+        for (ServerPlayer sp : nearby(96)) {
+            if (sp.isSpectator() || sp.isCreative()) continue;
+            double dx = sp.getX() - p.x, dz = sp.getZ() - p.z;
+            best = Math.min(best, Math.sqrt(dx * dx + dz * dz));
+        }
+        return best;
     }
 
     static final int MAX_POOLS = 6000, MIN_PATH = 8, MAX_PATH = 30;
@@ -177,6 +192,11 @@ public class DreamingBreach implements ConsoleEvent {
         shark.breach = this;
         var maxHp = shark.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
         if (maxHp != null) maxHp.setBaseValue(Config.DREAM_HEALTH.get());
+        // armour as it is now, also on a shark saved with the old values
+        var armor = shark.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        if (armor != null) armor.setBaseValue(DreamingCurrent.ARMOR);
+        var tough = shark.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
+        if (tough != null) tough.setBaseValue(DreamingCurrent.TOUGHNESS);
         shark.setHealth(shark.getMaxHealth());
         shark.setAnim(DreamingCurrent.SWIM);
         ACTIVE.add(this);
@@ -229,6 +249,8 @@ public class DreamingBreach implements ConsoleEvent {
             int[] l = local(sp.blockPosition());
             if (inside(l[0], l[1]) && Math.abs(sp.getY() - corner.getY()) < 4) targets.add(l);
         }
+        Vec3[] fallback = null;
+        double fallbackGap = 0;
         for (int tries = 0; tries < 60; tries++) {
             int[] p;
             if (!targets.isEmpty() && (tries < 20 || level.random.nextFloat() < 0.5f)) p = targets.get(level.random.nextInt(targets.size()));
@@ -251,9 +273,18 @@ public class DreamingBreach implements ConsoleEvent {
             }
             Vec3 s = Vec3.atBottomCenterOf(world(best[0] - best[2] * a, best[1] - best[3] * a));
             Vec3 e = Vec3.atBottomCenterOf(world(best[0] + best[2] * b, best[1] + best[3] * b));
-            return level.random.nextBoolean() ? new Vec3[]{s, e} : new Vec3[]{e, s};
+            if (targets.isEmpty()) return level.random.nextBoolean() ? new Vec3[]{s, e} : new Vec3[]{e, s};
+            // he starts from the end farther from you and charges at you; a lane whose both ends are on top of someone is
+            // only kept if nothing better turns up
+            double ds = nearestPlayer(s), de = nearestPlayer(e);
+            Vec3[] lane = ds >= de ? new Vec3[]{s, e} : new Vec3[]{e, s};
+            if (Math.max(ds, de) >= SAFE_START) return lane;
+            if (fallback == null || Math.max(ds, de) > fallbackGap) {
+                fallback = lane;
+                fallbackGap = Math.max(ds, de);
+            }
         }
-        return null;
+        return fallback;
     }
 
     void pour(BlockPos p) {
@@ -342,8 +373,8 @@ public class DreamingBreach implements ConsoleEvent {
             phase = Phase.RISE;
             return;
         }
-        if (LOG) com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("TOUR dreaming breach: {} dash {} round {} at {} pos {} pools {}", next, dashes, round, level.getGameTime(),
-                shark == null ? "-" : shark.blockPosition().toShortString(), pools.size());
+        if (LOG) com.slop.projectminecraft.ProjectMinecraft.LOGGER.info("TOUR dreaming breach: {} dash {} round {} at {} pos {} pools {} start-to-player {}", next, dashes, round, level.getGameTime(),
+                shark == null ? "-" : shark.blockPosition().toShortString(), pools.size(), path == null ? "-" : String.format("%.1f", nearestPlayer(laneNow()[0])));
         switch (next) {
             case CAST -> {
                 Vec3[] l = laneNow();
@@ -508,8 +539,11 @@ public class DreamingBreach implements ConsoleEvent {
             if (v.position().add(0, v.getBbHeight() / 2, 0).distanceTo(c) > 4.5) continue;
             Vec3 away = v.position().subtract(shark.position()).multiply(1, 0, 1);
             away = away.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : away.normalize();
-            v.hurt(level.damageSources().mobAttack(shark), LASH_DAMAGE);
-            v.push(away.x * 1.1, 0.45, away.z * 1.1);
+            // softer than it was (it threw you across the room); crying in the Delay he barely shoves, so you can hit him
+            boolean resting = phase == Phase.DELAY;
+            v.hurt(level.damageSources().mobAttack(shark), resting ? LASH_DAMAGE / 2 : LASH_DAMAGE);
+            double k = resting ? 0.15 : 0.55;
+            v.push(away.x * k, resting ? 0.1 : 0.3, away.z * k);
             v.hurtMarked = true;
             any = true;
         }
@@ -558,7 +592,7 @@ public class DreamingBreach implements ConsoleEvent {
             if (side > HIT_RADIUS + v.getBbWidth() / 2 || back < -2.5 || back > 1.5) continue;
             hit.add(v.getUUID());
             v.hurt(level.damageSources().mobAttack(shark), dmg);
-            v.push(u.x * 0.8 + (c.x - p.x) * 0.2, 0.35, u.z * 0.8 + (c.z - p.z) * 0.2);
+            v.push(u.x * 0.45 + (c.x - p.x) * 0.1, 0.25, u.z * 0.45 + (c.z - p.z) * 0.1);
             level.playSound(null, v.blockPosition(), com.slop.projectminecraft.registry.ModSounds.DREAM_ATTACK.get(), SoundSource.HOSTILE, 1.8f, 0.9f);
             if (!v.isAlive() || v.isDeadOrDying())
                 level.sendParticles(ParticleTypes.BUBBLE_POP, v.getX(), v.getY() + v.getBbHeight() / 2, v.getZ(), 40, 0.6, 0.6, 0.6, 0.15);
@@ -570,7 +604,7 @@ public class DreamingBreach implements ConsoleEvent {
                 go(Phase.DELAY);
                 return;
             }
-            if (!turned && level.random.nextFloat() < 0.35f) {
+            if (!turned && level.random.nextFloat() < 0.35f && nearestPlayer(l[1]) >= SAFE_START) {
                 // he turns and comes straight back down the same path
                 turned = true;
                 back = !back;
@@ -637,6 +671,7 @@ public class DreamingBreach implements ConsoleEvent {
             }
             int pe = Config.DREAM_SUPPRESS_PE.get();
             Enkephalin.get(level).add(level.getServer(), pe);
+            Enkephalin.get(level).markBeaten(console.abno());
             for (ServerPlayer sp : nearby(64))
                 sp.displayClientMessage(Component.literal("The Dreaming Current is suppressed. He wakes in his unit.  +" + pe + " PE").withStyle(ChatFormatting.GREEN), true);
         }

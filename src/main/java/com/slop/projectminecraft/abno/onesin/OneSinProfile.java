@@ -224,12 +224,12 @@ public final class OneSinProfile extends AbnoProfile {
     @Override
     public void giftRoll(WorkConsoleBlockEntity console, ServerLevel level, ServerPlayer p, int result, int obsBefore) {
         List<net.minecraft.world.item.ItemStack> got = new ArrayList<>();
-        if (result == 2 && obsBefore >= 1 && level.random.nextFloat() < 0.05f) {
+        if (giftLuck(p, "onesin", result == 2 && obsBefore >= 1, 0.10f)) {
             got.add(new net.minecraft.world.item.ItemStack(OneSinItems.CROWN.get()));
             p.sendSystemMessage(Component.literal("A thorn of his crown has come loose. It wants to be worn.").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
         }
-        if (result == 2 && level.random.nextFloat() < 0.3f || result == 1 && level.random.nextFloat() < 0.125f) got.add(new net.minecraft.world.item.ItemStack(OneSinItems.SPOKEN_SIN.get()));
-        if (console.successes() >= WorkConsoleBlockEntity.BOXES && level.random.nextFloat() < 0.34f) got.add(new net.minecraft.world.item.ItemStack(OneSinItems.THORN.get()));
+        if (result == 2 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.3f) || result == 1 && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.125f)) got.add(new net.minecraft.world.item.ItemStack(OneSinItems.SPOKEN_SIN.get()));
+        if (console.successes() >= WorkConsoleBlockEntity.BOXES && level.random.nextFloat() < com.slop.projectminecraft.ruins.Facility.yield(level, 0.34f)) got.add(new net.minecraft.world.item.ItemStack(OneSinItems.THORN.get()));
         for (var s : got) if (!p.getInventory().add(s)) p.drop(s, false);
     }
 
