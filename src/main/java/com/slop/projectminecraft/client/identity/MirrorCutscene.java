@@ -1,5 +1,7 @@
 package com.slop.projectminecraft.client.identity;
 
+import net.minecraft.resources.ResourceLocation;
+
 import com.slop.projectminecraft.registry.ModSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -30,6 +32,8 @@ final class MirrorCutscene {
     final List<float[]> chains = new ArrayList<>();   // the uptie's chains (see uptie())
     List<float[][]> cracks;
     final boolean[] fired = new boolean[16];
+    /** The card the extract turns over: the world's own. */
+    ResourceLocation front = CARD_FRONT;
 
     private MirrorCutscene(int kind, int tier, float dur) {
         this.kind = kind;
@@ -51,6 +55,7 @@ final class MirrorCutscene {
 
     static MirrorCutscene extract(MirrorScreen s) {
         MirrorCutscene c = new MirrorCutscene(EXTRACT, 1, 3.1f);
+        if (s.w() == com.slop.projectminecraft.identity.Identity.MIDDLE) c.front = CARD_FRONT_MIDDLE;
         float x0 = s.mcx - s.mw / 2f, x1 = s.mcx + s.mw / 2f;
         c.cracks = cracks(new Random().nextLong(), s.mcx, s.mtop + s.mh * 0.42f, 14, s.mh, 5, x0 + 2, s.mtop + 2, x1 - 2, s.mtop + s.mh - 2);
         return c;
@@ -224,7 +229,7 @@ final class MirrorCutscene {
                 s.shake = Math.max(s.shake, 2.5f);
             }
             banner(g, font, W, H * 0.72f, t - bannerAt, Component.translatable("gui.projectminecraft.mirror.uptie_banner").getString(), out);
-            String line = MirrorScreen.ROMAN[tier - 1] + "  \u00b7  " + Component.translatable("gui.projectminecraft.mirror.tier" + tier + "_name").getString();
+            String line = MirrorScreen.ROMAN[tier - 1] + "  \u00b7  " + s.tw("tier" + tier + "_name").getString();
             int shown = Math.round(line.length() * span(t, bannerAt + 0.25f, 0.55f));
             if (shown > 0) midText(g, font, os(line.substring(0, shown)), W * 0.5f, H * 0.72f + 13, 1.1f, alpha(INK, out), true, true);
         }
@@ -317,7 +322,7 @@ final class MirrorCutscene {
             rays(g, ccx, ccy, Math.max(W, H) * 0.6f, 20, t * 0.3f, alpha(GOLD, 0.2f * span(t, 1.7f, 0.3f) * out));
             glow(g, ccx, ccy, ch * 0.9f, alpha(front ? 0xFF6A8AE0 : GOLD, 0.35f * out));
             float w = cwid * Math.max(0.02f, sx);
-            blit(g, front ? CARD_FRONT : CARD_BACK, ccx - w / 2, ccy - ch / 2, w, ch, alpha(0xFFFFFFFF, out), false);
+            blit(g, front ? this.front : CARD_BACK, ccx - w / 2, ccy - ch / 2, w, ch, alpha(0xFFFFFFFF, out), false);
             // a shine across it as it lands face up
             float sh = span(t, 1.95f, 0.35f);
             if (sh > 0 && sh < 1) {

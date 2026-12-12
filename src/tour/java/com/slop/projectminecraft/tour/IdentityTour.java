@@ -1105,7 +1105,7 @@ public final class IdentityTour {
                     onServer(server, p -> log("runs: tier " + com.slop.projectminecraft.identity.WildHuntKit.tier(p) + " threads left " + p.getInventory().countItem(com.slop.projectminecraft.registry.ModItems.WILD_HUNT_THREAD.get())));
                 }
                 if (w == 124) onServer(server, p -> {
-                    com.slop.projectminecraft.identity.ThreadRuns.start(p);
+                    com.slop.projectminecraft.identity.ThreadRuns.start(p, 0);
                     log("runs: started " + com.slop.projectminecraft.identity.ThreadRuns.running(p) + " pe " + com.slop.projectminecraft.abno.Enkephalin.get(p.serverLevel()).amount());
                 });
                 if (w == 170) idCam = 30;

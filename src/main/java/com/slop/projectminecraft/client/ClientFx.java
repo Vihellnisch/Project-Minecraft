@@ -96,6 +96,7 @@ public final class ClientFx {
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         com.slop.projectminecraft.client.wildhunt.GhostLayer.GHOSTS.clear();
         com.slop.projectminecraft.client.boss.BossClient.clear();
+        com.slop.projectminecraft.client.middle.GrudgeHud.clear();
         CinematicCamera.stop();
         HitStop.clear();
         ArcFx.clear();

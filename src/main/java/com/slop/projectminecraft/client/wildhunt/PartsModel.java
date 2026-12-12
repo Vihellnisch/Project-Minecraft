@@ -74,7 +74,8 @@ public final class PartsModel {
             if (at == null) throw new IllegalStateException(name + ": part " + p.get("name") + " before its parent " + parent);
             defs.put(p.get("name").getAsString(), at.addOrReplaceChild(p.get("name").getAsString(), b, PartPose.offsetAndRotation(piv[0], piv[1], piv[2], rot[0], rot[1], rot[2])));
         }
-        return LayerDefinition.create(mesh, 64, 64);
+        int sheet = spec.has("sheet") ? spec.get("sheet").getAsInt() : 64;     // (units; a busy model's parts may need 128)
+        return LayerDefinition.create(mesh, sheet, sheet);
     }
 
     public PartsModel(String name, ModelPart root) {

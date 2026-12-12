@@ -40,18 +40,28 @@ public final class ThreadRuns {
             List.of(EntityType.ZOMBIE, EntityType.ZOMBIE, EntityType.ZOMBIE),
             List.of(EntityType.SKELETON, EntityType.SKELETON, EntityType.HUSK, EntityType.HUSK),
             List.of(EntityType.SPIDER, EntityType.SPIDER, EntityType.VINDICATOR));
+    /** The World of the Middle's: Little Brothers, two, three, then four. */
+    static List<List<EntityType<? extends Mob>>> waves(int id) {
+        if (id != Identity.MIDDLE) return WAVES;
+        EntityType<? extends Mob> s = com.slop.projectminecraft.registry.ModEntities.MIDDLE_SIBLING.get();
+        return List.of(List.of(s, s), List.of(s, s, s), List.of(s, s, s, s));
+    }
     static final String TAG = "projectminecraft_thread_run";
 
     static final class Run {
         final ServerLevel level;
         final Vec3 at;
         final List<Mob> mobs = new ArrayList<>();
-        final ServerBossEvent bar = new ServerBossEvent(Component.translatable("message.projectminecraft.thread_run.bar"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_6);
+        final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.translatable("message.projectminecraft.thread_run.bar"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_6));
         int wave = -1, gap = 20;
+        final int id;
+        final List<List<EntityType<? extends Mob>>> waves;
 
-        Run(ServerLevel level, Vec3 at) {
+        Run(ServerLevel level, Vec3 at, int id) {
             this.level = level;
             this.at = at;
+            this.id = id;
+            this.waves = waves(id);
         }
     }
 
@@ -67,13 +77,29 @@ public final class ThreadRuns {
         if (!event.getLevel().isClientSide && event.loadedFromDisk() && event.getEntity().getTags().contains(TAG)) event.setCanceled(true);
     }
 
+    /** A run's own leave nothing behind (no loot, no XP), and a Little Brother of the Mirror's isn't a grudge. */
+    @SubscribeEvent
+    public static void onDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event) {
+        if (event.getEntity().getTags().contains(TAG)) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onXp(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event) {
+        if (event.getEntity().getTags().contains(TAG)) event.setCanceled(true);
+    }
+
+    public static boolean ofRun(net.minecraft.world.entity.Entity e) {
+        return e.getTags().contains(TAG);
+    }
+
     public static boolean running(ServerPlayer p) {
         return RUNS.containsKey(p.getUUID());
     }
 
     /** From the terminal: pay and begin. */
-    public static void start(ServerPlayer p) {
-        if (running(p) || !p.isAlive() || p.isSpectator() || !BusCalls.atBus(p) || (Identity.extracted(p) & 1) == 0) return;
+    public static void start(ServerPlayer p, int id) {
+        if (id < 0 || id >= Identity.COUNT) return;
+        if (running(p) || !p.isAlive() || p.isSpectator() || !BusCalls.atBus(p) || (Identity.extracted(p) & (1 << id)) == 0) return;
         if (p.serverLevel().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
             p.displayClientMessage(Component.translatable("message.projectminecraft.thread_run.peaceful").withStyle(ChatFormatting.GRAY), true);
             return;
@@ -84,16 +110,20 @@ public final class ThreadRuns {
             p.displayClientMessage(Component.translatable("message.projectminecraft.thread_run.no_pe", cost).withStyle(ChatFormatting.GRAY), true);
             return;
         }
-        begin(p);
+        begin(p, id);
     }
 
     /** (Debug command: a run right here, no PE, no bus, no card needed.) */
     static void force(ServerPlayer p) {
-        if (!running(p)) begin(p);
+        force(p, Identity.WILD_HUNT);
     }
 
-    static void begin(ServerPlayer p) {
-        Run r = new Run(p.serverLevel(), p.position());
+    public static void force(ServerPlayer p, int id) {
+        if (!running(p)) begin(p, id);
+    }
+
+    static void begin(ServerPlayer p, int id) {
+        Run r = new Run(p.serverLevel(), p.position(), id);
         r.bar.addPlayer(p);
         RUNS.put(p.getUUID(), r);
         p.closeContainer();
@@ -108,18 +138,19 @@ public final class ThreadRuns {
             Map.Entry<UUID, Run> e = it.next();
             Run r = e.getValue();
             ServerPlayer p = event.getServer().getPlayerList().getPlayer(e.getKey());
-            if (p == null || !p.isAlive() || p.level() != r.level || p.position().distanceTo(r.at) > 40) {
+            if (p == null || !p.isAlive() || p.isSpectator() || p.level() != r.level || p.position().distanceTo(r.at) > 40
+                    || r.level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {         // (Peaceful would clear the waves for free)
                 end(r, p, false);
                 it.remove();
                 continue;
             }
-            r.mobs.removeIf(m -> !m.isAlive());
+            r.mobs.removeIf(m -> !m.isAlive() || m.level() != r.level);
             if (!r.mobs.isEmpty()) {
                 for (Mob m : r.mobs) if (m.getTarget() == null) m.setTarget(p);
-                r.bar.setProgress(r.mobs.size() / (float) WAVES.get(r.wave).size());
+                r.bar.setProgress(r.mobs.size() / (float) r.waves.get(r.wave).size());
                 continue;
             }
-            if (r.wave == WAVES.size() - 1) {
+            if (r.wave == r.waves.size() - 1) {
                 end(r, p, true);
                 it.remove();
                 continue;
@@ -132,9 +163,9 @@ public final class ThreadRuns {
     }
 
     static void spawn(Run r, ServerPlayer p) {
-        r.bar.setName(Component.translatable("message.projectminecraft.thread_run.wave", r.wave + 1, WAVES.size()));
+        r.bar.setName(Component.translatable("message.projectminecraft.thread_run.wave", r.wave + 1, r.waves.size()));
         r.bar.setProgress(1);
-        for (EntityType<? extends Mob> type : WAVES.get(r.wave)) {
+        for (EntityType<? extends Mob> type : r.waves.get(r.wave)) {
             Mob m = type.create(r.level);
             if (m == null) continue;
             double a = r.level.random.nextDouble() * Math.PI * 2, d = 8 + r.level.random.nextDouble() * 4;
@@ -142,15 +173,25 @@ public final class ThreadRuns {
             int y = r.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
             m.moveTo(x, y, z, r.level.random.nextFloat() * 360, 0);
             m.finalizeSpawn(r.level, r.level.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.EVENT, null);
+            // no jockeys: a rider or mount would be outside the run (loot, XP, never cleared)
+            m.getPassengers().forEach(net.minecraft.world.entity.Entity::discard);
+            if (m.getVehicle() != null) {
+                net.minecraft.world.entity.Entity v = m.getVehicle();
+                m.stopRiding();
+                v.discard();
+            }
             m.addTag(TAG);
             m.setPersistenceRequired();
             r.level.addFreshEntity(m);
-            WildHunt.makeGhost(m, -1);
+            if (r.id == Identity.WILD_HUNT) WildHunt.makeGhost(m, -1);
             m.setTarget(p);
             r.mobs.add(m);
-            r.level.sendParticles(ParticleTypes.SOUL, x, y + 1, z, 18, 0.4, 0.8, 0.4, 0.04);
+            if (r.id == Identity.WILD_HUNT) r.level.sendParticles(ParticleTypes.SOUL, x, y + 1, z, 18, 0.4, 0.8, 0.4, 0.04);
+            else r.level.sendParticles(ParticleTypes.WITCH, x, y + 1, z, 24, 0.4, 0.8, 0.4, 0.04);
         }
-        r.level.playSound(null, r.at.x, r.at.y, r.at.z, com.slop.projectminecraft.registry.ModSounds.WH_WISP.get(), SoundSource.HOSTILE, 0.8f, 1.0f);
+        if (r.id == Identity.WILD_HUNT)
+            r.level.playSound(null, r.at.x, r.at.y, r.at.z, com.slop.projectminecraft.registry.ModSounds.WH_WISP.get(), SoundSource.HOSTILE, 0.8f, 1.0f);
+        else r.level.playSound(null, r.at.x, r.at.y, r.at.z, SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 1.4f, 0.6f);
     }
 
     static void end(Run r, ServerPlayer p, boolean won) {
@@ -161,10 +202,11 @@ public final class ThreadRuns {
         }
         if (p == null) return;
         if (won) {
-            ItemStack thread = new ItemStack(ModItems.WILD_HUNT_THREAD.get(), Config.THREAD_RUN_REWARD.get());
+            ItemStack thread = new ItemStack(Identity.kind(r.id).thread().get(), Config.THREAD_RUN_REWARD.get());
+            Component name = thread.getHoverName();
             if (!p.getInventory().add(thread)) p.drop(thread, false);
             r.level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2f, 0.7f);
-            p.displayClientMessage(Component.translatable("message.projectminecraft.thread_run.won", Config.THREAD_RUN_REWARD.get()).withStyle(ChatFormatting.AQUA), false);
+            p.displayClientMessage(Component.translatable("message.projectminecraft.thread_run.won", Config.THREAD_RUN_REWARD.get(), name).withStyle(ChatFormatting.AQUA), false);
         } else p.displayClientMessage(Component.translatable("message.projectminecraft.thread_run.lost").withStyle(ChatFormatting.GRAY), false);
     }
 }

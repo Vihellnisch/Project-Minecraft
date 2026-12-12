@@ -37,6 +37,7 @@ public final class IdentityCommands {
         d.register(Commands.literal("projectminecraft").requires(s -> s.hasPermission(2))
                 .then(identity())
                 .then(wildhunt())
+                .then(com.slop.projectminecraft.middle.MiddleCommands.node())
                 .then(Commands.literal("vergilius").then(Commands.literal("defeated").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     WildHunt.setMetLimbus(p);

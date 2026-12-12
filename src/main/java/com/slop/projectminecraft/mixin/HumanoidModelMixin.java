@@ -14,5 +14,6 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
     @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
     private void projectminecraft$arsenalPose(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
         ArsenalClient.pose((HumanoidModel<?>) (Object) this, entity);
+        com.slop.projectminecraft.client.identity.MiddleKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
     }
 }

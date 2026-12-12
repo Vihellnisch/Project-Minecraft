@@ -29,7 +29,7 @@ final class MirrorFx {
 
     static final ResourceLocation OSWALD = ProjectMinecraft.id("oswald"), OSWALD_BIG = ProjectMinecraft.id("oswald_big");
     static final ResourceLocation VIGNETTE = tex("vignette"), GRAIN = tex("grain"), GLOW = tex("glow"), EMBLEM = tex("emblem"),
-            LOCK = tex("lock"), CARD_FRONT = tex("card_front"), CARD_BACK = tex("card_back"), CHAIN = tex("chain"),
+            LOCK = tex("lock"), CARD_FRONT = tex("card_front"), CARD_FRONT_MIDDLE = tex("card_front_middle"), CARD_BACK = tex("card_back"), CHAIN = tex("chain"),
             FIELD_ROPE = tex("field_rope"), FIELD_RUNE = tex("field_rune"), FIELD_CORE = tex("field_core"), LOCK_BODY = tex("lock_body"),
             LOCK_SHACKLE = tex("lock_shackle"), ICON_BACK = tex("icon_back"), ICON_INFO = tex("icon_info"), ICON_EYEPATCH = tex("icon_eyepatch"),
             ICON_SWAP = tex("icon_swap"), ICON_EXPAND = tex("icon_expand"), ICON_HEART = tex("icon_heart"), ICON_SHIELD = tex("icon_shield"),

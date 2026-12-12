@@ -9,6 +9,12 @@ import net.minecraft.world.phys.Vec3;
 /** One-shot visual effect: a type, a position, an optional second position/direction and an int of extra data. */
 public record FxPayload(byte fx, double x, double y, double z, double x2, double y2, double z2, int data) implements CustomPacketPayload {
     public static final byte BOSS_SAY = 60;
+    public static final byte MIDDLE_FLASH = 64;        // MY HAIR COUPONS!!!'s purple screen flash for anyone near pos
+    public static final byte MIDDLE_SHATTER = 65;      // ...and the ground shattering round pos (gold shockwave, shake)
+    public static final byte MIDDLE_MARKS = 66;        // your Vendetta Marks (data) for the HUD
+    public static final byte MIDDLE_ARC = 68;          // the Big Brother's purple-arc spin kick at pos, facing pos2
+    public static final byte MIDDLE_KICK = 67;         // Ricardo's fire-ring kick at pos
+    public static final byte MIDDLE_CRASH = 63;        // Ricardo coming down out of the sky (MiddleClient.crash): pos = where
     public static final byte DASH = 62;                 // your own dash (Ecstasy's): pos2 = flat direction, data = ticks of push
     public static final byte SHAKE = 61;                // camera shake for whoever gets it: pos2.x = trauma (0-1)             // pos = boss eyes, pos2.x = speaker (BossClient), data = line (Roland.LINE_*)
 

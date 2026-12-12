@@ -21,9 +21,14 @@ public final class MirrorVision {
     private MirrorVision() {}
 
     static final int LENGTH = 130, SHATTER = 104;
-    static int t = -1;
+    static int t = -1, world;
 
     public static void start() {
+        start(0);
+    }
+
+    public static void start(int id) {
+        world = id;
         t = 0;
         Minecraft mc = Minecraft.getInstance();
         mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.5f, 1.0f));
@@ -53,21 +58,25 @@ public final class MirrorVision {
         if (now < SHATTER) {
             // the frame and the glass, you in the Wild Hunt's gear turning in it
             int a = (int) (255 * in);
-            g.fill(mx - 4, my - 4, mx + mw + 4, my + mh + 4, a << 24 | 0x3A2A1C);
-            g.fill(mx - 2, my - 2, mx + mw + 2, my + mh + 2, a << 24 | 0x8C6A3A);
-            g.fill(mx, my, mx + mw, my + mh, a << 24 | 0x0E161C);
+            boolean middle = world == 1;
+            g.fill(mx - 4, my - 4, mx + mw + 4, my + mh + 4, a << 24 | (middle ? 0x2A1236 : 0x3A2A1C));
+            g.fill(mx - 2, my - 2, mx + mw + 2, my + mh + 2, a << 24 | (middle ? 0xC89A3A : 0x8C6A3A));
+            g.fill(mx, my, mx + mw, my + mh, a << 24 | (middle ? 0x180A20 : 0x0E161C));
             if (mc.player != null && in > 0.5f) {
                 int was = IdentityClient.preview;
-                IdentityClient.preview = Identity.WILD_HUNT;
+                IdentityClient.preview = middle ? IdentityClient.SELF : Identity.WILD_HUNT;
+                com.slop.projectminecraft.client.middle.MiddleClient.preview = middle;
                 Quaternionf turn = new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(150 + now * 1.6f));
                 g.enableScissor(mx, my, mx + mw, my + mh);
                 InventoryScreen.renderEntityInInventory(g, mx + mw / 2f, my + mh - 10, mh * 0.36f, new Vector3f(0, 0, 0), turn, null, mc.player);
                 g.disableScissor();
                 IdentityClient.preview = was;
+                com.slop.projectminecraft.client.middle.MiddleClient.preview = false;
             }
             // cracks spreading from where the blow landed
             cracks(g, mx, my, mw, mh, Mth.clamp((now - 20) / (SHATTER - 24f), 0, 1));
-            if (mc.player != null) g.drawCenteredString(mc.font, Identity.name(Identity.WILD_HUNT, mc.player), w / 2, my + mh + 10, (int) (255 * in) << 24 | 0xE8DCC0);
+            if (mc.player != null) g.drawCenteredString(mc.font, world == 1 ? net.minecraft.network.chat.Component.translatable("gui.projectminecraft.vision.middle", mc.player.getName())
+                    : Identity.name(Identity.WILD_HUNT, mc.player), w / 2, my + mh + 10, (int) (255 * in) << 24 | 0xE8DCC0);
         } else {
             // shattered: shards flying out, a white flash fading
             float k = (now - SHATTER) / (LENGTH - SHATTER);

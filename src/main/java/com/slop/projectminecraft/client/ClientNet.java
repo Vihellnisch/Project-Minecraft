@@ -10,6 +10,12 @@ public final class ClientNet {
     public static void fx(FxPayload p) {
         if (p.fx() == FxPayload.BOSS_SAY) com.slop.projectminecraft.client.boss.BossClient.say(p.data(), p.pos(), (int) p.pos2().x);
         if (p.fx() == FxPayload.SHAKE) com.slop.projectminecraft.client.CameraShake.add((float) p.pos2().x);
+        if (p.fx() == FxPayload.MIDDLE_CRASH) com.slop.projectminecraft.client.middle.MiddleClient.crash(p.pos());
+        if (p.fx() == FxPayload.MIDDLE_FLASH) com.slop.projectminecraft.client.middle.MiddleClient.flash(p.pos());
+        if (p.fx() == FxPayload.MIDDLE_SHATTER) com.slop.projectminecraft.client.middle.MiddleClient.shatter(p.pos());
+        if (p.fx() == FxPayload.MIDDLE_KICK) com.slop.projectminecraft.client.middle.MiddleClient.kick(p.pos(), new net.minecraft.world.phys.Vec3(p.x2(), p.y2(), p.z2()));
+        if (p.fx() == FxPayload.MIDDLE_ARC) com.slop.projectminecraft.client.render.ArcFx.addSlash(p.pos(), new net.minecraft.world.phys.Vec3(p.x2(), p.y2(), p.z2()), 0.35f);
+        if (p.fx() == FxPayload.MIDDLE_MARKS) com.slop.projectminecraft.client.middle.GrudgeHud.marks = p.data();
         if (p.fx() == FxPayload.DASH) com.slop.projectminecraft.client.abno.DashClient.start(p.pos2(), p.data());
     }
 

@@ -10,6 +10,7 @@ Out: textures/gui/mirror/*.png and the preview run-tour/gifs/mirror_ui_preview.p
 """
 import math
 import os
+import sys
 import random
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -213,6 +214,78 @@ def card_front():
     d.text(((w * s - tw) / 2, 150.5 * s), t, font=f, fill=GOLD_HI + (255,))
     frame(d, w, h, s)
     return save(down(im, w, h), 'card_front')
+
+
+def card_front_middle():
+    """The Middle Big Brother's Identity Card: purple leopard, a chain-wrapped fist, the shades."""
+    w, h = 128, 192
+    s = SS
+    im = canvas(w, h)
+    d = ImageDraw.Draw(im)
+    top, bot = (92, 34, 120), (34, 10, 48)
+    for y in range(h * s):
+        t = y / (h * s)
+        col = tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3))
+        d.line([(0, y), (w * s, y)], fill=col + (255,))
+    rnd = random.Random(23)
+    # leopard rosettes over the ground
+    for i in range(46):
+        x, y = rnd.random() * w * s, rnd.random() * h * s
+        r = (3 + rnd.random() * 4) * s
+        for k in range(5):
+            a = k / 5 * math.tau + rnd.random() * 0.6
+            px, py = x + math.cos(a) * r, y + math.sin(a) * r * 0.8
+            q = (0.9 + rnd.random() * 0.8) * s
+            d.ellipse([px - q, py - q, px + q, py + q], fill=(22, 6, 30, 170))
+        d.ellipse([x - r * 0.45, y - r * 0.4, x + r * 0.45, y + r * 0.4], fill=(150, 70, 170, 90))
+    # purple lightning behind the fist
+    for i in range(7):
+        x, y = 64 * s, 92 * s
+        pts = [(x, y)]
+        a = rnd.random() * math.tau
+        for j in range(5):
+            a += (rnd.random() - 0.5) * 1.2
+            x += math.cos(a) * 11 * s
+            y += math.sin(a) * 11 * s
+            pts.append((x, y))
+        d.line(pts, fill=(200, 120, 255, 150), width=int(2.2 * s), joint='curve')
+        d.line(pts, fill=(245, 220, 255, 220), width=int(0.8 * s), joint='curve')
+    # the fist, knuckles forward
+    cx, cy = 64 * s, 96 * s
+    skin, skin_dk = (120, 78, 56), (78, 48, 34)
+    d.rounded_rectangle([cx - 26 * s, cy - 22 * s, cx + 26 * s, cy + 20 * s], radius=10 * s, fill=skin + (255,), outline=skin_dk + (255,), width=int(2 * s))
+    for k in range(4):
+        x0 = cx - 24 * s + k * 12.5 * s
+        d.rounded_rectangle([x0, cy - 24 * s, x0 + 11 * s, cy - 6 * s], radius=4 * s, fill=(138, 92, 66, 255), outline=skin_dk + (255,), width=int(1.4 * s))
+        d.line([(x0 + 2 * s, cy - 21 * s), (x0 + 9 * s, cy - 21 * s)], fill=(170, 120, 92, 255), width=int(1.2 * s))
+    d.rounded_rectangle([cx - 30 * s, cy - 6 * s, cx - 14 * s, cy + 12 * s], radius=5 * s, fill=(130, 86, 62, 255), outline=skin_dk + (255,), width=int(1.4 * s))
+    # gold chain wound round the wrist and up the back of the hand
+    for row in range(3):
+        y0 = cy + 20 * s + row * 9 * s
+        for k in range(6):
+            x0 = cx - 27 * s + k * 9 * s + (row % 2) * 4.5 * s
+            d.ellipse([x0, y0, x0 + 10 * s, y0 + 7 * s], outline=GOLD_DK + (255,), width=int(3 * s))
+            d.ellipse([x0, y0, x0 + 10 * s, y0 + 7 * s], outline=GOLD + (255,), width=int(1.8 * s))
+            d.arc([x0 + 1 * s, y0 + 0.5 * s, x0 + 9 * s, y0 + 5 * s], 200, 320, fill=GOLD_HI + (255,), width=int(0.9 * s))
+    for k in range(5):
+        x0 = cx - 24 * s + k * 10 * s
+        y0 = cy - 4 * s + (k % 2) * 3 * s
+        d.ellipse([x0, y0, x0 + 9 * s, y0 + 6 * s], outline=GOLD_DK + (255,), width=int(2.6 * s))
+        d.ellipse([x0, y0, x0 + 9 * s, y0 + 6 * s], outline=GOLD + (255,), width=int(1.5 * s))
+    # the shades, up top
+    gy = 34 * s
+    for gx in (44 * s, 84 * s):
+        d.ellipse([gx - 17 * s, gy - 9 * s, gx + 17 * s, gy + 9 * s], fill=(70, 20, 96, 255), outline=GOLD + (255,), width=int(2.2 * s))
+        d.ellipse([gx - 12 * s, gy - 6 * s, gx - 2 * s, gy - 1 * s], fill=(210, 150, 240, 140))
+    d.line([(61 * s, gy - 2 * s), (67 * s, gy - 2 * s)], fill=GOLD + (255,), width=int(2.4 * s))
+    # the name plate
+    d.rectangle([12 * s, 150 * s, 116 * s, 172 * s], fill=(10, 6, 14, 210))
+    f = ImageFont.truetype(FONT, int(15 * s))
+    t = 'THE MIDDLE'
+    tw = d.textlength(t, font=f)
+    d.text(((w * s - tw) / 2, 150.5 * s), t, font=f, fill=GOLD_HI + (255,))
+    frame(d, w, h, s)
+    return save(down(im, w, h), 'card_front_middle')
 
 
 def card_back():
@@ -637,17 +710,88 @@ def skill_glyphs():
         yield glyph('skill_' + name, fn, 96)
 
 
+def fist(d, S, cx, cy, k, col=W):
+    """A clenched fist from the side, knuckles forward (right)."""
+    d.rounded_rectangle([S * (cx - 0.2 * k), S * (cy - 0.15 * k), S * (cx + 0.2 * k), S * (cy + 0.17 * k)], radius=int(S * 0.06 * k), fill=col)
+    for i in range(4):
+        y = cy - 0.13 * k + i * 0.075 * k
+        d.ellipse([S * (cx + 0.12 * k), S * y, S * (cx + 0.25 * k), S * (y + 0.085 * k)], fill=col)
+    d.rectangle([S * (cx - 0.34 * k), S * (cy - 0.08 * k), S * (cx - 0.18 * k), S * (cy + 0.13 * k)], fill=col)
+
+
+def middle_glyphs():
+    """The Middle Big Brother's skills (MirrorScreen's second world): Kicking, Watch Your Back!, MY HAIR COUPONS!!!,
+    COMPLETE AND TOTAL EXTERMINATION!!!, Payback."""
+    def kicking(d, S):
+        # a leg swung out in a roundhouse, the fire ring behind it
+        d.arc([S * 0.06, S * 0.3, S * 0.94, S * 0.78], 180, 360, fill=(255, 255, 255, 170), width=int(S * 0.05))
+        d.line([(S * 0.3, S * 0.92), (S * 0.46, S * 0.56)], fill=W, width=int(S * 0.12))
+        d.line([(S * 0.46, S * 0.56), (S * 0.86, S * 0.4)], fill=W, width=int(S * 0.11))
+        d.polygon([(S * 0.82, S * 0.32), (S * 0.97, S * 0.36), (S * 0.92, S * 0.48), (S * 0.84, S * 0.47)], fill=W)
+
+    def watch_back(d, S):
+        # a curved arrow leaping over, landing behind
+        d.arc([S * 0.12, S * 0.14, S * 0.88, S * 0.9], 190, 350, fill=W, width=int(S * 0.08))
+        arrowhead(d, (S * 0.86, S * 0.6), math.pi * 0.45, S * 0.18)
+        fist(d, S, 0.36, 0.72, 0.62)
+
+    def coupons(d, S):
+        # a fist driven down, the ground cracking under it
+        # (knuckles down: the fist upright, wrist above)
+        d.rounded_rectangle([S * 0.36, S * 0.2, S * 0.64, S * 0.52], radius=int(S * 0.05), fill=W)
+        for i in range(4):
+            x = 0.37 + i * 0.065
+            d.ellipse([S * x, S * 0.46, S * (x + 0.075), S * 0.6], fill=W)
+        d.rectangle([S * 0.42, S * 0.02, S * 0.6, S * 0.22], fill=W)
+        d.line([(S * 0.06, S * 0.8), (S * 0.94, S * 0.8)], fill=W, width=int(S * 0.05))
+        for x0, x1, y1 in ((0.5, 0.36, 0.96), (0.5, 0.64, 0.97), (0.5, 0.2, 0.9), (0.5, 0.8, 0.9)):
+            d.line([(S * x0, S * 0.8), (S * x1, S * y1)], fill=W, width=int(S * 0.035))
+        for x in (0.18, 0.82):
+            d.polygon([(S * x, S * 0.74), (S * (x - 0.07), S * 0.6), (S * (x + 0.06), S * 0.66)], fill=(255, 255, 255, 190))
+
+    def extermination(d, S):
+        # a comet coming down out of a spiral
+        for i in range(3):
+            r = 0.16 + i * 0.12
+            d.arc([S * (0.5 - r), S * (0.62 - r * 0.45), S * (0.5 + r), S * (0.62 + r * 0.45)], 20 + i * 40, 300 + i * 40,
+                  fill=(255, 255, 255, 200 - i * 40), width=int(S * 0.035))
+        d.polygon([(S * 0.5, S * 0.7), (S * 0.86, S * 0.04), (S * 0.98, S * 0.12)], fill=(255, 255, 255, 170))
+        d.ellipse([S * 0.4, S * 0.56, S * 0.62, S * 0.78], fill=W)
+
+    def payback(d, S):
+        # two forearms crossed in a guard
+        d.line([(S * 0.18, S * 0.86), (S * 0.74, S * 0.24)], fill=W, width=int(S * 0.13))
+        d.line([(S * 0.82, S * 0.86), (S * 0.26, S * 0.24)], fill=W, width=int(S * 0.13))
+        d.ellipse([S * 0.66, S * 0.1, S * 0.88, S * 0.32], fill=W)
+        d.ellipse([S * 0.12, S * 0.1, S * 0.34, S * 0.32], fill=W)
+
+    def tattoo(d, S):
+        # the Middle's tattoo mark: a stripe pair and a dot (the HUD's and the Status box's mark)
+        d.polygon([(S * 0.2, S * 0.1), (S * 0.42, S * 0.1), (S * 0.3, S * 0.9), (S * 0.08, S * 0.9)], fill=W)
+        d.polygon([(S * 0.58, S * 0.1), (S * 0.8, S * 0.1), (S * 0.68, S * 0.9), (S * 0.46, S * 0.9)], fill=W)
+        d.ellipse([S * 0.78, S * 0.66, S * 0.96, S * 0.84], fill=W)
+
+    out = [glyph('skill_' + n, fn, 96) for n, fn in (('kicking', kicking), ('watch_back', watch_back), ('coupons', coupons),
+                                                    ('extermination', extermination), ('payback', payback))]
+    out.append(glyph('icon_tattoo', tattoo))
+    return out
+
+
 def furniture():
     out = [glyph('icon_' + k, f) for k, f in (('back', icon_back), ('info', icon_info), ('eyepatch', icon_eyepatch), ('swap', icon_swap),
                                              ('expand', icon_expand), ('heart', icon_heart), ('shield', icon_shield), ('sword', icon_sword),
                                              ('coffin', icon_coffin), ('chevron', icon_chevron), ('plus', icon_plus))]
     out += [coin(), badge_frame(), badge_fill()]
     out += list(skill_glyphs())
+    out += middle_glyphs()
     return out
 
 
 
 def main():
+    if 'middle_card' in sys.argv:
+        card_front_middle()
+        return
     ims = [vignette(), grain(), glow(), emblem(), lock(), card_front(), card_back(), chain(), field_rope(), field_rune(), field_core(), lock_body(), lock_shackle()] + furniture()
     def fit(i):
         return i if i.height <= 200 else i.resize((i.width * 200 // i.height, 200))

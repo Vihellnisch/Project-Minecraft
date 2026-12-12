@@ -73,7 +73,7 @@ public class Roland extends Monster {
     private static final EntityDataAccessor<Byte> DATA_OFF = SynchedEntityData.defineId(Roland.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Integer> DATA_SHIFT_AT = SynchedEntityData.defineId(Roland.class, EntityDataSerializers.INT);
 
-    private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.projectminecraft.roland"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10);
+    private final ServerBossEvent bossBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.translatable("entity.projectminecraft.roland"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10));
     int slot = -1;
     @Nullable
     BlockPos home;

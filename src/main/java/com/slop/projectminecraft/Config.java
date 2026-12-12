@@ -330,6 +330,19 @@ public final class Config {
     public static final ModConfigSpec.IntValue UPTIE_2 = C.comment("Threads to uptie an Identity to tier 2 (Call of the Erlking).").defineInRange("uptie2", 3, 0, 64);
     public static final ModConfigSpec.IntValue UPTIE_3 = C.comment("Threads to uptie an Identity to tier 3 (Lament, Mourn, and Despair).").defineInRange("uptie3", 5, 0, 64);
     static { C.pop(); }
+    static { C.push("middle"); }
+    public static final ModConfigSpec.BooleanValue SIBLING_SPAWNS = C.comment("Little Brothers of the Middle turn up now and then (at night, round villages; more with a grudge).").define("siblingSpawns", true);
+    public static final ModConfigSpec.DoubleValue SIBLING_CHANCE = C.comment("The chance, every 10 seconds per player, of a group of Little Brothers (at grudge 0; more with a grudge).").defineInRange("siblingChance", 0.08, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue SIBLING_DAMAGE = C.comment("Little Brothers' punches, as a multiple.").defineInRange("siblingDamage", 1.0, 0.1, 10.0);
+    public static final ModConfigSpec.DoubleValue SIBLING_GUARD_CHANCE = C.comment("The chance a Little Brother puts his guard up when hit (hit him through it and he counters).").defineInRange("siblingGuardChance", 0.25, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue DROP_INK = C.comment("A Little Brother's chance to drop Enhancement Ink.").defineInRange("dropInk", 0.2, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue DROP_COUPON = C.comment("A Little Brother's chance to drop a Hair Salon Coupon (picking one up angers the Middle).").defineInRange("dropCoupon", 0.08, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue DROP_BOOK = C.comment("A Little Brother's chance to drop a Book of Vengeance.").defineInRange("dropBook", 0.04, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue GRUDGE_KILL = C.comment("The Middle's grudge for each Little Brother you kill (it runs 0 to 5).").defineInRange("grudgeKill", 1, 0, 5);
+    public static final ModConfigSpec.IntValue GRUDGE_COUPON = C.comment("The Middle's grudge for picking up a hair coupon.").defineInRange("grudgeCoupon", 2, 0, 5);
+    public static final ModConfigSpec.DoubleValue RICARDO_DAMAGE = C.comment("Ricardo's punches and kicks, as a multiple.").defineInRange("ricardoDamage", 1.0, 0.1, 10.0);
+    public static final ModConfigSpec.BooleanValue RICARDO_ARRIVES = C.comment("Ricardo comes for you when the grudge gets high enough.").define("ricardoArrives", true);
+    static { C.pop(); }
     public static final ModConfigSpec COMMON_SPEC = C.build();
 
     // ---------------- CLIENT (visuals) ----------------

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projectminecraft:block/middle_tag"
+    },
+    "facing=east": {
+      "model": "projectminecraft:block/middle_tag",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projectminecraft:block/middle_tag",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectminecraft:block/middle_tag",
+      "y": 270
+    }
+  }
+}

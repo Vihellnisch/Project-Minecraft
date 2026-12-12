@@ -68,7 +68,7 @@ public class MountainBreach implements ConsoleEvent {
     final ServerLevel level;
     final int[] turn;
     final BlockPos corner;
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("Mountain of Smiling Bodies"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
+    final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Mountain of Smiling Bodies"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6));
     Mountain m;
     Phase phase = Phase.ESCAPE;
     int t, phaseT, stuck, eaten, roamAt;

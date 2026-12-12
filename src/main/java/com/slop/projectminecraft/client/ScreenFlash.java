@@ -8,8 +8,15 @@ public final class ScreenFlash {
     private ScreenFlash() {}
 
     private static float amount, prev;
+    private static int color = 0xFFFFFF;
 
     public static void flash(float a) {
+        flash(a, 0xFFFFFF);
+    }
+
+    /** A flash of {@code rgb} (it takes over if it's the brighter one). */
+    public static void flash(float a, int rgb) {
+        if (a >= amount) color = rgb;
         amount = Math.max(amount, Mth.clamp(a, 0, 1));
     }
 
@@ -25,6 +32,6 @@ public final class ScreenFlash {
     static void render(GuiGraphics g, float partial) {
         float a = Mth.lerp(partial, prev, amount);
         if (a < 0.004f) return;
-        g.fill(0, 0, g.guiWidth(), g.guiHeight(), ((int) (a * a * 235) << 24) | 0xFFFFFF);
+        g.fill(0, 0, g.guiWidth(), g.guiHeight(), ((int) (a * a * 235) << 24) | color);
     }
 }

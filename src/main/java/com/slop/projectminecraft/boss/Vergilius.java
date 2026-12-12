@@ -71,7 +71,7 @@ public class Vergilius extends Monster {
     private static final EntityDataAccessor<Byte> DATA_GAZE = SynchedEntityData.defineId(Vergilius.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> DATA_BARRIER = SynchedEntityData.defineId(Vergilius.class, EntityDataSerializers.BOOLEAN);
 
-    private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.projectminecraft.vergilius"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
+    private final ServerBossEvent bossBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.translatable("entity.projectminecraft.vergilius"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10));
     /** Who he met (and fights, or fought beside); who he follows; the hitlist that led here; the rebuilt Claw of the rematch. */
     @Nullable UUID quarry, owner, hitlist, claw;
     /** Where he waits (the scene), to go back to after a fight that didn't end. */

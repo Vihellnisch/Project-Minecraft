@@ -108,7 +108,8 @@ public final class IdentityItems {
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack s = player.getItemInHand(hand);
             if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(s);
-            if (!level.isClientSide) WildHuntKit.useSword((ServerPlayer) player, player.isShiftKeyDown());
+            if (!level.isClientSide && id == Identity.MIDDLE) MiddleKit.use((ServerPlayer) player, player.isShiftKeyDown());
+            else if (!level.isClientSide) WildHuntKit.useSword((ServerPlayer) player, player.isShiftKeyDown());
             return InteractionResultHolder.consume(s);
         }
 
@@ -119,7 +120,7 @@ public final class IdentityItems {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> out, TooltipFlag flag) {
-            lines(out, "item.projectminecraft." + Identity.IDS[id] + "_greatsword.desc", 2);
+            lines(out, getDescriptionId() + ".desc", 2);
         }
     }
 }

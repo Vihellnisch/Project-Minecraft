@@ -244,6 +244,34 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CW_CROAK = reg("cavernous_wailing.croak");
     public static final DeferredHolder<SoundEvent, SoundEvent> CW_REVERB = reg("cavernous_wailing.reverb");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_JAB = reg("middle.jab");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_KICK = reg("middle.kick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_FIRE_KICK = reg("middle.fire_kick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_SWISH = reg("middle.swish");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_HIT = reg("middle.hit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_HIT_BIG = reg("middle.hit_big");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_LEAP = reg("middle.leap");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_COAT = reg("middle.coat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_CHAIN = reg("middle.chain");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_CHAIN_WRAP = reg("middle.chain_wrap");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_CHAIN_BREAK = reg("middle.chain_break");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_CHARGE = reg("middle.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_ZAP = reg("middle.zap");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_FLASH = reg("middle.flash");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_SHATTER = reg("middle.shatter");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_CRASH = reg("middle.crash");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_LAUNCH = reg("middle.launch");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_DIVE = reg("middle.dive");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_BLOCK = reg("middle.block");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_GUARD = reg("middle.guard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_WHISTLE = reg("middle.whistle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_TAUNT = reg("middle.taunt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_BOOK = reg("middle.book");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_TATTOO = reg("middle.tattoo");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_COUPON = reg("middle.coupon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_SHADES = reg("middle.shades");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MID_THEME = reg("middle.theme");
+
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ProjectMinecraft.id(name)));
     }

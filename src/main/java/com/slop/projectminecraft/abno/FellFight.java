@@ -105,9 +105,9 @@ public final class FellFight {
     /** Fights with their bars up (so a player who dies or leaves loses the bars even if he's out of loaded range). */
     static final Set<FellFight> LIVE = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
     final List<UUID> soldiers = new ArrayList<>();
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("Der Fluchschütze"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
-    final ServerBossEvent shieldBar = new ServerBossEvent(Component.literal("Shield"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.PROGRESS);
-    final ServerBossEvent settingsBar = new ServerBossEvent(Component.literal("Targeting Settings"), BossEvent.BossBarColor.PINK, BossEvent.BossBarOverlay.NOTCHED_10);
+    final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Der Fluchschütze"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS));
+    final ServerBossEvent shieldBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Shield"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.PROGRESS));
+    final ServerBossEvent settingsBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Targeting Settings"), BossEvent.BossBarColor.PINK, BossEvent.BossBarOverlay.NOTCHED_10));
 
     FellFight(Fluchschutze f) {
         this.f = f;

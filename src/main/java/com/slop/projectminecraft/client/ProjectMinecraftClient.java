@@ -403,6 +403,10 @@ public class ProjectMinecraftClient {
                             new net.minecraft.client.model.PlayerModel<>(models.bakeLayer(slim ? com.slop.projectminecraft.client.identity.IdentityGearLayer.SLIM : com.slop.projectminecraft.client.identity.IdentityGearLayer.WIDE), slim),
                             new com.slop.projectminecraft.client.wildhunt.PartsModel("wild_hunt_gear", models.bakeLayer(com.slop.projectminecraft.client.identity.IdentityGearLayer.PARTS)), slim));
                 }
+                pr.addLayer(new com.slop.projectminecraft.client.middle.MiddleClient.GearLayer(pr,
+                        new com.slop.projectminecraft.client.wildhunt.PartsModel("middle_chains", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.middle.MiddleClient.CHAINS)),
+                        new com.slop.projectminecraft.client.wildhunt.PartsModel("middle_gear", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.middle.MiddleClient.GEAR)),
+                        skin == net.minecraft.client.resources.PlayerSkin.Model.SLIM));
                 pr.addLayer(new com.slop.projectminecraft.client.boss.ClawHands.Layer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.RifleAnim.Layer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.FellGearClient.FireLayer(pr));
@@ -457,6 +461,11 @@ public class ProjectMinecraftClient {
             event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer.PARTS_LAYERS[i],
                     () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("ghost_" + new String[]{"henchman", "josephine", "linton", "hindley"}[k]));
         }
+        event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleRenderers.RICARDO_PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("ricardo"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleRenderers.SIBLING_A_PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("sibling_a"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleRenderers.SIBLING_B_PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("sibling_b"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleClient.CHAINS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("middle_chains"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleClient.GEAR, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("middle_gear"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.ErlkingRenderer.PARTS_LAYER, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("erlking"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.FreischutzRenderer.LAYER, com.slop.projectminecraft.client.abno.FreischutzRenderer::create);
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.FluchschutzeRenderer.LAYER, com.slop.projectminecraft.client.abno.FluchschutzeMesh::create);
@@ -493,6 +502,8 @@ public class ProjectMinecraftClient {
         event.registerEntityRenderer(ModEntities.ERLKING_HEATHCLIFF.get(), com.slop.projectminecraft.client.wildhunt.ErlkingRenderer::new);
         event.registerEntityRenderer(ModEntities.DULLAHAN.get(), com.slop.projectminecraft.client.wildhunt.DullahanRenderer::new);
         event.registerEntityRenderer(ModEntities.WILD_HUNT_GHOST.get(), com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer::new);
+        event.registerEntityRenderer(ModEntities.MIDDLE_SIBLING.get(), com.slop.projectminecraft.client.middle.MiddleRenderers.SiblingRenderer::new);
+        event.registerEntityRenderer(ModEntities.RICARDO.get(), com.slop.projectminecraft.client.middle.MiddleRenderers.RicardoRenderer::new);
         event.registerEntityRenderer(ModEntities.REAVED_LAMENTER.get(), com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer.Lamenter::new);
         event.registerEntityRenderer(ModEntities.DREAMING_CURRENT.get(), com.slop.projectminecraft.client.abno.DreamingCurrentRenderer::new);
         event.registerEntityRenderer(ModEntities.ONE_SIN.get(), com.slop.projectminecraft.client.abno.OneSinRenderer::new);
@@ -546,8 +557,10 @@ public class ProjectMinecraftClient {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("vergilius_hud"), com.slop.projectminecraft.client.boss.VergiliusClient::renderHud);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("gladius_hud"), com.slop.projectminecraft.client.boss.GladiusClient::renderHud);
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("drugged"), com.slop.projectminecraft.client.abno.DreamingClient::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("middle_grudge"), com.slop.projectminecraft.client.middle.GrudgeHud::render);
         event.registerAboveAll(ProjectMinecraft.id("mirror_vision"), com.slop.projectminecraft.client.identity.MirrorVision::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("wild_hunt_kit"), com.slop.projectminecraft.client.identity.KitClient::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("middle_kit"), com.slop.projectminecraft.client.identity.MiddleKitClient::render);
     }
 
     /** Cutscene letterbox, name cards and screen flashes. */

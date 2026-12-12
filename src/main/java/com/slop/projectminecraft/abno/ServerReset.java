@@ -35,6 +35,7 @@ public final class ServerReset {
         com.slop.projectminecraft.identity.WildHuntKit.clearStatics();
         com.slop.projectminecraft.identity.BusCalls.clearStatics();
         com.slop.projectminecraft.identity.ThreadRuns.clearStatics();
+        com.slop.projectminecraft.identity.MiddleKit.clearStatics();
         com.slop.projectminecraft.abno.Enkephalin.clearStatics();
     }
 }

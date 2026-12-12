@@ -47,9 +47,18 @@ public final class Identity {
     public static final Supplier<AttachmentType<CompoundTag>> DATA = ATTACHMENTS.register("identity",
             () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
 
-    /** The Identities there are (bit numbers). Wild Hunt Heathcliff first. */
-    public static final int WILD_HUNT = 0, COUNT = 1;
-    public static final String[] IDS = {"wild_hunt"};
+    /** The Identities there are (bit numbers). Wild Hunt Heathcliff first, then the Middle's Big Brother (1.5). */
+    public static final int WILD_HUNT = 0, MIDDLE = 1, COUNT = 2;
+    public static final String[] IDS = {"wild_hunt", "middle"};
+    /** What an ID is made of: its card, its Thread (extract and uptie), its bound weapon. */
+    public record Kind(Supplier<? extends Item> card, Supplier<? extends Item> thread, Supplier<? extends Item> weapon) {}
+    private static Kind[] kinds;
+
+    public static Kind kind(int id) {
+        if (kinds == null) kinds = new Kind[]{new Kind(ModItems.WILD_HUNT_CARD, ModItems.WILD_HUNT_THREAD, ModItems.WILD_HUNT_GREATSWORD),
+                new Kind(ModItems.MIDDLE_CARD, ModItems.MIDDLE_THREAD, ModItems.MIDDLE_KNUCKLES)};
+        return kinds[id];
+    }
     /** Changing who you are: how often (ticks). */
     public static final int SWITCH_COOLDOWN = 200;
     /** The eyepatch's default spot (face px on the 16 x 16 two-pixels-a-unit face, top-left): over the left eye. */
@@ -78,6 +87,21 @@ public final class Identity {
 
     public static boolean sawVision(Player p) {
         return data(p).getBoolean("vision");
+    }
+
+    /** Whether they've seen {@code id}'s mirror (the Wild Hunt's keeps its old flag; the others are bits). */
+    public static boolean sawVision(Player p, int id) {
+        return id == WILD_HUNT ? sawVision(p) : (data(p).getInt("visions") & (1 << id)) != 0;
+    }
+
+    static int visions(Player p) {
+        int v = data(p).getInt("visions") & ~1;
+        return sawVision(p) ? v | 1 : v;
+    }
+
+    /** An ID's uptie tier (1 to 3). */
+    public static int tier(Player p, int id) {
+        return Math.max(1, data(p).getInt("tier" + id));
     }
 
     public static int extracted(Player p) {
@@ -123,6 +147,11 @@ public final class Identity {
         setFlag(p, "vision");
     }
 
+    public static void markVision(ServerPlayer p, int id) {
+        if (id == WILD_HUNT) markVision(p);
+        else set(p, "visions", data(p).getInt("visions") | (1 << id));
+    }
+
     // ------------------------------------------------------------------ telling clients
 
     /** Their own state to them, their look to everyone who can see them. */
@@ -145,6 +174,7 @@ public final class Identity {
         if (event.getEntity() instanceof ServerPlayer sp) {
             sync(sp);
             WildHuntKit.sync(sp);
+            MiddleKit.sync(sp);
         }
     }
 
@@ -153,6 +183,7 @@ public final class Identity {
         if (event.getEntity() instanceof ServerPlayer sp) {
             sync(sp);
             WildHuntKit.sync(sp);
+            MiddleKit.sync(sp);
         }
     }
 
@@ -160,6 +191,7 @@ public final class Identity {
     public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             WildHuntKit.reset(sp);
+            MiddleKit.reset(sp);
             sync(sp);
         }
     }
@@ -170,6 +202,7 @@ public final class Identity {
             Network.sendTo(viewer, new IdentityPayload(seen.getId(), active(seen), patchX(seen), patchY(seen), false, false, 0, 0, 0, false));
             Network.sendTo(viewer, new com.slop.projectminecraft.network.KitPayload(seen.getId(), (byte) 0, WildHuntKit.coffin(seen), WildHuntKit.tier(seen),
                     0, 0, 0, 0, 0, 0, false));
+            Network.sendTo(viewer, MiddleKit.lookOf(seen));
         }
     }
 
@@ -246,16 +279,27 @@ public final class Identity {
         save(p, t);
         takeWeapon(p);
         WildHuntKit.reset(p);
-        // becoming the ID: your own things put away (the PDA stays on you); yourself again: they're back
-        if (now < 0 && id >= 0) stash(p);
+        MiddleKit.reset(p);
+        // becoming the ID: your own things put away (the PDA stays on you, and the Middle's Big Brother keeps his Book); yourself
+        // again: they're back
+        if (now < 0 && id >= 0) stash(p, id);
         else if (now >= 0 && id < 0) unstash(p);
+        else if (now >= 0) {
+            // one ID straight to another: put away again for this one (the Big Brother keeps his Book, the others don't)
+            unstash(p);
+            stash(p, id);
+        }
         hide(p, id >= 0);
         t = data(p).copy();
         t.putInt("coffin", 0);
         t.putBoolean("erlking", false);
         save(p, t);
-        if (id == WILD_HUNT) giveWeapon(p, ModItems.WILD_HUNT_GREATSWORD.get());
+        if (id >= 0) giveWeapon(p, kind(id).weapon().get());
+        if (id == MIDDLE) MiddleKit.begin(p);
+        com.slop.projectminecraft.middle.Middle.refresh(p);       // the chain's last stages count (or don't) now
+        com.slop.projectminecraft.middle.Middle.sync(p);
         WildHuntKit.sync(p);
+        MiddleKit.sync(p);
         // the glass shattering as the Identity overrides them, and the headache after
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.blockPosition(), com.slop.projectminecraft.registry.ModSounds.ID_SHATTER.get(), SoundSource.PLAYERS, 1.4f, 1.0f);
@@ -311,7 +355,8 @@ public final class Identity {
     }
 
     public static boolean bound(ItemStack s) {
-        return s.is(ModItems.WILD_HUNT_GREATSWORD.get());
+        for (int i = 0; i < COUNT; i++) if (s.is(kind(i).weapon().get())) return true;
+        return false;
     }
 
     @SubscribeEvent
@@ -361,23 +406,35 @@ public final class Identity {
         hide(p, false);
         takeWeapon(p);
         WildHuntKit.reset(p);
+        MiddleKit.reset(p);
         unstash(p);
         CompoundTag t = data(p).copy();
         t.putInt("active", -1);
         t.putInt("coffin", 0);
         t.putLong("switched", p.level().getGameTime());
         save(p, t);
+        com.slop.projectminecraft.middle.Middle.refresh(p);
+        com.slop.projectminecraft.middle.Middle.sync(p);
         WildHuntKit.sync(p);
+        MiddleKit.sync(p);
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.blockPosition(), com.slop.projectminecraft.registry.ModSounds.ID_SHATTER.get(), SoundSource.PLAYERS, 1.6f, 1.0f);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.1, p.getZ(), 50, 0.5, 0.8, 0.5, 0.25);
         sync(p);
     }
 
-    /** Your own things put away while you're the ID (all but the PDA, which stays in the last hotbar slot). */
-    static void stash(ServerPlayer p) {
+    /** Your own things put away while you're the ID (all but the PDA, which stays in the last hotbar slot; the Big Brother keeps his
+     *  Book of Vengeance on him too, beside it). */
+    static void stash(ServerPlayer p, int id) {
         Inventory inv = p.getInventory();
-        ItemStack pda = ItemStack.EMPTY;
+        ItemStack pda = ItemStack.EMPTY, book = ItemStack.EMPTY;
+        if (id == MIDDLE)
+            for (var list : java.util.List.of(inv.items, inv.offhand))
+                for (int i = 0; i < list.size() && book.isEmpty(); i++)
+                    if (list.get(i).is(ModItems.BOOK_OF_VENGEANCE.get())) {
+                        book = list.get(i).copy();
+                        list.set(i, ItemStack.EMPTY);
+                    }
         // (the main slots and the offhand only: never the armor slots, which other mods may redirect)
         for (var list : java.util.List.of(inv.items, inv.offhand)) {
             for (int i = 0; i < list.size() && pda.isEmpty(); i++)
@@ -393,6 +450,7 @@ public final class Identity {
         save(p, t);
         inv.clearContent();
         if (!pda.isEmpty()) inv.setItem(8, pda);
+        if (!book.isEmpty()) inv.setItem(7, book);
         p.inventoryMenu.broadcastChanges();
     }
 
@@ -425,6 +483,12 @@ public final class Identity {
             event.setCanceled(true);
     }
 
+    /** Nor put on an armor stand. */
+    @SubscribeEvent
+    public static void onInteractAt(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific event) {
+        if (bound(event.getItemStack()) && event.getTarget() instanceof net.minecraft.world.entity.decoration.ArmorStand) event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
@@ -435,11 +499,11 @@ public final class Identity {
         for (int i = 0; i < inv.getContainerSize(); i++) has |= bound(inv.getItem(i));
         has |= bound(p.containerMenu.getCarried());
         // never left in a chest (or any container): it would be handed back and kept twice
-        if (p.containerMenu != p.inventoryMenu)
-            for (net.minecraft.world.inventory.Slot slot : p.containerMenu.slots)
-                if (slot.container != inv && bound(slot.getItem())) slot.set(ItemStack.EMPTY);
+        // (their own 2x2 crafting grid counts too)
+        for (net.minecraft.world.inventory.Slot slot : p.containerMenu.slots)
+            if (slot.container != inv && bound(slot.getItem())) slot.set(ItemStack.EMPTY);
         if (a < 0 && has) takeWeapon(p);
-        else if (a == WILD_HUNT && !has) giveWeapon(p, ModItems.WILD_HUNT_GREATSWORD.get());
+        else if (a >= 0 && a < COUNT && !has) giveWeapon(p, kind(a).weapon().get());
     }
 
     // ------------------------------------------------------------------ Faust's Mirror terminal
@@ -458,12 +522,16 @@ public final class Identity {
     }
 
     static void sendTerminal(ServerPlayer p, boolean first) {
-        int threads = p.getInventory().countItem(ModItems.WILD_HUNT_THREAD.get());
-        boolean card = p.getInventory().countItem(ModItems.WILD_HUNT_CARD.get()) > 0;
-        int tier = WildHuntKit.tier(p);
-        int uptie = tier == 1 ? com.slop.projectminecraft.Config.UPTIE_2.get() : tier == 2 ? com.slop.projectminecraft.Config.UPTIE_3.get() : 0;
+        int[] threads = new int[COUNT], tiers = new int[COUNT], upties = new int[COUNT];
+        int cards = 0;
+        for (int id = 0; id < COUNT; id++) {
+            threads[id] = p.getInventory().countItem(kind(id).thread().get());
+            if (p.getInventory().countItem(kind(id).card().get()) > 0) cards |= 1 << id;
+            tiers[id] = tier(p, id);
+            upties[id] = tiers[id] == 1 ? com.slop.projectminecraft.Config.UPTIE_2.get() : tiers[id] == 2 ? com.slop.projectminecraft.Config.UPTIE_3.get() : 0;
+        }
         int pe = com.slop.projectminecraft.abno.Enkephalin.get(p.serverLevel()).amount();
-        Network.sendTo(p, new MirrorPayload(MirrorPayload.TERMINAL, first, sawVision(p), extracted(p), synced(p), threads, card, tier, uptie, pe,
+        Network.sendTo(p, new MirrorPayload(MirrorPayload.TERMINAL, first, visions(p), extracted(p), synced(p), threads, cards, tiers, upties, pe,
                 com.slop.projectminecraft.Config.THREAD_RUN_COST.get()));
     }
 
@@ -474,17 +542,18 @@ public final class Identity {
 
     /** Extract: needs the vision and a Thread; glass shatters and the card prints. */
     public static void extract(ServerPlayer p, int id) {
-        if (id != WILD_HUNT || !BusCalls.atBus(p)) return;
-        if ((extracted(p) & (1 << id)) != 0 || !sawVision(p)) return;
+        if (id < 0 || id >= COUNT || !BusCalls.atBus(p)) return;
+        if ((extracted(p) & (1 << id)) != 0 || !sawVision(p, id)) return;
         Inventory inv = p.getInventory();
-        if (inv.countItem(ModItems.WILD_HUNT_THREAD.get()) < 1) return;
+        Item thread = kind(id).thread().get();
+        if (inv.countItem(thread) < 1) return;
         for (int i = 0; i < inv.getContainerSize(); i++)
-            if (inv.getItem(i).is(ModItems.WILD_HUNT_THREAD.get())) {
+            if (inv.getItem(i).is(thread)) {
                 inv.getItem(i).shrink(1);
                 break;
             }
         set(p, "extracted", extracted(p) | (1 << id));
-        printCard(p);
+        printCard(p, id);
         p.level().playSound(null, p.blockPosition(), com.slop.projectminecraft.registry.ModSounds.ID_SHATTER.get(), SoundSource.PLAYERS, 1.3f, 1.0f);
         p.displayClientMessage(Component.translatable("message.projectminecraft.faust.say", Component.translatable("message.projectminecraft.faust.extracted").withStyle(ChatFormatting.GRAY)), false);
         sendTerminal(p, false);
@@ -492,15 +561,15 @@ public final class Identity {
 
     /** A lost card (extracted, never synced, none on them): Faust prints another. */
     public static void reprint(ServerPlayer p, int id) {
-        if (id != WILD_HUNT || !BusCalls.atBus(p)) return;
+        if (id < 0 || id >= COUNT || !BusCalls.atBus(p)) return;
         if ((extracted(p) & (1 << id)) == 0 || (synced(p) & (1 << id)) != 0) return;
-        if (p.getInventory().countItem(ModItems.WILD_HUNT_CARD.get()) > 0) return;
-        printCard(p);
+        if (p.getInventory().countItem(kind(id).card().get()) > 0) return;
+        printCard(p, id);
         sendTerminal(p, false);
     }
 
-    static void printCard(ServerPlayer p) {
-        ItemStack card = new ItemStack(ModItems.WILD_HUNT_CARD.get());
+    static void printCard(ServerPlayer p, int id) {
+        ItemStack card = new ItemStack(kind(id).card().get());
         if (!p.getInventory().add(card)) p.drop(card, false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.2f, 0.7f);
     }
@@ -514,6 +583,36 @@ public final class Identity {
         sync(p);
     }
 
+    /** Uptie at Faust's terminal: the ID's own Threads for its next tier. */
+    static void uptie(ServerPlayer p, int id) {
+        if (id < 0 || id >= COUNT || !BusCalls.atBus(p) || (synced(p) & (1 << id)) == 0) return;
+        int tier = tier(p, id);
+        if (tier >= 3) return;
+        int cost = tier == 1 ? com.slop.projectminecraft.Config.UPTIE_2.get() : com.slop.projectminecraft.Config.UPTIE_3.get();
+        Inventory inv = p.getInventory();
+        Item thread = kind(id).thread().get();
+        if (inv.countItem(thread) < cost) return;
+        int left = cost;
+        for (int i = 0; i < inv.getContainerSize() && left > 0; i++) {
+            ItemStack st = inv.getItem(i);
+            if (!st.is(thread)) continue;
+            int n = Math.min(left, st.getCount());
+            st.shrink(n);
+            left -= n;
+        }
+        CompoundTag t = data(p).copy();
+        t.putInt("tier" + id, tier + 1);
+        save(p, t);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, 0.8f);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 0.7f);
+        p.displayClientMessage(Component.translatable("message.projectminecraft.faust.say",
+                Component.translatable("message.projectminecraft.faust." + (id == WILD_HUNT ? "" : IDS[id] + "_") + "uptie" + (tier + 1)).withStyle(ChatFormatting.GRAY)), false);
+        WildHuntKit.sync(p);
+        MiddleKit.sync(p);
+        sync(p);
+        sendTerminal(p, false);
+    }
+
     /** What the client asked (the wheel, the terminal, the editor). */
     public static void action(ServerPlayer p, byte action, int a, int b) {
         switch (action) {
@@ -521,11 +620,20 @@ public final class Identity {
             case A_EXTRACT -> extract(p, a);
             case A_PRINT -> reprint(p, a);
             case A_PATCH -> setPatch(p, a, b);
-            case A_SKILL -> WildHuntKit.swing(p);
-            case A_MOUNT -> WildHuntKit.mount(p);
-            case A_USE -> WildHuntKit.useSword(p, a == 1);
-            case A_UPTIE -> WildHuntKit.uptie(p);
-            case A_RUN -> ThreadRuns.start(p);
+            case A_SKILL -> {
+                if (active(p) == MIDDLE) MiddleKit.swing(p);
+                else WildHuntKit.swing(p);
+            }
+            case A_MOUNT -> {
+                if (active(p) == MIDDLE) MiddleKit.guard(p);
+                else WildHuntKit.mount(p);
+            }
+            case A_USE -> {
+                if (active(p) == MIDDLE) MiddleKit.use(p, a == 1);
+                else WildHuntKit.useSword(p, a == 1);
+            }
+            case A_UPTIE -> uptie(p, a);
+            case A_RUN -> ThreadRuns.start(p, a);
             default -> {}
         }
     }

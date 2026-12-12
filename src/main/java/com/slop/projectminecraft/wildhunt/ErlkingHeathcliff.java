@@ -91,11 +91,11 @@ public class ErlkingHeathcliff extends Monster {
     enum Act { NONE, FUSED, SMACKDOWN, GRUDGES, GLASS, WITHSTAND, VENGEANCE, REVENGE, MOUNTED, REND, MACE, CALL, SHOVED, ULT, EXEC, STAGGER, DESOLATION }
     public static final int EVADE = 20, DESOLATE = 70, D_RIDE = 30;
 
-    private final ServerBossEvent bar = new ServerBossEvent(Component.translatable("entity.projectminecraft.erlking_heathcliff"),
-            BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
+    private final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.translatable("entity.projectminecraft.erlking_heathcliff"),
+            BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10));
     /** The coffin Heathcliff is shut in (Every Heathcliff Must Die...): what's left of it. */
-    private final ServerBossEvent coffinBar = new ServerBossEvent(Component.translatable("message.projectminecraft.erlking.coffin_bar"),
-            BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+    private final ServerBossEvent coffinBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.translatable("message.projectminecraft.erlking.coffin_bar"),
+            BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS));
     /** Vengeance's leap: from where (the sword stays planted before it) to where he lands. */
     @Nullable Vec3 leapFrom, leapTo;
     /** Knocked off Dullahan by a stagger: he calls it back when he's up. */

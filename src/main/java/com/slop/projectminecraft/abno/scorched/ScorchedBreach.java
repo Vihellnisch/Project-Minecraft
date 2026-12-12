@@ -51,7 +51,7 @@ public class ScorchedBreach implements ConsoleEvent {
     final ServerLevel level;
     final int[] turn;
     final BlockPos corner;
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("Scorched Girl"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+    final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Scorched Girl"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS));
     ScorchedGirl girl;
     UUID target;
     Phase phase = Phase.WALK;

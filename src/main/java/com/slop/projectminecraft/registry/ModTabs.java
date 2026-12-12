@@ -22,7 +22,9 @@ public final class ModTabs {
                         ModItems.BLACK_SILENCE_BOOK, ModItems.CLAW_MASK, ModItems.BROKEN_CLAW, ModItems.BROKEN_SERUM_K, ModItems.BROKEN_SERUM_R, ModItems.BROKEN_SERUM_W,
                         ModItems.CLAW_ARM, ModItems.SERUM_K, ModItems.SERUM_R, ModItems.SERUM_W, ModItems.HANDMADE_CLAW, ModItems.CLAW_SPAWN_EGG,
                         ModItems.HITLIST, ModItems.WHITE_HOT_GLADIUS, ModItems.VERGILIUS_EYES, ModItems.VERGILIUS_SPAWN_EGG,
-                        ModItems.WILD_HUNT_THREAD, ModItems.BUS_CARD, ModItems.LCB_PDA, ModItems.WILD_HUNT_CARD)) {
+                        ModItems.WILD_HUNT_THREAD, ModItems.BUS_CARD, ModItems.LCB_PDA, ModItems.WILD_HUNT_CARD,
+                        ModItems.GOLD_CHAIN_LINK, ModItems.ENHANCEMENT_INK, ModItems.HAIR_COUPON, ModItems.BOOK_OF_VENGEANCE, ModItems.MIDDLE_THREAD,
+                        ModItems.MIDDLE_SIBLING_SPAWN_EGG, ModItems.RICARDO_SPAWN_EGG)) {
                     out.accept(item.get());
                 }
             })

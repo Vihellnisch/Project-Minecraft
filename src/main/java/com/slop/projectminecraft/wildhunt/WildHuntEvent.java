@@ -80,7 +80,7 @@ public final class WildHuntEvent {
         Vec3 bossFrom;
         final List<Entity> corpses = new ArrayList<>();
         final List<Mob> hunters = new ArrayList<>();
-        final ServerBossEvent bar = new ServerBossEvent(Component.translatable("entity.projectminecraft.heathcliff"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.PROGRESS);
+        final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.translatable("entity.projectminecraft.heathcliff"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.PROGRESS));
         byte phase = PLACED;
         int wave = -1, timer;
 

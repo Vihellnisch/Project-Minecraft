@@ -70,8 +70,8 @@ public final class SiltFight {
     boolean crashedThisCharge;
     final Set<Entity> hitThisCharge = new HashSet<>();
     final Set<String> seen = new HashSet<>();
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("Dream-Devouring Siltcurrent"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
-    final ServerBossEvent tubeBar = new ServerBossEvent(Component.literal("Fluorescence"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10);
+    final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Dream-Devouring Siltcurrent"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS));
+    final ServerBossEvent tubeBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Fluorescence"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10));
 
     SiltFight(Siltcurrent s) {
         this.s = s;

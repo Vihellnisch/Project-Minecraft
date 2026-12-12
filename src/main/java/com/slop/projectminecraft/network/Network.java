@@ -68,6 +68,12 @@ public final class Network {
                     && sp.level().getBlockEntity(p.pos()) instanceof com.slop.projectminecraft.abno.WorkConsoleBlockEntity be) be.action(sp, p.action());
         }));
         r.playToClient(IdentityPayload.TYPE, IdentityPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.IdentityClient.receive(p)));
+        r.playToServer(MiddleActionPayload.TYPE, MiddleActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.slop.projectminecraft.middle.Middle.action(sp, p);
+        }));
+        r.playToClient(MiddleGrudgePayload.TYPE, MiddleGrudgePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.middle.GrudgeHud.receive(p)));
+        r.playToClient(MiddleLookPayload.TYPE, MiddleLookPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.middle.MiddleClient.receive(p)));
+        r.playToClient(MiddleKitPayload.TYPE, MiddleKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.MiddleKitClient.receive(p)));
         r.playToClient(KitPayload.TYPE, KitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.KitClient.receive(p)));
         r.playToClient(MirrorPayload.TYPE, MirrorPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.IdentityClient.mirror(p)));
         r.playToServer(IdentityActionPayload.TYPE, IdentityActionPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {

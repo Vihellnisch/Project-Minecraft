@@ -129,7 +129,7 @@ public final class WildHuntKit {
 
     /** The Wild Hunt's tier (1 on extraction, up to 3 by uptie). */
     public static int tier(Player p) {
-        return Math.max(1, Identity.data(p).getInt("tier0"));
+        return Identity.tier(p, Identity.WILD_HUNT);
     }
 
     public static boolean wearing(Player p) {
@@ -702,29 +702,6 @@ public final class WildHuntKit {
 
     /** Uptie at Faust's terminal: Threads for the next tier. */
     public static void uptie(ServerPlayer p) {
-        if (!BusCalls.atBus(p) || (Identity.synced(p) & 1) == 0) return;
-        int tier = tier(p);
-        if (tier >= 3) return;
-        int cost = tier == 1 ? Config.UPTIE_2.get() : Config.UPTIE_3.get();
-        var inv = p.getInventory();
-        if (inv.countItem(com.slop.projectminecraft.registry.ModItems.WILD_HUNT_THREAD.get()) < cost) return;
-        int left = cost;
-        for (int i = 0; i < inv.getContainerSize() && left > 0; i++) {
-            var st = inv.getItem(i);
-            if (!st.is(com.slop.projectminecraft.registry.ModItems.WILD_HUNT_THREAD.get())) continue;
-            int n = Math.min(left, st.getCount());
-            st.shrink(n);
-            left -= n;
-        }
-        CompoundTag t = Identity.data(p).copy();
-        t.putInt("tier0", tier + 1);
-        Identity.save(p, t);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, 0.8f);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 0.7f);
-        p.displayClientMessage(Component.translatable("message.projectminecraft.faust.say",
-                Component.translatable("message.projectminecraft.faust.uptie" + (tier + 1)).withStyle(ChatFormatting.GRAY)), false);
-        sync(p);
-        Identity.sync(p);
-        Identity.sendTerminal(p, false);
+        Identity.uptie(p, Identity.WILD_HUNT);
     }
 }

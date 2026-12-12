@@ -48,6 +48,21 @@ public final class ModItems {
     public static final DeferredItem<Item> WILD_HUNT_THREAD = ITEMS.register("wild_hunt_thread",
             () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
 
+    // ---- the Middle (1.5): its chain links, the tattoo ink, Ricardo's hair coupons, the Book of Vengeance, its Thread
+    public static final DeferredItem<Item> GOLD_CHAIN_LINK = ITEMS.register("gold_chain_link", () -> new com.slop.projectminecraft.middle.MiddleItems.ChainLink(new Item.Properties()));
+    public static final DeferredItem<Item> ENHANCEMENT_INK = ITEMS.register("enhancement_ink",
+            () -> new com.slop.projectminecraft.middle.MiddleItems.Ink(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> HAIR_COUPON = ITEMS.register("hair_coupon",
+            () -> new com.slop.projectminecraft.middle.MiddleItems.Coupon(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> BOOK_OF_VENGEANCE = ITEMS.register("book_of_vengeance",
+            () -> new com.slop.projectminecraft.middle.MiddleItems.Book(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredItem<Item> MIDDLE_THREAD = ITEMS.register("middle_thread",
+            () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredItem<Item> MIDDLE_SIBLING_SPAWN_EGG = ITEMS.register("middle_sibling_spawn_egg",
+            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.MIDDLE_SIBLING, 0x6A2A86, 0xE0AE3E, new Item.Properties()));
+    public static final DeferredItem<Item> RICARDO_SPAWN_EGG = ITEMS.register("ricardo_spawn_egg",
+            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.RICARDO, 0xE8338A, 0x8A2FA8, new Item.Properties()));
+
     // ---- Identities (1.4): the bus card, the LCB-PDA, the ID cards, their bound weapons
     public static final DeferredItem<Item> BUS_CARD = ITEMS.register("bus_card", com.slop.projectminecraft.identity.IdentityItems.BusCard::new);
     public static final DeferredItem<Item> LCB_PDA = ITEMS.register("lcb_pda", com.slop.projectminecraft.identity.IdentityItems.Pda::new);
@@ -55,6 +70,10 @@ public final class ModItems {
             () -> new com.slop.projectminecraft.identity.IdentityItems.Card(com.slop.projectminecraft.identity.Identity.WILD_HUNT));
     public static final DeferredItem<Item> WILD_HUNT_GREATSWORD = ITEMS.register("wild_hunt_greatsword",
             () -> new com.slop.projectminecraft.identity.IdentityItems.Bound(com.slop.projectminecraft.identity.Identity.WILD_HUNT, 5, -3.0f));
+    public static final DeferredItem<Item> MIDDLE_CARD = ITEMS.register("middle_card",
+            () -> new com.slop.projectminecraft.identity.IdentityItems.Card(com.slop.projectminecraft.identity.Identity.MIDDLE));
+    public static final DeferredItem<Item> MIDDLE_KNUCKLES = ITEMS.register("middle_knuckles",
+            () -> new com.slop.projectminecraft.identity.IdentityItems.Bound(com.slop.projectminecraft.identity.Identity.MIDDLE, 3, -1.0f));
 
     private static DeferredItem<Item> part(String id, net.minecraft.world.item.Rarity rarity) {
         return ITEMS.register(id, () -> new com.slop.projectminecraft.item.ClawItems.Part(id, rarity));

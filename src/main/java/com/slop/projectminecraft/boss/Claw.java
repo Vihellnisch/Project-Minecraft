@@ -77,7 +77,7 @@ public class Claw extends Monster {
     /** Ticks into the entrance (ARRIVE), for the client's cutscene. */
     private static final EntityDataAccessor<Integer> DATA_ENTRANCE = SynchedEntityData.defineId(Claw.class, EntityDataSerializers.INT);
 
-    private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.projectminecraft.claw"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
+    private final ServerBossEvent bossBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.translatable("entity.projectminecraft.claw"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10));
     /** Who holds the book he came for. */
     @Nullable
     UUID quarry;

@@ -34,16 +34,62 @@ import static com.slop.projectminecraft.client.identity.MirrorFx.*;
  * The server checks it all; this only asks.
  */
 public class MirrorScreen extends Screen {
-    public record State(boolean first, boolean vision, int extracted, int synced, int threads, boolean card, int tier, int uptieCost, int pe, int runCost) {}
+    /** What the terminal was told; by ID where it's per world (the {@code sel}ected one is read through vision() and the rest). */
+    public record State(boolean first, int visions, int extracted, int synced, int[] threads, int cards, int[] tiers, int[] uptieCosts, int pe, int runCost) {
+        int at(int[] a, int id) {
+            return id >= 0 && id < a.length ? a[id] : 0;
+        }
+    }
 
     static final int LIST = 4;
     static final String[] ROMAN = {"I", "II", "III"};
     /** Wild Hunt Heathcliff's skills, by their sins in Limbus: Wrath, Envy, Gloom, Gloom, Lust (the defence, O Dullahan). */
-    static final String[] SKILLS = {"beheading", "procession", "requiem", "lament", "dullahan"};
-    static final int[] SIN = {0xFFE0322A, 0xFF9A4AD8, 0xFF2AA6C8, 0xFF2AA6C8, 0xFFF08A24};
-    static final int[] COINS = {2, 3, 2, 2, 2};
-    static final String[] RANK = {"I", "II", "III", "III", "DEF"};
-    static final ResourceLocation[] GLYPH = {tex("skill_beheading"), tex("skill_procession"), tex("skill_requiem"), tex("skill_lament"), tex("skill_dullahan")};
+    static final String[][] SKILLS_W = {{"beheading", "procession", "requiem", "lament", "dullahan"},
+            // the Middle Big Brother's: Kicking (Wrath), Watch Your Back!, MY HAIR COUPONS!!!, EXTERMINATION, Payback (Envy, the defence)
+            {"kicking", "watch_back", "coupons", "extermination", "payback"}};
+    static final int[][] SIN_W = {{0xFFE0322A, 0xFF9A4AD8, 0xFF2AA6C8, 0xFF2AA6C8, 0xFFF08A24},
+            {0xFFE0322A, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8}};
+    static final int[][] COINS_W = {{2, 3, 2, 2, 2}, {3, 2, 3, 2, 1}};
+    static final String[][] RANK_W = {{"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "III", "DEF"}};
+    static final ResourceLocation[][] GLYPH_W = {
+            {tex("skill_beheading"), tex("skill_procession"), tex("skill_requiem"), tex("skill_lament"), tex("skill_dullahan")},
+            {tex("skill_kicking"), tex("skill_watch_back"), tex("skill_coupons"), tex("skill_extermination"), tex("skill_payback")}};
+    static final ResourceLocation ICON_TATTOO = tex("icon_tattoo");
+
+    /** The selected world's (the Wild Hunt's for the ones the Mirror can't reach). */
+    int w() {
+        return known() ? sel : Identity.WILD_HUNT;
+    }
+
+    String[] skills() {
+        return SKILLS_W[w()];
+    }
+
+    int[] sin() {
+        return SIN_W[w()];
+    }
+
+    int[] coins() {
+        return COINS_W[w()];
+    }
+
+    String[] rank() {
+        return RANK_W[w()];
+    }
+
+    ResourceLocation[] glyph() {
+        return GLYPH_W[w()];
+    }
+
+    /** A skill chained until tier III: the Wild Hunt's Requiem and Lament, the Big Brother's HAIR COUPONS and EXTERMINATION. */
+    boolean tierLocked(int i) {
+        return tier() < 3 && i >= 2 && i <= 3;
+    }
+
+    /** A per-world text: the Wild Hunt's under the old keys, the others under their world's name. */
+    Component tw(String k, Object... args) {
+        return tr(w() == Identity.WILD_HUNT ? k : Identity.IDS[w()] + "." + k, args);
+    }
     static final int WRATH_TAG = 0xFFE0322A, ENVY = 0xFF9A4AD8;
 
     State st;
@@ -73,20 +119,46 @@ public class MirrorScreen extends Screen {
         st = s;
         refresh();
         if (old == null) return;
-        if ((s.extracted & 1) != 0 && (old.extracted & 1) == 0) scene = MirrorCutscene.extract(this);
-        else if (s.tier > old.tier && s.tier >= 2) scene = MirrorCutscene.uptie(this, s.tier);
+        int bit = 1 << sel, now = s.at(s.tiers, sel);
+        if ((s.extracted & bit) != 0 && (old.extracted & bit) == 0) scene = MirrorCutscene.extract(this);
+        else if (now > old.at(old.tiers, sel) && now >= 2) scene = MirrorCutscene.uptie(this, now);
     }
 
-    boolean wild() {
-        return sel == Identity.WILD_HUNT;
+    /** A world the Mirror can reach (an ID there is); the rest read ???. */
+    boolean known() {
+        return sel < Identity.COUNT;
     }
 
     boolean done() {
-        return (st.extracted & 1) != 0;
+        return (st.extracted & (1 << sel)) != 0;
     }
 
     boolean synced() {
-        return (st.synced & 1) != 0;
+        return (st.synced & (1 << sel)) != 0;
+    }
+
+    boolean vision() {
+        return (st.visions & (1 << sel)) != 0;
+    }
+
+    boolean card() {
+        return (st.cards & (1 << sel)) != 0;
+    }
+
+    int threads() {
+        return st.at(st.threads, sel);
+    }
+
+    int tier() {
+        return Math.max(1, st.at(st.tiers, sel));
+    }
+
+    int uptieCost() {
+        return st.at(st.uptieCosts, sel);
+    }
+
+    ItemStack threadIcon() {
+        return new ItemStack(Identity.kind(known() ? sel : Identity.WILD_HUNT).thread().get());
     }
 
     static Component tr(String k, Object... args) {
@@ -95,15 +167,15 @@ public class MirrorScreen extends Screen {
 
     void refresh() {
         if (extract == null) return;
-        boolean wild = wild(), done = done(), show = wild && focusK < 0.5f;
+        boolean wild = known(), done = done(), show = wild && focusK < 0.5f;
         // the Sync box holds Extract (or Reprint) until it's extracted and the card's used or kept, then Thread Run
-        boolean reprint = done && !synced() && !st.card;
+        boolean reprint = done && !synced() && !card();
         extract.visible = show && (!done || reprint);
         extract.setMessage(tr(reprint ? "reprint_short" : "extract"));
-        extract.active = reprint || (!done && st.vision && st.threads > 0);
+        extract.active = reprint || (!done && vision() && threads() > 0);
         extract.pulse = extract.active;
         extract.cost = reprint || done ? "" : "1";
-        extract.icon = extract.cost.isEmpty() ? ItemStack.EMPTY : new ItemStack(ModItems.WILD_HUNT_THREAD.get());
+        extract.icon = extract.cost.isEmpty() ? ItemStack.EMPTY : threadIcon();
         run.visible = show && done && !reprint;
         run.setMessage(tr("run_short"));
         run.cost = String.valueOf(st.runCost);
@@ -111,11 +183,11 @@ public class MirrorScreen extends Screen {
         run.active = st.pe >= st.runCost && runAt < 0;
         // the tier box: Uptie for the next tier's Threads
         uptie.visible = show;
-        uptie.setMessage(tr(st.tier >= 3 && done ? "uptie_full" : "uptie_btn"));
-        uptie.glyph = st.tier >= 3 && done ? null : ICON_PLUS;
-        uptie.cost = st.tier >= 3 || !done ? "" : String.valueOf(st.uptieCost);
-        uptie.icon = uptie.cost.isEmpty() ? ItemStack.EMPTY : new ItemStack(ModItems.WILD_HUNT_THREAD.get());
-        uptie.active = done && synced() && st.tier < 3 && st.threads >= st.uptieCost;
+        uptie.setMessage(tr(tier() >= 3 && done ? "uptie_full" : "uptie_btn"));
+        uptie.glyph = tier() >= 3 && done ? null : ICON_PLUS;
+        uptie.cost = tier() >= 3 || !done ? "" : String.valueOf(uptieCost());
+        uptie.icon = uptie.cost.isEmpty() ? ItemStack.EMPTY : threadIcon();
+        uptie.active = done && synced() && tier() < 3 && threads() >= uptieCost();
         uptie.pulse = uptie.active;
     }
 
@@ -166,7 +238,7 @@ public class MirrorScreen extends Screen {
         sel = (sel + 1) % LIST;
         selAt = now();
         tabAt = now();
-        sound(ModSounds.MIRROR_TAB.get(), wild() ? 1.0f : 0.8f, 0.6f);
+        sound(ModSounds.MIRROR_TAB.get(), known() ? 1.0f : 0.8f, 0.6f);
         refresh();
     }
 
@@ -207,7 +279,7 @@ public class MirrorScreen extends Screen {
         if (c > 0.01f) {
             g.pose().pushPose();
             g.pose().translate((1 - c) * (cw + 30), 0, 300);
-            if (wild()) column(g, mouseX - (int) ((1 - c) * (cw + 30)), mouseY, t, ft);
+            if (known()) column(g, mouseX - (int) ((1 - c) * (cw + 30)), mouseY, t, ft);
             else unknownWorld(g, t, ft);
             counters(g, t);
             g.pose().popPose();
@@ -327,18 +399,18 @@ public class MirrorScreen extends Screen {
             poly(g, new float[][]{{x + s * 0.5f, 0}, {x + s * 0.53f, 0}, {x + 3, height}, {x, height}}, alpha(0xFF9A1A1A, 0.10f * in), alpha(0xFF9A1A1A, 0.02f * in));
         }
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && wild()) {
+        if (mc.player != null && known()) {
             g.enableScissor(0, 0, (int) edge, height);
             drawYou(g, mc.player, cx, youFoot(), s * (1 + 0.006f * Mth.sin(ft * 1.7f)), mouseX, mouseY, ft);
             g.disableScissor();
         }
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
-        if (!wild() || !st.vision) {
+        if (!known() || !vision()) {
             // frosted: the reflection's not reached yet (or a world the Mirror can't reach)
             g.fillGradient(0, 0, (int) edge, height, alpha(0xFF1A2832, 0.9f * in), alpha(0xFF0E161C, 0.95f * in));
             blit(g, GRAIN, 0, 0, edge, height, alpha(0xFFB0C8D8, 0.16f * in), false);
-            if (!wild()) bigText(g, font, osBig("???"), cx, height * 0.45f, 0.8f, alpha(FAINT, in), true, false);
+            if (!known()) bigText(g, font, osBig("???"), cx, height * 0.45f, 0.8f, alpha(FAINT, in), true, false);
         }
         // the glint across the glass now and then, and its cracks
         float gp = (ft * 0.2f) % 1f;
@@ -375,7 +447,7 @@ public class MirrorScreen extends Screen {
      *  (your armour and whatever's in your hands are put aside for the frame, without packets or sounds, and put back). */
     void drawYou(GuiGraphics g, LocalPlayer p, float cx, float footY, float scale, int mouseX, int mouseY, float ft) {
         int was = IdentityClient.preview;
-        IdentityClient.preview = Identity.WILD_HUNT;
+        IdentityClient.preview = known() ? sel : Identity.WILD_HUNT;
         var inv = p.getInventory();
         ItemStack[] armor = new ItemStack[inv.armor.size()];
         for (int i = 0; i < armor.length; i++) {
@@ -436,8 +508,14 @@ public class MirrorScreen extends Screen {
             bigText(g, font, v, vx + 13, y + 20, 0.36f, alpha(INK, e), false, true);
             vx += 15 + font.width(v) * 0.36f + 6;
         }
-        // Coffin, ten marks
+        // Coffin, ten marks (the Big Brother: Vengeance Tattoo, a mark for every three)
         float cx = Math.max(vx + 10, x + 112);
+        if (w() == Identity.MIDDLE) {
+            labelTab(g, Component.translatable("gui.projectminecraft.kit.tattoo").getString(), cx, y, e);
+            int marks = MiddleKitClient.tattoo(p.getId()) / 3;
+            for (int i = 0; i < 10; i++) blit(g, ICON_TATTOO, cx + i * 7, y + 15, 7, 10, alpha(i < marks ? 0xFFD078F8 : 0xFF3A3040, e), false);
+            return;
+        }
         labelTab(g, Component.translatable("gui.projectminecraft.kit.coffin").getString(), cx, y, e);
         KitClient.Kit k = KitClient.of(p);
         int coffin = k == null ? 0 : k.coffin;
@@ -469,7 +547,7 @@ public class MirrorScreen extends Screen {
     void infoPanel(GuiGraphics g, float ft) {
         float x = 60, y = 30, w = Math.max(120, Math.min(220, Math.min(rx - 70, width - x - 10)));
         var lines = new java.util.ArrayList<FormattedCharSequence>();
-        for (int i = 1; i <= 5; i++) lines.addAll(font.split(os(tr("info" + i)), (int) w - 16));
+        for (int i = 1; i <= 5; i++) lines.addAll(font.split(os(tw("info" + i)), (int) w - 16));
         float h = 20 + lines.size() * 10;
         frame(g, x, y, w, h, 1, ft, 0xF0140F0C, 1);
         labelTab(g, tr("icon_info").getString(), x + 6, y - 5, 1);
@@ -526,7 +604,7 @@ public class MirrorScreen extends Screen {
         hatch(g, rx + cw - 64, by + 3, 54, 5, alpha(HATCH, 0.35f * e));
         glow(g, rx + 16, by + bh / 2, 28, alpha(RED_HI, 0.3f * e));
         blit(g, EMBLEM, rx, by + bh / 2 - 16, 32, 32, alpha(0xFFFFFFFF, e), false);
-        String name = tr("wild_hunt").getString();
+        String name = tr(Identity.IDS[known() ? sel : 0]).getString();
         int shown = Math.round(name.length() * span(t, 0.16f, 0.35f));
         Component full = osBig(name);
         float ns = fit(font, full, cw - 56, 0.6f);
@@ -568,7 +646,7 @@ public class MirrorScreen extends Screen {
         float bh = rowH - 8, bw = Math.min(6, (barsW - 8) / 3.6f);
         for (int i = 0; i < 3; i++) {
             float x = bx2 + 5 + i * (bw + 2.5f);
-            boolean got = done && st.tier > i;
+            boolean got = done && tier() > i;
             float gl = glintBar == i ? 1 - span(ft - glintAt, 0, 1.2f) : 0;
             float[][] s = slant(x, rowY + 4, bw, bh, 2);
             if (got) {
@@ -613,7 +691,7 @@ public class MirrorScreen extends Screen {
     }
 
     int hitTab(double mx, double my) {
-        if (!wild() || focusK > 0.1f || my < tabY || my >= tabY + 15) return -1;
+        if (!known() || focusK > 0.1f || my < tabY || my >= tabY + 15) return -1;
         float tw = tabW();
         for (int i = 0; i < 3; i++) if (mx >= L + i * (tw + 4) && mx < L + i * (tw + 4) + tw) return i;
         return -1;
@@ -623,10 +701,10 @@ public class MirrorScreen extends Screen {
     void summary(GuiGraphics g, float x, float y, float w, float h, float a, int mouseX, int mouseY, float ft) {
         float rowH = Math.min(64, h * 0.52f), rowTop = y + h - rowH;
         int checks = !done() ? 2 : !synced() ? 1 : 0;
-        float yy = para(g, os(tr("wild_hunt_desc")), x, y, w, rowTop - 8 - checks * 11, alpha(INK, 0.85f * a)) + 2;
+        float yy = para(g, os(tr(Identity.IDS[known() ? sel : 0] + "_desc")), x, y, w, rowTop - 8 - checks * 11, alpha(INK, 0.85f * a)) + 2;
         if (!done()) {
-            yy = check(g, x, yy, w, st.vision, tr("need_vision").getString(), a);
-            check(g, x, yy, w, st.threads > 0, tr("need_thread", st.threads).getString(), a);
+            yy = check(g, x, yy, w, vision(), tr("need_vision").getString(), a);
+            check(g, x, yy, w, threads() > 0, tw("need_thread", threads()).getString(), a);
         } else if (!synced()) check(g, x, yy, w, false, tr("sync_hint").getString(), a);
         g.fill((int) x, (int) rowTop - 5, (int) (x + w), (int) rowTop - 4, alpha(GOLD_DK, 0.5f * a));
         skillRow(g, x, rowTop, w, rowH, a, mouseX, mouseY, ft);
@@ -640,15 +718,15 @@ public class MirrorScreen extends Screen {
         for (int i = 0; i < 5; i++) {
             float cx = x + sw * i + sw / 2, cy = y + 7 + bs / 2;
             float e = outCubic(span(ft - Math.max(tabAt, opened + 0.3f), i * 0.04f, 0.25f)) * a;
-            boolean locked = !done() || (i >= 2 && i <= 3 && st.tier < 3);
+            boolean locked = !done() || tierLocked(i);
             boolean hov = hitSkill(mouseX, mouseY) == i;
             float k = locked ? 0.45f : 1;
             badge(g, i, cx, cy, bs * (hov ? 1.06f : 1), e, k, hov, ft);
             // its control on a tag above
-            Component key = os(tr("skill." + SKILLS[i] + ".key").getString());
+            Component key = os(tw("skill." + skills()[i] + ".key").getString());
             float ks = fit(font, key, sw - 4, 0.75f);
             float kw = font.width(key) * ks + 6;
-            poly(g, slant(cx - kw / 2, cy - bs / 2 - 7, kw, 8, 2), alpha(SIN[i], 0.85f * e * k), alpha(lerp(SIN[i], 0xFF000000, 0.4f), 0.85f * e * k));
+            poly(g, slant(cx - kw / 2, cy - bs / 2 - 7, kw, 8, 2), alpha(sin()[i], 0.85f * e * k), alpha(lerp(sin()[i], 0xFF000000, 0.4f), 0.85f * e * k));
             midText(g, font, key, cx - font.width(key) * ks / 2 + 1, cy - bs / 2 - 3, ks, alpha(0xFFFFFFFF, e * (locked ? 0.6f : 1)), false, false);
             // the cooldown, big at its left, when there's room
             int cd = cooldown(i);
@@ -658,11 +736,11 @@ public class MirrorScreen extends Screen {
             }
             // coin pips
             float py = cy + bs / 2 + 2, pw = 6;
-            for (int c = 0; c < COINS[i]; c++)
-                blit(g, COIN, cx - COINS[i] * (pw + 1) / 2 + c * (pw + 1), py, pw, pw, alpha(locked ? 0xFF6A6460 : 0xFFFFFFFF, e), false);
-            Component r = os(RANK[i]);
+            for (int c = 0; c < coins()[i]; c++)
+                blit(g, COIN, cx - coins()[i] * (pw + 1) / 2 + c * (pw + 1), py, pw, pw, alpha(locked ? 0xFF6A6460 : 0xFFFFFFFF, e), false);
+            Component r = os(rank()[i]);
             midText(g, font, r, cx, py + 12, 0.85f, alpha(locked ? FAINT : 0xFFD8C8A8, e), true, false);
-            if (i >= 2 && i <= 3 && st.tier < 3 && done()) {
+            if (tierLocked(i) && done()) {
                 chain(g, cx - bs / 2 - 2, cy + bs / 2, cx + bs / 2 + 2, cy - bs / 2, 0, 1, 4, 2.6f, 0.8f * e, 0, 0, ft);
                 sprite(g, LOCK_BODY, cx, cy + 2, 10, 10, 0, 0, 1, alpha(0xFFFFFFFF, e), false);
             }
@@ -671,14 +749,15 @@ public class MirrorScreen extends Screen {
 
     /** A skill's badge: the dark inside, its glyph, the sin-coloured seven-sided frame. */
     void badge(GuiGraphics g, int i, float cx, float cy, float s, float a, float k, boolean hov, float ft) {
-        if (hov) glow(g, cx, cy, s * 1.1f, alpha(SIN[i], 0.35f * a));
+        if (hov) glow(g, cx, cy, s * 1.1f, alpha(sin()[i], 0.35f * a));
         blit(g, BADGE_FILL, cx - s / 2, cy - s / 2, s, s, alpha(0xFFFFFFFF, a), false);
-        blit(g, GLYPH[i], cx - s * 0.3f, cy - s * 0.3f, s * 0.6f, s * 0.6f, alpha(lerp(0xFF6A6460, 0xFFF4EAD8, k), a), false);
-        blit(g, BADGE_FRAME, cx - s / 2, cy - s / 2, s, s, alpha(lerp(0xFF4A4440, SIN[i], k), a), false);
+        blit(g, glyph()[i], cx - s * 0.3f, cy - s * 0.3f, s * 0.6f, s * 0.6f, alpha(lerp(0xFF6A6460, 0xFFF4EAD8, k), a), false);
+        blit(g, BADGE_FRAME, cx - s / 2, cy - s / 2, s, s, alpha(lerp(0xFF4A4440, sin()[i], k), a), false);
     }
 
     int cooldown(int i) {
         try {
+            if (w() == Identity.MIDDLE) return new int[]{0, 8, 20, 30, 7}[i];
             return switch (i) {
                 case 1 -> Config.ID_PROCESSION_CD.get();
                 case 2 -> Config.ID_REQUIEM_CD.get();
@@ -691,7 +770,7 @@ public class MirrorScreen extends Screen {
     }
 
     int hitSkill(double mx, double my) {
-        if (!wild() || focusK > 0.1f || tab == 2) return -1;
+        if (!known() || focusK > 0.1f || tab == 2) return -1;
         float x = L + 8, w = rx + cw - L - 16, ph = height - 22 - panelY - 12;
         float top, h;
         if (tab == 0) {
@@ -711,29 +790,29 @@ public class MirrorScreen extends Screen {
         float sw = w / 5;
         for (int i = 0; i < 5; i++) {
             float cx = x + sw * i + sw / 2, cy = y + 13;
-            boolean locked = !done() || (i >= 2 && i <= 3 && st.tier < 3), on = skill == i, hov = hitSkill(mouseX, mouseY) == i;
+            boolean locked = !done() || tierLocked(i), on = skill == i, hov = hitSkill(mouseX, mouseY) == i;
             if (on) {
                 poly(g, rect(cx - sw / 2 + 2, y, sw - 4, 27), alpha(0x40FFFFFF, a * 0.4f), alpha(0x10FFFFFF, a * 0.4f));
-                g.fill((int) (cx - sw / 2 + 2), (int) y + 27, (int) (cx + sw / 2 - 2), (int) y + 28, alpha(SIN[i], a));
+                g.fill((int) (cx - sw / 2 + 2), (int) y + 27, (int) (cx + sw / 2 - 2), (int) y + 28, alpha(sin()[i], a));
             }
             badge(g, i, cx, cy, 22 * (hov || on ? 1.08f : 1), a, locked ? 0.45f : 1, hov || on, ft);
         }
         // the card
         float cy = y + 34, ch = h - 34;
         int i = skill;
-        boolean locked = !done() || (i >= 2 && i <= 3 && st.tier < 3);
+        boolean locked = !done() || tierLocked(i);
         poly(g, rect(x, cy, w, ch), alpha(0xC0100C0A, a), alpha(0xC00A0806, a));
-        outline(g, rect(x, cy, w, ch), 0.6f, alpha(lerp(SIN[i], 0xFF000000, 0.3f), a), 1);
+        outline(g, rect(x, cy, w, ch), 0.6f, alpha(lerp(sin()[i], 0xFF000000, 0.3f), a), 1);
         float bs = Math.min(34, ch * 0.4f);
         badge(g, i, x + 6 + bs / 2, cy + 6 + bs / 2, bs, a, locked ? 0.45f : 1, false, ft);
         float tx = x + bs + 12;
-        Component nm = os(tr("skill." + SKILLS[i] + ".name").getString());
+        Component nm = os(tw("skill." + skills()[i] + ".name").getString());
         float ns = fit(font, nm, w - bs - 20, 1);
         float tagW = font.width(nm) * ns + 10;
-        poly(g, slant(tx, cy + 6, tagW, 12, 3), alpha(SIN[i], a), alpha(lerp(SIN[i], 0xFF000000, 0.45f), a));
+        poly(g, slant(tx, cy + 6, tagW, 12, 3), alpha(sin()[i], a), alpha(lerp(sin()[i], 0xFF000000, 0.45f), a));
         midText(g, font, nm, tx + 5, cy + 12, ns, alpha(0xFFFFFFFF, a), false, true);
         int cd = cooldown(i);
-        String meta = tr("skill." + SKILLS[i] + ".key").getString() + "   ·   " + (cd > 0 ? tr("cooldown", cd).getString() : tr("no_cooldown").getString());
+        String meta = tw("skill." + skills()[i] + ".key").getString() + "   ·   " + (cd > 0 ? tr("cooldown", cd).getString() : tr("no_cooldown").getString());
         Component mc = os(meta);
         midText(g, font, mc, tx, cy + 26, fit(font, mc, w - bs - 20, 1), alpha(0xFFD8A848, a), false, false);
         float yy = cy + Math.max(bs + 10, 36);
@@ -745,18 +824,18 @@ public class MirrorScreen extends Screen {
         float passiveH = 38;
         boolean roomForPassive = cy + ch - yy > passiveH + 22;
         float textBottom = roomForPassive ? cy + ch - passiveH - 6 : cy + ch - 4;
-        para(g, os(tr("skill." + SKILLS[i] + ".desc")), x + 8, yy, w - 16, textBottom, alpha(locked ? DIM : INK, a));
+        para(g, os(tw("skill." + skills()[i] + ".desc")), x + 8, yy, w - 16, textBottom, alpha(locked ? DIM : INK, a));
         if (roomForPassive) {
             // Call of the Erlking: the passive, Envy's purple, tier II
             float py = cy + ch - passiveH - 2;
             g.fill((int) x + 6, (int) py - 3, (int) (x + w - 6), (int) py - 2, alpha(GOLD_DK, 0.4f * a));
-            boolean got = done() && st.tier >= 2;
+            boolean got = done() && tier() >= 2;
             labelTab(g, tr("passive").getString(), x + 6, py, a);
-            Component pn = os(tr("erlking_name").getString());
+            Component pn = os(tw("erlking_name").getString());
             float pnx = x + 12 + font.width(os(tr("passive").getString())) + 12;
             poly(g, slant(pnx, py, font.width(pn) + 10, 11, 3), alpha(got ? ENVY : 0xFF3A3040, a), alpha(lerp(got ? ENVY : 0xFF3A3040, 0xFF000000, 0.45f), a));
             midText(g, font, pn, pnx + 5, py + 5.5f, 1, alpha(got ? 0xFFFFFFFF : DIM, a), false, false);
-            var pl = font.split(os(tr(got ? "erlking_desc" : "erlking_locked")), (int) w - 16);
+            var pl = font.split(os(tw(got ? "erlking_desc" : "erlking_locked")), (int) w - 16);
             for (int k = 0; k < Math.min(2, pl.size()); k++) line(g, pl.get(k), x + 8, py + 15 + k * 10, alpha(got ? INK : DIM, a));
         }
     }
@@ -808,7 +887,7 @@ public class MirrorScreen extends Screen {
         for (int i = 0; i < 3; i++) {
             float cy = y + i * (ch + 3);
             float e = outCubic(span(ft - Math.max(tabAt, opened + 0.3f), i * 0.05f, 0.25f)) * a;
-            boolean got = done && st.tier > i, next = done && st.tier == i;
+            boolean got = done && tier() > i, next = done && tier() == i;
             int fill = got ? 0xF0302214 : next ? 0xF0241A12 : 0xF0141110;
             poly(g, rect(x, cy, w, ch), alpha(fill, e), alpha(lerp(fill, 0xFF0A0806, 0.5f), e));
             outline(g, rect(x, cy, w, ch), got ? 0.9f : 0.5f, alpha(got ? GOLD : next ? GOLD_DK : 0xFF342C24, e), 1);
@@ -822,7 +901,7 @@ public class MirrorScreen extends Screen {
             // OWNED, or the Threads it costs, as a tag in the card's top-right corner
             float tagW = 0;
             if (got || (next && i > 0)) {
-                Component tg = os(got ? tr("tier_got").getString() : "x" + st.uptieCost);
+                Component tg = os(got ? tr("tier_got").getString() : "x" + uptieCost());
                 tagW = font.width(tg) * 0.8f + (got ? 8 : 18);
                 float tgx = x + w - tagW - 2;
                 poly(g, slant(tgx, cy + 2, tagW, 10, 2), alpha(got ? 0xFFE8B83A : 0xF0140E08, e), alpha(got ? 0xFFB07A18 : 0xF0140E08, e));
@@ -831,15 +910,15 @@ public class MirrorScreen extends Screen {
                     g.pose().pushPose();
                     g.pose().translate(tgx + 3, cy + 2.5f, 0);
                     g.pose().scale(0.56f, 0.56f, 1);
-                    g.renderItem(new ItemStack(ModItems.WILD_HUNT_THREAD.get()), 0, 0);
+                    g.renderItem(threadIcon(), 0, 0);
                     g.pose().popPose();
                 }
-                midText(g, font, tg, tgx + (got ? 4 : 14), cy + 7, 0.8f, alpha(got ? 0xFF1A1004 : (st.threads >= st.uptieCost ? GOLD_HI : NO), e), false, false);
+                midText(g, font, tg, tgx + (got ? 4 : 14), cy + 7, 0.8f, alpha(got ? 0xFF1A1004 : (threads() >= uptieCost() ? GOLD_HI : NO), e), false, false);
             }
-            var lines = ch >= 22 ? font.split(os(tr("tier" + (i + 1) + "_desc")), (int) (x + w - 6 - tx)) : List.<FormattedCharSequence>of();
+            var lines = ch >= 22 ? font.split(os(tw("tier" + (i + 1) + "_desc")), (int) (x + w - 6 - tx)) : List.<FormattedCharSequence>of();
             int fitLines = Math.max(0, Math.min(lines.size(), (int) ((ch - 18 - (got || next ? 0 : 5)) / 10)));
             float blockH = 12 + fitLines * 10, ty = cy + Math.max(2, (ch - blockH) / 2);
-            Component nm = os(tr("tier" + (i + 1) + "_name").getString().toUpperCase());
+            Component nm = os(tw("tier" + (i + 1) + "_name").getString().toUpperCase());
             midText(g, font, nm, tx, ty + 5, fit(font, nm, x + w - tx - tagW - 6, 1), alpha(got ? GOLD_HI : next ? INK : FAINT, e), false, got);
             for (int k = 0; k < fitLines; k++) line(g, lines.get(k), tx, ty + 12 + k * 10, alpha(got ? INK : DIM, 0.8f * e));
             if (!got && !(next && i > 0) && !(next && i == 0)) {
@@ -875,7 +954,7 @@ public class MirrorScreen extends Screen {
     void counters(GuiGraphics g, float t) {
         float e = enter(4);
         float y = height - 16;
-        Component pe = os(st.pe + " PE"), th = os("x" + st.threads);
+        Component pe = os(st.pe + " PE"), th = os("x" + threads());
         float x = rx + cw - font.width(pe);
         text(g, font, pe, x, y + 1, 1, alpha(INK, e), false, true);
         x -= 13;
@@ -890,7 +969,7 @@ public class MirrorScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(x, y - 1, 0);
         g.pose().scale(0.625f, 0.625f, 1);
-        g.renderItem(new ItemStack(ModItems.WILD_HUNT_THREAD.get()), 0, 0);
+        g.renderItem(threadIcon(), 0, 0);
         g.pose().popPose();
     }
 

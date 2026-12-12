@@ -90,8 +90,8 @@ public final class ToadFight {
     final Map<UUID, Integer> sitting = new HashMap<>();
     final List<BlockPos> puddles = new ArrayList<>();
     final Set<String> seen = new HashSet<>();
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("Blubbering Toad"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
-    final ServerBossEvent eyeBar = new ServerBossEvent(Component.literal("Eyes"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10);
+    final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Blubbering Toad"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS));
+    final ServerBossEvent eyeBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Eyes"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10));
 
     ToadFight(BlubberingToad t) {
         this.t = t;

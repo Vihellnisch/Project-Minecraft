@@ -90,7 +90,7 @@ public final class IdentityClient {
 
     public static void mirror(MirrorPayload p) {
         if (p.kind() == MirrorPayload.VISION) {
-            MirrorVision.start();
+            MirrorVision.start(Integer.numberOfTrailingZeros(Math.max(1, p.visions())));
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -98,7 +98,7 @@ public final class IdentityClient {
             if (mc.screen instanceof MirrorScreen) mc.setScreen(null);
             return;
         }
-        MirrorScreen.State st = new MirrorScreen.State(p.first(), p.vision(), p.extracted(), p.synced(), p.threads(), p.card(), p.tier(), p.uptieCost(), p.pe(), p.runCost());
+        MirrorScreen.State st = new MirrorScreen.State(p.first(), p.visions(), p.extracted(), p.synced(), p.threads(), p.cards(), p.tier(), p.uptieCost(), p.pe(), p.runCost());
         if (mc.screen instanceof MirrorScreen ms) ms.update(st);
         else mc.setScreen(new MirrorScreen(st));
     }

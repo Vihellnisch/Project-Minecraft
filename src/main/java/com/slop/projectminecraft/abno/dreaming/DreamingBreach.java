@@ -121,7 +121,7 @@ public class DreamingBreach implements ConsoleEvent {
     final List<BlockPos> pools = new ArrayList<>();
     final Set<BlockPos> poolSet = new HashSet<>();
     final Set<UUID> hit = new HashSet<>();
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("The Dreaming Current"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
+    final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("The Dreaming Current"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10));
     DreamingCurrent shark;
     Phase phase = Phase.RISE;
     int t;

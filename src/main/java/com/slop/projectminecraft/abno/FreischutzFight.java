@@ -66,8 +66,8 @@ public final class FreischutzFight {
     final List<Shot> shots = new ArrayList<>();
     final List<BlockPos> doors = new ArrayList<>();
     final Set<UUID> fighters = new HashSet<>();
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("Der Freischütz"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
-    final ServerBossEvent staggerBar = new ServerBossEvent(Component.literal("Stagger"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
+    final ServerBossEvent bar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Der Freischütz"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS));
+    final ServerBossEvent staggerBar = com.slop.projectminecraft.boss.BossFight.track(new ServerBossEvent(Component.literal("Stagger"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10));
 
     /** A bullet on its way: from a to b at {@code fireAt}; {@code target} set, it homes onto them (it lands whatever they do). */
     static final class Shot {
