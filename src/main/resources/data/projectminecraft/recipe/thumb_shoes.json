@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "L L",
+    "GBG"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "B": {
+      "tag": "projectminecraft:thumb_badges"
+    }
+  },
+  "result": {
+    "id": "projectminecraft:thumb_shoes",
+    "count": 1
+  }
+}

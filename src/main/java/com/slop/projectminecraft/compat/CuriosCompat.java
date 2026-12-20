@@ -21,6 +21,16 @@ public final class CuriosCompat {
         });
     }
 
+    /** Whether {@code e} wears {@code item} in any Curios slot. */
+    public static boolean wearing(LivingEntity e, net.minecraft.world.item.Item item) {
+        return CuriosApi.getCuriosInventory(e).map(inv -> inv.isEquipped(item)).orElse(false);
+    }
+
+    /** The stacks of {@code item} worn in Curios slots (live: changing them changes what's worn). */
+    public static java.util.List<ItemStack> find(LivingEntity e, net.minecraft.world.item.Item item) {
+        return CuriosApi.getCuriosInventory(e).map(inv -> inv.findCurios(item).stream().map(r -> r.stack()).toList()).orElse(java.util.List.of());
+    }
+
     public static boolean wearing(LivingEntity e) {
         return CuriosApi.getCuriosInventory(e).map(inv -> inv.isEquipped(ModItems.BLACK_SILENCE.get())).orElse(false);
     }

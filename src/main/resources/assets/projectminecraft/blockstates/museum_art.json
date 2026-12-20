@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "art=0,facing=south": {
+   "model": "projectminecraft:block/museum_art_0"
+  },
+  "art=0,facing=west": {
+   "model": "projectminecraft:block/museum_art_0",
+   "y": 90
+  },
+  "art=0,facing=north": {
+   "model": "projectminecraft:block/museum_art_0",
+   "y": 180
+  },
+  "art=0,facing=east": {
+   "model": "projectminecraft:block/museum_art_0",
+   "y": 270
+  },
+  "art=1,facing=south": {
+   "model": "projectminecraft:block/museum_art_1"
+  },
+  "art=1,facing=west": {
+   "model": "projectminecraft:block/museum_art_1",
+   "y": 90
+  },
+  "art=1,facing=north": {
+   "model": "projectminecraft:block/museum_art_1",
+   "y": 180
+  },
+  "art=1,facing=east": {
+   "model": "projectminecraft:block/museum_art_1",
+   "y": 270
+  },
+  "art=2,facing=south": {
+   "model": "projectminecraft:block/museum_art_2"
+  },
+  "art=2,facing=west": {
+   "model": "projectminecraft:block/museum_art_2",
+   "y": 90
+  },
+  "art=2,facing=north": {
+   "model": "projectminecraft:block/museum_art_2",
+   "y": 180
+  },
+  "art=2,facing=east": {
+   "model": "projectminecraft:block/museum_art_2",
+   "y": 270
+  },
+  "art=3,facing=south": {
+   "model": "projectminecraft:block/museum_art_3"
+  },
+  "art=3,facing=west": {
+   "model": "projectminecraft:block/museum_art_3",
+   "y": 90
+  },
+  "art=3,facing=north": {
+   "model": "projectminecraft:block/museum_art_3",
+   "y": 180
+  },
+  "art=3,facing=east": {
+   "model": "projectminecraft:block/museum_art_3",
+   "y": 270
+  }
+ }
+}

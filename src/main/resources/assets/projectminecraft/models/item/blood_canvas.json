@@ -1,0 +1,11 @@
+{
+ "parent": "projectminecraft:block/blood_canvas",
+ "overrides": [
+  {
+   "predicate": {
+    "projectminecraft:signed": 1
+   },
+   "model": "projectminecraft:item/blood_canvas_signed"
+  }
+ ]
+}

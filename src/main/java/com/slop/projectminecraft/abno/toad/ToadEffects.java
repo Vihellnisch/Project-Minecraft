@@ -42,6 +42,11 @@ public final class ToadEffects {
     public static final float BURST_BASE = 3, BURST_PER = 1.5f;
     /** True while a Tremor Burst's own blow lands (so blows that add Tremor don't add it back). */
     static boolean bursting;
+
+    /** Whether a Tremor Burst's own blow is landing right now. */
+    public static boolean bursting() {
+        return bursting;
+    }
     static final DustParticleOptions RESIN = new DustParticleOptions(new Vector3f(0.24f, 0.38f, 0.88f), 1.3f);
 
     public static int tremor(LivingEntity e) {
@@ -58,10 +63,15 @@ public final class ToadEffects {
 
     /** A Tremor Burst on {@code e} (by {@code by}): a blow for its stacks, which it halves. Returns the damage dealt (0: no Tremor). */
     public static float tremorBurst(LivingEntity e, LivingEntity by) {
+        return tremorBurst(e, by, 1);
+    }
+
+    /** ...its blow times {@code scale} (a move that sets off several in a row). */
+    public static float tremorBurst(LivingEntity e, LivingEntity by, float scale) {
         if (!(e.level() instanceof ServerLevel sl) || !e.isAlive()) return 0;
         int stacks = tremor(e);
         if (stacks <= 0) return 0;
-        float dmg = BURST_BASE + BURST_PER * stacks;
+        float dmg = (BURST_BASE + BURST_PER * stacks) * scale;
         e.removeEffect(TREMOR);
         if (stacks / 2 > 0) e.addEffect(new MobEffectInstance(TREMOR, TREMOR_TICKS, stacks / 2 - 1, false, false, true));
         e.invulnerableTime = 0;

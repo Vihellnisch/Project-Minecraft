@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    " C ",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "C": {
+      "item": "projectminecraft:blood_canvas"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "projectminecraft:ring_easel",
+    "count": 1
+  }
+}

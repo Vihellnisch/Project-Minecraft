@@ -73,6 +73,8 @@ public final class Network {
         }));
         r.playToClient(MiddleGrudgePayload.TYPE, MiddleGrudgePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.middle.GrudgeHud.receive(p)));
         r.playToClient(MiddleLookPayload.TYPE, MiddleLookPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.middle.MiddleClient.receive(p)));
+        r.playToClient(RingKitPayload.TYPE, RingKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.RingKitClient.receive(p)));
+        r.playToClient(ThumbKitPayload.TYPE, ThumbKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.ThumbKitClient.receive(p)));
         r.playToClient(MiddleKitPayload.TYPE, MiddleKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.MiddleKitClient.receive(p)));
         r.playToClient(KitPayload.TYPE, KitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.KitClient.receive(p)));
         r.playToClient(MirrorPayload.TYPE, MirrorPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.IdentityClient.mirror(p)));

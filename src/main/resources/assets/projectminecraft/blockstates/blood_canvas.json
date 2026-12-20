@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "projectminecraft:block/blood_canvas"
+  },
+  "facing=west": {
+   "model": "projectminecraft:block/blood_canvas",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "projectminecraft:block/blood_canvas",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "projectminecraft:block/blood_canvas",
+   "y": 270
+  }
+ }
+}

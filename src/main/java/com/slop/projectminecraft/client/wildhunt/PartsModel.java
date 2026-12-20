@@ -102,7 +102,14 @@ public final class PartsModel {
 
     /** Draws every part on its posed humanoid part (children follow their parents). */
     public void render(HumanoidModel<?> m, PoseStack pose, VertexConsumer vc, int light, int overlay, int color) {
+        render(m, pose, vc, light, overlay, color, (n, parent) -> true);
+    }
+
+    /** Draws the top parts {@code which} accepts (by name and humanoid parent), with their children. */
+    public void render(HumanoidModel<?> m, PoseStack pose, VertexConsumer vc, int light, int overlay, int color,
+                       java.util.function.BiPredicate<String, String> which) {
         for (String n : tops) {
+            if (!which.test(n, parentOf.get(n))) continue;
             ModelPart on = switch (parentOf.get(n)) {
                 case "head" -> m.head;
                 case "body" -> m.body;
@@ -113,6 +120,12 @@ public final class PartsModel {
             };
             pose.pushPose();
             on.translateAndRotate(pose);
+            if ((on == m.rightLeg || on == m.leftLeg) && on.hasChild("knee")) {
+                // (a leg with a knee: what's on it is on the shin, shoes and all)
+                ModelPart k = on.getChild("knee");
+                k.translateAndRotate(pose);
+                pose.translate(-k.x / 16f, -k.y / 16f, -k.z / 16f);
+            }
             parts.get(n).render(pose, vc, light, overlay, color);
             pose.popPose();
         }

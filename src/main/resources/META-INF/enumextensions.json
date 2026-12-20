@@ -17,6 +17,15 @@
         "class": "com/slop/projectminecraft/client/abno/DreamingGearClient",
         "field": "POSE"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "PROJECTMINECRAFT_SOLDATO_RIFLE",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/slop/projectminecraft/client/thumb/ThumbGearClient",
+        "field": "POSE"
+      }
     }
   ]
 }

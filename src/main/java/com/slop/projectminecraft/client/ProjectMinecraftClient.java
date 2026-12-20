@@ -40,6 +40,8 @@ public class ProjectMinecraftClient {
         modBus.addListener(ProjectMinecraftClient::onAddLayers);
         modBus.addListener(ProjectMinecraftClient::onAdditionalModels);
         modBus.addListener(ProjectMinecraftClient::onRenderers);
+        com.slop.projectminecraft.client.ring.RingClient.register(modBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.client.thumb.ThumbGearClient::onRenderPlayer);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent e) -> {
             e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.ENKEPHALIN_BUBBLE.get(), com.slop.projectminecraft.client.abno.EnkephalinBubble.Provider::new);
             e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.DARK_FLAME.get(), com.slop.projectminecraft.client.abno.DarkFlame.Provider::new);
@@ -241,6 +243,51 @@ public class ProjectMinecraftClient {
                     return r;
                 }
             }, com.slop.projectminecraft.abno.tools.BackwardClock.BLOCK.get().asItem(), com.slop.projectminecraft.abno.tools.BackwardClock.PORTABLE.get().asItem());
+            // The Capo IIII's Tiantui Star's Blade: the gear's dadao in 3D in first person (the icon in the GUI; the gear draws it in third)
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
+
+                @Override
+                public boolean applyForgeHandTransform(com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.player.LocalPlayer player, net.minecraft.world.entity.HumanoidArm arm,
+                        net.minecraft.world.item.ItemStack stack, float partial, float equip, float swing) {
+                    return com.slop.projectminecraft.client.identity.ThumbKitClient.firstPerson(pose, player, arm, partial, equip);
+                }
+
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (r == null) r = new com.slop.projectminecraft.client.identity.ThumbKitClient.BladeItem();
+                    return r;
+                }
+            }, com.slop.projectminecraft.registry.ModItems.TIANTUI_BLADE.get());
+            // The Thumb's gear: the Soldato's Rifle (3D in hand, held at the hip; the icon in the GUI) and the suit
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
+
+                @Override
+                public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.InteractionHand hand, net.minecraft.world.item.ItemStack stack) {
+                    return com.slop.projectminecraft.client.thumb.ThumbGearClient.armPose(entity, hand);
+                }
+
+                @Override
+                public boolean applyForgeHandTransform(com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.player.LocalPlayer player, net.minecraft.world.entity.HumanoidArm arm,
+                        net.minecraft.world.item.ItemStack stack, float partial, float equip, float swing) {
+                    return com.slop.projectminecraft.client.thumb.ThumbGearClient.firstPerson(pose, player, arm, stack, partial, equip, swing);
+                }
+
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (r == null) r = new com.slop.projectminecraft.client.thumb.ThumbGearClient.RifleItem();
+                    return r;
+                }
+            }, com.slop.projectminecraft.registry.ModItems.SOLDATO_RIFLE.get());
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                @Override
+                public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.item.ItemStack stack,
+                        net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
+                    return com.slop.projectminecraft.client.thumb.ThumbGearClient.armorModel(entity, slot, original);
+                }
+            }, com.slop.projectminecraft.thumb.ThumbGear.FEDORA.get(), com.slop.projectminecraft.thumb.ThumbGear.COAT.get(),
+                    com.slop.projectminecraft.thumb.ThumbGear.TROUSERS.get(), com.slop.projectminecraft.thumb.ThumbGear.SHOES.get());
             // The Siltcurrent's E.G.O, Blind Obsession: the anchor (its teal lit at full Charge), the uniform and cap, its figure
             e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
                 net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
@@ -407,6 +454,14 @@ public class ProjectMinecraftClient {
                         new com.slop.projectminecraft.client.wildhunt.PartsModel("middle_chains", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.middle.MiddleClient.CHAINS)),
                         new com.slop.projectminecraft.client.wildhunt.PartsModel("middle_gear", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.middle.MiddleClient.GEAR)),
                         skin == net.minecraft.client.resources.PlayerSkin.Model.SLIM));
+                pr.addLayer(new com.slop.projectminecraft.client.thumb.ThumbRenderers.GearLayer(pr, new com.slop.projectminecraft.client.wildhunt.PartsModel("thumb_gear", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.thumb.ThumbRenderers.GEAR)),
+                        skin == net.minecraft.client.resources.PlayerSkin.Model.SLIM));
+                {
+                    boolean slim = skin == net.minecraft.client.resources.PlayerSkin.Model.SLIM;
+                    pr.addLayer(new com.slop.projectminecraft.client.identity.RingKitClient.GearLayer(pr,
+                            new com.slop.projectminecraft.client.wildhunt.PartsModel("rufo", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.ring.RingRenderers.RUFO_PARTS)),
+                            new net.minecraft.client.model.PlayerModel<>(event.getEntityModels().bakeLayer(slim ? com.slop.projectminecraft.client.identity.RingKitClient.SUIT_SLIM : com.slop.projectminecraft.client.identity.RingKitClient.SUIT_WIDE), slim), slim));
+                }
                 pr.addLayer(new com.slop.projectminecraft.client.boss.ClawHands.Layer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.RifleAnim.Layer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.FellGearClient.FireLayer(pr));
@@ -454,6 +509,8 @@ public class ProjectMinecraftClient {
         event.registerLayerDefinition(com.slop.projectminecraft.client.boss.LimbusBusRenderer.LAYER, com.slop.projectminecraft.client.boss.LimbusBusRenderer::create);
         event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.WIDE, () -> com.slop.projectminecraft.client.identity.IdentityGearLayer.create(false));
         event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.SLIM, () -> com.slop.projectminecraft.client.identity.IdentityGearLayer.create(true));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.RingKitClient.SUIT_WIDE, () -> com.slop.projectminecraft.client.identity.RingKitClient.suitLayer(false));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.RingKitClient.SUIT_SLIM, () -> com.slop.projectminecraft.client.identity.RingKitClient.suitLayer(true));
         event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("wild_hunt_gear"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.HeathcliffRenderer.PARTS_LAYER, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("heathcliff"));
         for (int i = 0; i < 4; i++) {
@@ -466,6 +523,14 @@ public class ProjectMinecraftClient {
         event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleRenderers.SIBLING_B_PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("sibling_b"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleClient.CHAINS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("middle_chains"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.middle.MiddleClient.GEAR, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("middle_gear"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbRenderers.KNEED, com.slop.projectminecraft.client.thumb.ThumbRenderers::kneed);
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbRenderers.LEI_HENG_PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("lei_heng"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbRenderers.SOLDATO_A_PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("soldato_a"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbRenderers.SOLDATO_B_PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("soldato_b"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbRenderers.GEAR, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("thumb_gear"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbGearClient.RIFLE_ITEM, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("soldato_rifle_item"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbGearClient.SUIT, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("thumb_suit"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.thumb.ThumbGearClient.SUIT_BASE, com.slop.projectminecraft.client.thumb.ThumbGearClient::base);
         event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.ErlkingRenderer.PARTS_LAYER, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("erlking"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.FreischutzRenderer.LAYER, com.slop.projectminecraft.client.abno.FreischutzRenderer::create);
         event.registerLayerDefinition(com.slop.projectminecraft.client.abno.FluchschutzeRenderer.LAYER, com.slop.projectminecraft.client.abno.FluchschutzeMesh::create);
@@ -504,6 +569,8 @@ public class ProjectMinecraftClient {
         event.registerEntityRenderer(ModEntities.WILD_HUNT_GHOST.get(), com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer::new);
         event.registerEntityRenderer(ModEntities.MIDDLE_SIBLING.get(), com.slop.projectminecraft.client.middle.MiddleRenderers.SiblingRenderer::new);
         event.registerEntityRenderer(ModEntities.RICARDO.get(), com.slop.projectminecraft.client.middle.MiddleRenderers.RicardoRenderer::new);
+        event.registerEntityRenderer(ModEntities.THUMB_SOLDATO.get(), com.slop.projectminecraft.client.thumb.ThumbRenderers.SoldatoRenderer::new);
+        event.registerEntityRenderer(ModEntities.LEI_HENG.get(), com.slop.projectminecraft.client.thumb.ThumbRenderers.LeiHengRenderer::new);
         event.registerEntityRenderer(ModEntities.REAVED_LAMENTER.get(), com.slop.projectminecraft.client.wildhunt.WildHuntGhostRenderer.Lamenter::new);
         event.registerEntityRenderer(ModEntities.DREAMING_CURRENT.get(), com.slop.projectminecraft.client.abno.DreamingCurrentRenderer::new);
         event.registerEntityRenderer(ModEntities.ONE_SIN.get(), com.slop.projectminecraft.client.abno.OneSinRenderer::new);
@@ -558,9 +625,14 @@ public class ProjectMinecraftClient {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("gladius_hud"), com.slop.projectminecraft.client.boss.GladiusClient::renderHud);
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, ProjectMinecraft.id("drugged"), com.slop.projectminecraft.client.abno.DreamingClient::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("middle_grudge"), com.slop.projectminecraft.client.middle.GrudgeHud::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("thumb_rounds"), com.slop.projectminecraft.client.thumb.ThumbHud::render);
+        event.registerAboveAll(ProjectMinecraft.id("thumb_flurry"), com.slop.projectminecraft.client.identity.ThumbFlurryClient::render);
+        event.registerAboveAll(ProjectMinecraft.id("ring_burst"), com.slop.projectminecraft.client.identity.RingBurstClient::render);
         event.registerAboveAll(ProjectMinecraft.id("mirror_vision"), com.slop.projectminecraft.client.identity.MirrorVision::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("wild_hunt_kit"), com.slop.projectminecraft.client.identity.KitClient::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("middle_kit"), com.slop.projectminecraft.client.identity.MiddleKitClient::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("thumb_kit"), com.slop.projectminecraft.client.identity.ThumbKitClient::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("ring_kit"), com.slop.projectminecraft.client.identity.RingKitClient::render);
     }
 
     /** Cutscene letterbox, name cards and screen flashes. */

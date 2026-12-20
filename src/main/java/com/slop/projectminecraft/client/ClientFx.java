@@ -97,6 +97,7 @@ public final class ClientFx {
         com.slop.projectminecraft.client.wildhunt.GhostLayer.GHOSTS.clear();
         com.slop.projectminecraft.client.boss.BossClient.clear();
         com.slop.projectminecraft.client.middle.GrudgeHud.clear();
+        com.slop.projectminecraft.client.thumb.ThumbHud.clear();
         CinematicCamera.stop();
         HitStop.clear();
         ArcFx.clear();

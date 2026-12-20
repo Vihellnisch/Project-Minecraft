@@ -15,5 +15,7 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
     private void projectminecraft$arsenalPose(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
         ArsenalClient.pose((HumanoidModel<?>) (Object) this, entity);
         com.slop.projectminecraft.client.identity.MiddleKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
+        com.slop.projectminecraft.client.identity.ThumbKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
+        com.slop.projectminecraft.client.identity.RingKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
     }
 }

@@ -34,6 +34,48 @@ import org.lwjgl.glfw.GLFW;
  */
 @EventBusSubscriber(modid = ProjectMinecraft.MODID, value = Dist.CLIENT)
 public final class IdentityClient {
+    // ------------------------------------------------------------------ your kept slots (while you're an ID)
+
+    static boolean kept(ItemStack s) {
+        return s.is(com.slop.projectminecraft.registry.ModItems.KEPT_SLOT.get());
+    }
+
+    /** No tooltip on one: it's an empty slot as far as you're concerned. */
+    @SubscribeEvent
+    public static void onKeptTooltip(net.neoforged.neoforge.client.event.RenderTooltipEvent.Pre event) {
+        if (kept(event.getItemStack())) event.setCanceled(true);
+    }
+
+    /** No name over the hotbar when you scroll onto one. */
+    @SubscribeEvent
+    public static void onKeptName(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre event) {
+        var pl = Minecraft.getInstance().player;
+        if (pl != null && event.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.SELECTED_ITEM_NAME) && kept(pl.getMainHandItem()))
+            event.setCanceled(true);
+    }
+
+    /** A number key, F or Q over one (or a number key whose hotbar slot is one) does nothing: the server would only undo it. */
+    @SubscribeEvent
+    public static void onKeptKey(net.neoforged.neoforge.client.event.ScreenEvent.KeyPressed.Pre event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!(event.getScreen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) || mc.player == null) return;
+        var h = s.getSlotUnderMouse();
+        boolean on = h != null && kept(h.getItem());
+        int k = event.getKeyCode(), sc = event.getScanCode();
+        boolean block = on && (mc.options.keySwapOffhand.matches(k, sc) || mc.options.keyDrop.matches(k, sc));
+        for (int i = 0; i < 9 && !block; i++)
+            if (mc.options.keyHotbarSlots[i].matches(k, sc)) block = on || h != null && kept(mc.player.getInventory().getItem(i));
+        if (block) event.setCanceled(true);
+    }
+
+    /** Shift-clicking one does nothing either. */
+    @SubscribeEvent
+    public static void onKeptClick(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
+        if (event.getScreen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s && s.getSlotUnderMouse() != null
+                && kept(s.getSlotUnderMouse().getItem()) && net.minecraft.client.gui.screens.Screen.hasShiftDown())
+            event.setCanceled(true);
+    }
+
     private IdentityClient() {}
 
     public static final KeyMapping WHEEL_KEY = new KeyMapping("key.projectminecraft.identity_wheel", KeyConflictContext.IN_GAME,

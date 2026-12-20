@@ -2371,5 +2371,397 @@
         "stream": true
       }
     ]
+  },
+  "thumb.cut": {
+    "subtitle": "subtitles.projectminecraft.thumb.cut",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/cut1"
+      },
+      {
+        "name": "projectminecraft:thumb/cut2"
+      },
+      {
+        "name": "projectminecraft:thumb/cut3"
+      }
+    ]
+  },
+  "thumb.blast": {
+    "subtitle": "subtitles.projectminecraft.thumb.blast",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/blast1"
+      },
+      {
+        "name": "projectminecraft:thumb/blast2"
+      },
+      {
+        "name": "projectminecraft:thumb/blast3"
+      }
+    ]
+  },
+  "thumb.cylinder": {
+    "subtitle": "subtitles.projectminecraft.thumb.cylinder",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/cylinder1"
+      },
+      {
+        "name": "projectminecraft:thumb/cylinder2"
+      }
+    ]
+  },
+  "thumb.hinge_open": {
+    "subtitle": "subtitles.projectminecraft.thumb.hinge_open",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/hinge_open1"
+      }
+    ]
+  },
+  "thumb.hinge_close": {
+    "subtitle": "subtitles.projectminecraft.thumb.hinge_close",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/hinge_close1"
+      }
+    ]
+  },
+  "thumb.hiss": {
+    "subtitle": "subtitles.projectminecraft.thumb.hiss",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/hiss1"
+      },
+      {
+        "name": "projectminecraft:thumb/hiss2"
+      }
+    ]
+  },
+  "thumb.mang": {
+    "subtitle": "subtitles.projectminecraft.thumb.mang",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/mang1"
+      }
+    ]
+  },
+  "thumb.cleave": {
+    "subtitle": "subtitles.projectminecraft.thumb.cleave",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/cleave1"
+      }
+    ]
+  },
+  "thumb.lighter": {
+    "subtitle": "subtitles.projectminecraft.thumb.lighter",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/lighter1"
+      }
+    ]
+  },
+  "thumb.whistle": {
+    "subtitle": "subtitles.projectminecraft.thumb.whistle",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/whistle1"
+      }
+    ]
+  },
+  "thumb.stab": {
+    "subtitle": "subtitles.projectminecraft.thumb.stab",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/stab1"
+      },
+      {
+        "name": "projectminecraft:thumb/stab2"
+      }
+    ]
+  },
+  "thumb.parry": {
+    "subtitle": "subtitles.projectminecraft.thumb.parry",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/parry1"
+      },
+      {
+        "name": "projectminecraft:thumb/parry2"
+      }
+    ]
+  },
+  "thumb.hat_burn": {
+    "subtitle": "subtitles.projectminecraft.thumb.hat_burn",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/hat_burn1"
+      }
+    ]
+  },
+  "thumb.theme": {
+    "subtitle": "subtitles.projectminecraft.thumb.theme",
+    "sounds": [
+      {
+        "name": "projectminecraft:thumb/theme1",
+        "stream": true
+      }
+    ]
+  },
+  "ring.claw": {
+    "subtitle": "subtitles.projectminecraft.ring.claw",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/claw1"
+      },
+      {
+        "name": "projectminecraft:ring/claw2"
+      },
+      {
+        "name": "projectminecraft:ring/claw3"
+      }
+    ]
+  },
+  "ring.dash": {
+    "subtitle": "subtitles.projectminecraft.ring.dash",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/dash1"
+      },
+      {
+        "name": "projectminecraft:ring/dash2"
+      },
+      {
+        "name": "projectminecraft:ring/dash3"
+      }
+    ]
+  },
+  "ring.splat": {
+    "subtitle": "subtitles.projectminecraft.ring.splat",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/splat1"
+      },
+      {
+        "name": "projectminecraft:ring/splat2"
+      },
+      {
+        "name": "projectminecraft:ring/splat3"
+      }
+    ]
+  },
+  "ring.slam": {
+    "subtitle": "subtitles.projectminecraft.ring.slam",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/slam1"
+      }
+    ]
+  },
+  "ring.punch": {
+    "subtitle": "subtitles.projectminecraft.ring.punch",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/punch1"
+      }
+    ]
+  },
+  "ring.threads": {
+    "subtitle": "subtitles.projectminecraft.ring.threads",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/threads1"
+      },
+      {
+        "name": "projectminecraft:ring/threads2"
+      }
+    ]
+  },
+  "ring.swell": {
+    "subtitle": "subtitles.projectminecraft.ring.swell",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/swell1"
+      }
+    ]
+  },
+  "ring.critique": {
+    "subtitle": "subtitles.projectminecraft.ring.critique",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/critique1"
+      }
+    ]
+  },
+  "ring.counter": {
+    "subtitle": "subtitles.projectminecraft.ring.counter",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/counter1"
+      }
+    ]
+  },
+  "ring.palette": {
+    "subtitle": "subtitles.projectminecraft.ring.palette",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/palette1"
+      }
+    ]
+  },
+  "ring.growl": {
+    "subtitle": "subtitles.projectminecraft.ring.growl",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/growl1"
+      },
+      {
+        "name": "projectminecraft:ring/growl2"
+      }
+    ]
+  },
+  "ring.howl": {
+    "subtitle": "subtitles.projectminecraft.ring.howl",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/howl1"
+      }
+    ]
+  },
+  "ring.mask": {
+    "subtitle": "subtitles.projectminecraft.ring.mask",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/mask1"
+      }
+    ]
+  },
+  "ring.door_open": {
+    "subtitle": "subtitles.projectminecraft.ring.door_open",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/door_open1"
+      }
+    ]
+  },
+  "ring.door_close": {
+    "subtitle": "subtitles.projectminecraft.ring.door_close",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/door_close1"
+      }
+    ]
+  },
+  "ring.door_break": {
+    "subtitle": "subtitles.projectminecraft.ring.door_break",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/door_break1"
+      }
+    ]
+  },
+  "ring.alarm": {
+    "subtitle": "subtitles.projectminecraft.ring.alarm",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/alarm1"
+      }
+    ]
+  },
+  "ring.coil": {
+    "subtitle": "subtitles.projectminecraft.ring.coil",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/coil1"
+      }
+    ]
+  },
+  "ring.crack": {
+    "subtitle": "subtitles.projectminecraft.ring.crack",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/crack1"
+      }
+    ]
+  },
+  "ring.brush": {
+    "subtitle": "subtitles.projectminecraft.ring.brush",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/brush1"
+      },
+      {
+        "name": "projectminecraft:ring/brush2"
+      }
+    ]
+  },
+  "ring.fill": {
+    "subtitle": "subtitles.projectminecraft.ring.fill",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/fill1"
+      }
+    ]
+  },
+  "ring.sign": {
+    "subtitle": "subtitles.projectminecraft.ring.sign",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/sign1"
+      }
+    ]
+  },
+  "ring.grade_good": {
+    "subtitle": "subtitles.projectminecraft.ring.grade_good",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/grade_good1"
+      }
+    ]
+  },
+  "ring.grade_mid": {
+    "subtitle": "subtitles.projectminecraft.ring.grade_mid",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/grade_mid1"
+      }
+    ]
+  },
+  "ring.grade_bad": {
+    "subtitle": "subtitles.projectminecraft.ring.grade_bad",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/grade_bad1"
+      }
+    ]
+  },
+  "ring.wing": {
+    "subtitle": "subtitles.projectminecraft.ring.wing",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/wing1"
+      },
+      {
+        "name": "projectminecraft:ring/wing2"
+      }
+    ]
+  },
+  "ring.death": {
+    "subtitle": "subtitles.projectminecraft.ring.death",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/death1"
+      }
+    ]
+  },
+  "ring.theme": {
+    "subtitle": "subtitles.projectminecraft.ring.theme",
+    "sounds": [
+      {
+        "name": "projectminecraft:ring/theme1",
+        "stream": true
+      }
+    ]
   }
 }

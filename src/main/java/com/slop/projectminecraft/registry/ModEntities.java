@@ -52,6 +52,14 @@ public final class ModEntities {
             () -> EntityType.Builder.of(com.slop.projectminecraft.middle.Ricardo::new, MobCategory.MONSTER).sized(0.7f, 2.3f).eyeHeight(1.92f)
                     .clientTrackingRange(12).updateInterval(1).build("ricardo"));
 
+    // the Thumb (1.5)
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.thumb.ThumbSoldato>> THUMB_SOLDATO = ENTITIES.register("thumb_soldato",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.thumb.ThumbSoldato::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.62f)
+                    .clientTrackingRange(10).build("thumb_soldato"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.thumb.LeiHeng>> LEI_HENG = ENTITIES.register("lei_heng",
+            () -> EntityType.Builder.of(com.slop.projectminecraft.thumb.LeiHeng::new, MobCategory.MONSTER).sized(0.72f, 2.34f).eyeHeight(1.95f)
+                    .clientTrackingRange(12).updateInterval(1).build("lei_heng"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<com.slop.projectminecraft.wildhunt.WildHuntGhost>> REAVED_LAMENTER = ENTITIES.register("reaved_lamenter",
             () -> EntityType.Builder.of(com.slop.projectminecraft.wildhunt.WildHuntGhost::new, MobCategory.MONSTER).sized(2.4f, 3.4f).eyeHeight(2.6f)
                     .clientTrackingRange(10).build("reaved_lamenter"));
@@ -119,6 +127,8 @@ public final class ModEntities {
         event.put(REAVED_LAMENTER.get(), com.slop.projectminecraft.wildhunt.WildHuntGhost.createAttributes().build());
         event.put(MIDDLE_SIBLING.get(), com.slop.projectminecraft.middle.MiddleSibling.createAttributes().build());
         event.put(RICARDO.get(), com.slop.projectminecraft.middle.Ricardo.createAttributes().build());
+        event.put(THUMB_SOLDATO.get(), com.slop.projectminecraft.thumb.ThumbSoldato.createAttributes().build());
+        event.put(LEI_HENG.get(), com.slop.projectminecraft.thumb.LeiHeng.createAttributes().build());
         event.put(FREISCHUTZ.get(), com.slop.projectminecraft.abno.Freischutz.createAttributes().build());
         event.put(FLUCHSCHUTZE.get(), com.slop.projectminecraft.abno.Fluchschutze.createAttributes().build());
         event.put(GCORP_SOLDIER.get(), com.slop.projectminecraft.abno.GCorpSoldier.createAttributes().build());

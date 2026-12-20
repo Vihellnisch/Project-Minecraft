@@ -93,7 +93,8 @@ public class Ricardo extends Monster {
             WHISTLE = 11, CHARGE = 12, VORTEX = 13, KNEEL = 14, STUN = 15, COUNTER = 16;
     /** His subtitles' speaker (client BossClient.SPEAKERS); his lines are projectminecraft.boss.ricardo.line.N. */
     public static final int SPEAKER = 4, LINE_EXTERMINATION = 0, THREATS = 5, LINE_COUPONS = 6, LINE_ENOUGH = 7, LINE_TEST = 8, LINE_BROKEN = 9,
-            LINE_PASSED = 10, LINE_ASSEMBLE = 11, LINE_HAIR = 12, LINE_BROTHER = 13, LINE_YIELD = 14, LINE_LEAVE = 15, LINE_GLOAT = 16, LINE_BACK = 17;
+            LINE_PASSED = 10, LINE_ASSEMBLE = 11, LINE_HAIR = 12, LINE_BROTHER = 13, LINE_YIELD = 14, LINE_LEAVE = 15, LINE_GLOAT = 16, LINE_BACK = 17,
+            LINE_TESTS = 18, LINE_PROMISED = 19;
     /** The entrance, in ticks from its start: the dive, the impact, getting up, the shards going, done. */
     public static final int DIVE = 30, IMPACT = 40, RISE = 64, SHRINK = 92, DONE = 112;
     /** The moves' lengths and beats (ticks). */
@@ -110,7 +111,7 @@ public class Ricardo extends Monster {
             TRAIL = new DustParticleOptions(new Vector3f(0.6f, 0.15f, 0.95f), 3.0f),
             GOLD = new DustParticleOptions(new Vector3f(1.0f, 0.78f, 0.25f), 1.4f);
 
-    enum Act { NONE, COMBO, KICK, BACK, GRAB, UPPER, PAYBACK, TEST, STUN, ASSEMBLE, COUPONS, EXTERM, YIELD, LEAVE }
+    enum Act { NONE, COMBO, KICK, BACK, PROMISED, TESTS, PAYBACK, TEST, STUN, ASSEMBLE, COUPONS, EXTERM, YIELD, LEAVE }
 
     /** The player he's come for (his grudge), if any: he goes for no one else unless they hit him. */
     @Nullable
@@ -128,7 +129,10 @@ public class Ricardo extends Monster {
     /** Times he's whistled his brothers in this fight (twice at most). */
     int assembles;
     static final int MAX_ASSEMBLES = 2;
-    int kickCd = 40, backCd = 120, grabCd = 100, upperCd = 60, paybackCd = 160, testCd = 400, assembleCd = 300, couponsCd = 240, extermCd = 120;
+    int kickCd = 40, backCd = 120, grabCd = 100, upperCd = 60;
+    /** His own Test has been through once (No More Tests from then on). */
+    boolean tested;
+    int paybackCd = 160, testCd = 400, assembleCd = 300, couponsCd = 240, extermCd = 120;
     /** Brothers killed in front of him (Vengeance Tattoo); passed his own Test; past half health; said his piece over you. */
     int vengeance;
     boolean empowered, phase2, gloated;
@@ -139,6 +143,8 @@ public class Ricardo extends Monster {
     double waveR;
     final Set<UUID> waved = new HashSet<>();
     final Map<UUID, Integer> marks = new HashMap<>();
+    /** Player → damage dealt him (helpers in co-op get his vision and card too). */
+    final Map<UUID, Float> dealt = new HashMap<>();
     final Map<UUID, Long> markedAt = new HashMap<>();
     @Nullable UUID winner;
     /** (Tours: he only does what he's told.) */
@@ -526,8 +532,8 @@ public class Ricardo extends Monster {
         else if (testCd <= 0 && getHealth() < getMaxHealth() * 0.85f) begin(Act.TEST, TEST);
         else if (recent >= 4 && paybackCd <= 0) begin(Act.PAYBACK, GUARD);
         else if (backCd <= 0 && d < 6 && d > 1.5) begin(Act.BACK, FLARE);
-        else if (upperCd <= 0 && d < 3.0 && random.nextFloat() < 0.3f) begin(Act.UPPER, UPPER);
-        else if (grabCd <= 0 && d < 3.0 && random.nextFloat() < 0.35f) begin(Act.GRAB, GRAB);
+        else if (grabCd <= 0 && mostMarked(sl, 12, 3) != null) begin(Act.PROMISED, GRAB);
+        else if ((tested || phase2) && upperCd <= 0 && d < 3.4 && random.nextFloat() < 0.4f) begin(Act.TESTS, UPPER);
         else if (kickCd <= 0 && d < 3.4 && random.nextBoolean()) begin(Act.KICK, KICK);
         else if (d < 3.0) begin(Act.COMBO, JAB);
         else approach(t, 2.2);
@@ -543,8 +549,8 @@ public class Ricardo extends Monster {
         switch (a) {
             case KICK -> kickCd = cd(90);
             case BACK -> backCd = cd(220);
-            case GRAB -> grabCd = cd(200);
-            case UPPER -> upperCd = cd(140);
+            case PROMISED -> grabCd = cd(240);
+            case TESTS -> upperCd = cd(200);
             case PAYBACK -> paybackCd = cd(260);
             case TEST -> testCd = cd(900);
             case ASSEMBLE -> {
@@ -582,8 +588,8 @@ public class Ricardo extends Monster {
             case "combo" -> begin(Act.COMBO, JAB);
             case "kick" -> begin(Act.KICK, KICK);
             case "back" -> begin(Act.BACK, FLARE);
-            case "grab" -> begin(Act.GRAB, GRAB);
-            case "upper" -> begin(Act.UPPER, UPPER);
+            case "grab", "promised" -> begin(Act.PROMISED, GRAB);
+            case "upper", "tests" -> begin(Act.TESTS, UPPER);
             case "payback" -> begin(Act.PAYBACK, GUARD);
             case "test" -> begin(Act.TEST, TEST);
             case "assemble" -> begin(Act.ASSEMBLE, WHISTLE);
@@ -598,8 +604,8 @@ public class Ricardo extends Monster {
             case COMBO -> combo(sl, t);
             case KICK -> kick(sl, t);
             case BACK -> back(sl, t);
-            case GRAB -> grab(sl, t);
-            case UPPER -> upper(sl, t);
+            case PROMISED -> promised(sl, t);
+            case TESTS -> noMoreTests(sl, t);
             case PAYBACK -> payback(sl, t);
             case TEST -> test(sl);
             case STUN -> stun(sl);
@@ -780,16 +786,37 @@ public class Ricardo extends Monster {
         if (k >= BACK_T) end();
     }
 
-    /** The grab: up over his shoulder and slammed into the ground in front of him. */
-    void grab(ServerLevel sl, @Nullable LivingEntity t) {
+    /** Whoever carries the most of his Vendetta Marks within {@code r} (at least {@code min}), if anyone. */
+    @Nullable
+    ServerPlayer mostMarked(ServerLevel sl, double r, int min) {
+        ServerPlayer best = null;
+        int bm = min - 1;
+        for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(r), this::fair))
+            if (marks(p) > bm) {
+                bm = marks(p);
+                best = p;
+            }
+        return best;
+    }
+
+    /**
+     * Promised Suffering (the Intervallo's skill, on his S7 haul): straight for whoever carries the most Vendetta Marks, hauled up
+     * over his shoulder (Fragile, twice over) and dragged down through the ground, every Mark cashed in for 3 more damage, and wiped.
+     */
+    void promised(ServerLevel sl, @Nullable LivingEntity t) {
         int k = actTick;
         if (k == 1) {
+            ServerPlayer m = mostMarked(sl, 14, 1);
+            if (m != null) t = m;
+            setTarget(t);
+            say(sl, LINE_PROMISED);
             face(t);
             if (t != null && distanceTo(t) > 1.8) lunge(t, 1.0);
         }
         if (k == G_TAKE) {
             for (LivingEntity e : victims(2.8, 0.2)) {
                 grabbed = e;
+                e.addEffect(new MobEffectInstance(com.slop.projectminecraft.abno.Fragile.EFFECT, 160, 1), this);
                 sl.playSound(null, e.getX(), e.getY(), e.getZ(), com.slop.projectminecraft.registry.ModSounds.MID_HIT.get(), SoundSource.HOSTILE, 1.3f, 0.8f);
                 break;
             }
@@ -803,8 +830,10 @@ public class Ricardo extends Monster {
             if (Math.abs(at.y - getY()) > 2) at = position();
             hold(grabbed, at);
             grabbed.invulnerableTime = 0;
-            if (grabbed.hurt(damageSources().mobAttack(this), dmg(13)))
+            int owed = grabbed instanceof ServerPlayer sp ? marks(sp) : 0;
+            if (grabbed.hurt(damageSources().mobAttack(this), dmg(13) + 3 * owed))
                 grabbed.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), this);
+            if (grabbed instanceof ServerPlayer sp) clearMarks(sp);
             sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, groundAt(sl, at)), at.x, at.y + 0.2, at.z, 60, 0.8, 0.1, 0.8, 0.3);
             sl.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.3, at.z, 1, 0, 0, 0, 0);
             sl.playSound(null, at.x, at.y, at.z, com.slop.projectminecraft.registry.ModSounds.MID_SHATTER.get(), SoundSource.HOSTILE, 1.2f, 1.3f);
@@ -821,18 +850,26 @@ public class Ricardo extends Monster {
         e.hurtMarked = true;
     }
 
-    /** The launcher: an uppercut that sends you up, purple streaks after you. */
-    void upper(ServerLevel sl, @Nullable LivingEntity t) {
+    /**
+     * No More Tests (the Intervallo's skill; once his Test has been through): one huge uppercut across up to three in front of
+     * him, Bound (Slowness) where they land, and his blows hit harder for a while after.
+     */
+    void noMoreTests(ServerLevel sl, @Nullable LivingEntity t) {
         int k = actTick;
         if (k == 1) {
+            say(sl, LINE_TESTS);
             face(t);
             lunge(t, 0.6);
         }
         if (k == U_HIT) {
-            swish(sl, 0.9f);
-            for (LivingEntity e : victims(3.0, 0.3)) {
-                if (!strike(e, 8, 0.2, 0)) continue;
-                e.setDeltaMovement(e.getDeltaMovement().x, 1.25, e.getDeltaMovement().z);
+            swish(sl, 0.8f);
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 120, 0, false, true));
+            int n = 0;
+            for (LivingEntity e : victims(3.6, -0.1)) {
+                if (n >= 3 || !strike(e, 10, 0.2, 0)) continue;
+                n++;
+                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), this);
+                e.setDeltaMovement(e.getDeltaMovement().x, 0.9, e.getDeltaMovement().z);
                 e.hurtMarked = true;
                 pop(sl, e, true);
                 for (double y = 0; y < 3.5; y += 0.35) sl.sendParticles(MARK, e.getX(), e.getY() + y, e.getZ(), 2, 0.2, 0.1, 0.2, 0);
@@ -864,6 +901,7 @@ public class Ricardo extends Monster {
         int k = actTick;
         float need = getMaxHealth() * TEST_BREAK;
         if (k == 1) {
+            tested = true;
             say(sl, LINE_TEST);
             setGlow(1);
             testTaken = 0;
@@ -1100,6 +1138,7 @@ public class Ricardo extends Monster {
     /** At a tenth of his health he yields (never dies to a fight: /kill still works). */
     @Override
     protected void actuallyHurt(DamageSource src, float amount) {
+        if (!level().isClientSide && src.getEntity() instanceof ServerPlayer sp) dealt.merge(sp.getUUID(), Math.min(amount, getHealth()), Float::sum);
         super.actuallyHurt(src, amount);
         float floor = getMaxHealth() * YIELD_AT;
         if (!level().isClientSide && getHealth() <= floor && act != Act.YIELD && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
@@ -1207,8 +1246,11 @@ public class Ricardo extends Monster {
         if (k == 16 && w != null) {
             // his Book glints like a mirror: a glimpse of them in his gear
             Middle.put(w, "vision", 1);
-            com.slop.projectminecraft.identity.Identity.markVision(w, com.slop.projectminecraft.identity.Identity.MIDDLE);
-            Network.sendTo(w, com.slop.projectminecraft.network.MirrorPayload.showVision(1));
+            com.slop.projectminecraft.identity.Identity.firstVision(w, com.slop.projectminecraft.identity.Identity.MIDDLE);
+            for (ServerPlayer h : com.slop.projectminecraft.identity.Identity.helpers(sl, dealt, w, this)) {
+                Middle.put(h, "vision", 1);
+                com.slop.projectminecraft.identity.Identity.firstVision(h, com.slop.projectminecraft.identity.Identity.MIDDLE);
+            }
         }
         if (k == 60) {
             say(sl, LINE_LEAVE);
@@ -1218,6 +1260,12 @@ public class Ricardo extends Monster {
             Middle.put(w, "carded", 1);
             if (!w.getInventory().contains(new ItemStack(ModItems.BUS_CARD.get()))) give(sl, w, ModItems.BUS_CARD.get(), 1);
         }
+        if (k == 70)
+            for (ServerPlayer h : com.slop.projectminecraft.identity.Identity.helpers(sl, dealt, w, this))
+                if (Middle.data(h).getInt("carded") == 0) {
+                    Middle.put(h, "carded", 1);
+                    if (!h.getInventory().contains(new ItemStack(ModItems.BUS_CARD.get()))) give(sl, h, ModItems.BUS_CARD.get(), 1);
+                }
         if (k == 90) walkOff(sl, w);
         if (k >= YIELD_T) poof(sl, true);
     }

@@ -62,6 +62,8 @@ public class MiddleSibling extends Monster {
     static final net.minecraft.resources.ResourceLocation HIT = ProjectMinecraft.id("sibling_hit");
 
     int jabs, guardTicks;
+    /** Out of a Middle-vs-Thumb brawl (thumb/ThumbSpawns.brawl): he goes for the Thumb. */
+    public boolean brawl;
 
     public MiddleSibling(EntityType<? extends MiddleSibling> type, Level level) {
         super(type, level);
@@ -125,6 +127,7 @@ public class MiddleSibling extends Monster {
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, e -> e instanceof Player p && Grudge.level(p) >= 3));
+        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, com.slop.projectminecraft.thumb.ThumbSoldato.class, 10, true, false, e -> brawl));
     }
 
     // ------------------------------------------------------------------ talking
@@ -411,6 +414,7 @@ public class MiddleSibling extends Monster {
         super.addAdditionalSaveData(t);
         t.putByte("Variant", (byte) variant());
         t.putByte("Vengeance", (byte) vengeance());
+        t.putBoolean("Brawl", brawl);
     }
 
     @Override
@@ -418,6 +422,7 @@ public class MiddleSibling extends Monster {
         super.readAdditionalSaveData(t);
         setVariant(t.getByte("Variant"));
         setVengeance(t.getByte("Vengeance"));
+        brawl = t.getBoolean("Brawl");
         setState(IDLE);            // (not mid-writing after a reload: the Book back out of his hand)
     }
 }

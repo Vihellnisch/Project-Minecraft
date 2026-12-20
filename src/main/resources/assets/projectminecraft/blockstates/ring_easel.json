@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "projectminecraft:block/ring_easel"
+  },
+  "facing=east": {
+   "model": "projectminecraft:block/ring_easel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "projectminecraft:block/ring_easel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "projectminecraft:block/ring_easel",
+   "y": 270
+  }
+ }
+}

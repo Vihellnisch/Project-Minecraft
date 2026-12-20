@@ -41,7 +41,7 @@ public final class MiddleRenderers {
         static final ResourceLocation SKIN = tex("ricardo"), PARTS = tex("ricardo_parts"), GLOW = tex("ricardo_glow");
 
         public RicardoRenderer(EntityRendererProvider.Context ctx) {
-            super(ctx, new RicardoModel(ctx.bakeLayer(ModelLayers.PLAYER)), 0.6f);
+            super(ctx, new RicardoModel(ctx.bakeLayer(com.slop.projectminecraft.client.thumb.ThumbRenderers.KNEED)), 0.6f);
             PartsModel parts = new PartsModel("ricardo", ctx.bakeLayer(RICARDO_PARTS));
             addLayer(new RenderLayer<>(this) {
                 @Override

@@ -77,6 +77,8 @@ public final class WildHuntEvent {
         boolean heathDowned;
         /** The card has been handed over (the hunt counts as done from then). */
         boolean carded;
+        /** The Mirror's vision is new to them (beating him again doesn't replay it). */
+        boolean freshVision;
         Vec3 bossFrom;
         final List<Entity> corpses = new ArrayList<>();
         final List<Mob> hunters = new ArrayList<>();
@@ -390,6 +392,7 @@ public final class WildHuntEvent {
             s.bar.removeAllPlayers();
             if (p != null) {
                 // the vision is theirs now (shown in a moment); the hunt is done once the card is in their hands
+                s.freshVision = !com.slop.projectminecraft.identity.Identity.sawVision(p);
                 com.slop.projectminecraft.identity.Identity.markVision(p);
                 p.displayClientMessage(Component.translatable("message.projectminecraft.heathcliff.say",
                         Component.translatable("entity.projectminecraft.erlking_heathcliff").withStyle(ChatFormatting.DARK_PURPLE),
@@ -409,7 +412,7 @@ public final class WildHuntEvent {
         }
         s.timer++;
         // his coffin cracks like a mirror: a glimpse of themselves in the Wild Hunt's gear, then the glass shatters
-        if (s.timer == 14 && p != null) {
+        if (s.timer == 14 && p != null && s.freshVision) {
             com.slop.projectminecraft.network.Network.sendTo(p, com.slop.projectminecraft.network.MirrorPayload.showVision());
         }
         if (s.timer == 40) say(s, p, p != null && slim(p) ? "won_lass" : "won");

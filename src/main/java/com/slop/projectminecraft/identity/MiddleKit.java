@@ -45,15 +45,15 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * The Middle Big Brother's kit (1.5): your own fists, chain-wrapped (the bound Big Brother's Knuckles). The swing is Kicking, a
- * jab, a jab, a spinning fire-ring kick; right-click is Watch Your Back! (two punches, a spin kick, a flip over them to land
- * behind, Weakness and Slowness); sneak + right-click MY HAIR COUPONS!!! (rooted, the power rising, the ground shattered in a
+ * jab, a straight kick, a fiery roundhouse; right-click is Watch Your Back! (two punches, a spin kick, a flying kick through them
+ * to land behind, Weakness and Slowness); sneak + right-click MY HAIR COUPONS!!! (rooted, the power rising, the ground shattered in a
  * ring) or, with 15 Vengeance Tattoo at tier III, COMPLETE AND TOTAL EXTERMINATION!!! (up out of a vortex, down as a comet on
  * whoever's most marked); B is Payback, a guard: hits halved and more, a shield of your missing health, and a counter-kick
  * (a small HAIR COUPONS from 10 Tattoo).
  * <p>
  * Vengeance Tattoo (0-30): a kill +1 (+2 by HAIR COUPONS), an ally or pet dying near you +1; you start with one a tattoo you
  * own. Book stacks (0-30): a hit taken +1 (once a second), an ally dying +3; every 5 a little harder hitting and harder to
- * hurt, from 20 HAIR COUPONS and EXTERMINATION reach further. Tier II, The Book of Vengeance: whoever hits you is marked (+4%
+ * hurt, from 20 HAIR COUPONS and EXTERMINATION reach further. Tier II, The Book of Vengeance: whoever hits you is marked (+3%
  * your damage to them a mark) and kicked back for free. Your chain's stages (all six count here) hit harder and shield more.
  * Moves' beats are the client's keyframes (RicardoAnim) played at the player's speed: MiddleKitClient.
  */
@@ -164,12 +164,12 @@ public final class MiddleKit {
         return book(p) / 5 * 0.03f;
     }
 
-    /** Your marks on {@code e} (tier II): +4% each. */
+    /** Your marks on {@code e} (tier II): +3% each. */
     public static float markBonus(Player p, Entity e) {
         if (!wearing(p)) return 1f;
         State s = STATES.get(p.getUUID());
         Integer m = s == null ? null : s.marks.get(e.getUUID());
-        return m == null ? 1f : 1f + 0.04f * m;
+        return m == null ? 1f : 1f + 0.03f * m;
     }
 
     // ------------------------------------------------------------------ telling clients
@@ -723,6 +723,9 @@ public final class MiddleKit {
         e.invulnerableTime = 0;
         float dmg = base * Config.ID_DAMAGE.get().floatValue() * (1 + bookTier(p));
         if (!e.hurt(p.damageSources().playerAttack(p), dmg)) return false;
+        // every one of his blows leaves them bleeding and burning (as in the game: Bleed and Burn on nearly every coin)
+        com.slop.projectminecraft.abno.Bleed.add(e, base >= 12 ? 2 : 1, 5, 120);
+        com.slop.projectminecraft.thumb.ThumbEffects.burn(e, base >= 12 ? 3 : 1, base >= 12 ? 2 : 1);
         Vec3 d = e.position().subtract(p.position()).multiply(1, 0, 1);
         d = d.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, p.getYRot()) : d.normalize();
         e.push(d.x * push, up, d.z * push);

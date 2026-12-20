@@ -12,7 +12,10 @@ public record FxPayload(byte fx, double x, double y, double z, double x2, double
     public static final byte MIDDLE_FLASH = 64;        // MY HAIR COUPONS!!!'s purple screen flash for anyone near pos
     public static final byte MIDDLE_SHATTER = 65;      // ...and the ground shattering round pos (gold shockwave, shake)
     public static final byte MIDDLE_MARKS = 66;        // your Vendetta Marks (data) for the HUD
-    public static final byte MIDDLE_ARC = 68;          // the Big Brother's purple-arc spin kick at pos, facing pos2
+    public static final byte MIDDLE_ARC = 68;
+    public static final byte THUMB_ROUNDS = 69;        // Lei Heng's rounds for the HUD (data: rounds, savage << 5, your prey bit << 10, on << 11; 0 = off)          // the Big Brother's purple-arc spin kick at pos, facing pos2
+    public static final byte RING_BURST = 71;          // Burst Forth's cutscene: pos = where they stood, pos2 = their feet, data = their (the caster's) id
+    public static final byte THUMB_FLURRY = 70;        // the Flurry's cutscene: pos = where they stood, pos2 = their feet, data = their (the caster's) id
     public static final byte MIDDLE_KICK = 67;         // Ricardo's fire-ring kick at pos
     public static final byte MIDDLE_CRASH = 63;        // Ricardo coming down out of the sky (MiddleClient.crash): pos = where
     public static final byte DASH = 62;                 // your own dash (Ecstasy's): pos2 = flat direction, data = ticks of push

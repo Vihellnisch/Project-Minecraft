@@ -41,20 +41,31 @@ public class MirrorScreen extends Screen {
         }
     }
 
-    static final int LIST = 4;
+    static final int LIST = 5;
     static final String[] ROMAN = {"I", "II", "III"};
     /** Wild Hunt Heathcliff's skills, by their sins in Limbus: Wrath, Envy, Gloom, Gloom, Lust (the defence, O Dullahan). */
     static final String[][] SKILLS_W = {{"beheading", "procession", "requiem", "lament", "dullahan"},
             // the Middle Big Brother's: Kicking (Wrath), Watch Your Back!, MY HAIR COUPONS!!!, EXTERMINATION, Payback (Envy, the defence)
-            {"kicking", "watch_back", "coupons", "extermination", "payback"}};
+            {"kicking", "watch_back", "coupons", "extermination", "payback"},
+            // the Thumb East Capo IIII's: Double Slash - Blast (Sloth), Triple Slash - Blast (Lust), Tanglecleaver and the Flurry (Wrath),
+            // "I'm Burning Up." (Sloth, the defence)
+            {"double_slash", "triple_slash", "tanglecleaver", "flurry", "burning_up"},
+            // the Ring Fauvist Docent's: Vehement Overpainting (Gloom), Expression of Primary Colors (Envy), Déchaînement Brutal and
+            // Burst Forth (Lust), Trimming the Medium (Lust, the defence)
+            {"overpainting", "primary_colors", "dechainement", "burst_forth", "trimming"}};
     static final int[][] SIN_W = {{0xFFE0322A, 0xFF9A4AD8, 0xFF2AA6C8, 0xFF2AA6C8, 0xFFF08A24},
-            {0xFFE0322A, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8}};
-    static final int[][] COINS_W = {{2, 3, 2, 2, 2}, {3, 2, 3, 2, 1}};
-    static final String[][] RANK_W = {{"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "III", "DEF"}};
+            {0xFFE0322A, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8},
+            {0xFFE8B830, 0xFFF08A24, 0xFFE0322A, 0xFFE0322A, 0xFFE8B830},
+            {0xFF2AA6C8, 0xFF9A4AD8, 0xFFF08A24, 0xFFF08A24, 0xFFF08A24}};
+    static final int[][] COINS_W = {{2, 3, 2, 2, 2}, {3, 2, 3, 2, 1}, {2, 3, 3, 5, 1}, {1, 2, 4, 4, 2}};
+    static final String[][] RANK_W = {{"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "III", "DEF"},
+            {"I", "II", "III", "III", "DEF"}};
     static final ResourceLocation[][] GLYPH_W = {
             {tex("skill_beheading"), tex("skill_procession"), tex("skill_requiem"), tex("skill_lament"), tex("skill_dullahan")},
-            {tex("skill_kicking"), tex("skill_watch_back"), tex("skill_coupons"), tex("skill_extermination"), tex("skill_payback")}};
-    static final ResourceLocation ICON_TATTOO = tex("icon_tattoo");
+            {tex("skill_kicking"), tex("skill_watch_back"), tex("skill_coupons"), tex("skill_extermination"), tex("skill_payback")},
+            {tex("skill_double_slash"), tex("skill_triple_slash"), tex("skill_tanglecleaver"), tex("skill_flurry"), tex("skill_burning_up")},
+            {tex("skill_overpainting"), tex("skill_primary_colors"), tex("skill_dechainement"), tex("skill_burst_forth"), tex("skill_trimming")}};
+    static final ResourceLocation ICON_TATTOO = tex("icon_tattoo"), ICON_ROUND = tex("icon_round");
 
     /** The selected world's (the Wild Hunt's for the ones the Mirror can't reach). */
     int w() {
@@ -81,8 +92,10 @@ public class MirrorScreen extends Screen {
         return GLYPH_W[w()];
     }
 
-    /** A skill chained until tier III: the Wild Hunt's Requiem and Lament, the Big Brother's HAIR COUPONS and EXTERMINATION. */
+    /** A skill chained until tier III: the Wild Hunt's Requiem and Lament, the Big Brother's HAIR COUPONS and EXTERMINATION (the
+     *  Docent's Déchaînement Brutal is hers from the start: only Burst Forth waits). */
     boolean tierLocked(int i) {
+        if (w() == Identity.RING) return tier() < 3 && i == 3;
         return tier() < 3 && i >= 2 && i <= 3;
     }
 
@@ -510,6 +523,21 @@ public class MirrorScreen extends Screen {
         }
         // Coffin, ten marks (the Big Brother: Vengeance Tattoo, a mark for every three)
         float cx = Math.max(vx + 10, x + 112);
+        if (w() == Identity.THUMB) {
+            // the Capo: the cylinder's twelve Tigermark Rounds (the Savage ones after, in red)
+            labelTab(g, Component.translatable("gui.projectminecraft.kit.rounds").getString(), cx, y, e);
+            int rounds = ThumbKitClient.rounds(p), savage = ThumbKitClient.savage(p);
+            for (int i = 0; i < 12; i++) blit(g, ICON_ROUND, cx + i * 6, y + 15, 6, 10, alpha(i < rounds ? 0xFFE0AE3E : 0xFF3A2A1A, e), false);
+            for (int i = 0; i < savage; i++) blit(g, ICON_ROUND, cx + 75 + i * 6, y + 15, 6, 10, alpha(0xFFE04020, e), false);
+            return;
+        }
+        if (w() == Identity.RING) {
+            // the Docent: The Ring's coils on you (Couleurs Sauvages reads paint, not a gauge)
+            labelTab(g, Component.translatable("gui.projectminecraft.kit.coils").getString(), cx, y, e);
+            int coils = com.slop.projectminecraft.client.ring.RingRenderers.coils(p);
+            for (int i = 0; i < 3; i++) blit(g, ICON_ROUND, cx + i * 8, y + 15, 6, 10, alpha(i < coils ? 0xFFDCE0E8 : 0xFF2A2C34, e), false);
+            return;
+        }
         if (w() == Identity.MIDDLE) {
             labelTab(g, Component.translatable("gui.projectminecraft.kit.tattoo").getString(), cx, y, e);
             int marks = MiddleKitClient.tattoo(p.getId()) / 3;
@@ -603,7 +631,8 @@ public class MirrorScreen extends Screen {
         g.fill((int) bx, (int) (by + bh), (int) (bx + cw - 22), (int) (by + bh) + 1, alpha(GOLD, 0.6f * e));
         hatch(g, rx + cw - 64, by + 3, 54, 5, alpha(HATCH, 0.35f * e));
         glow(g, rx + 16, by + bh / 2, 28, alpha(RED_HI, 0.3f * e));
-        blit(g, EMBLEM, rx, by + bh / 2 - 16, 32, 32, alpha(0xFFFFFFFF, e), false);
+        int who = known() ? sel : 0;
+        blit(g, who == Identity.RING ? EMBLEM_RING : who == Identity.THUMB ? EMBLEM_THUMB : who == Identity.MIDDLE ? EMBLEM_MIDDLE : EMBLEM, rx, by + bh / 2 - 16, 32, 32, alpha(0xFFFFFFFF, e), false);
         String name = tr(Identity.IDS[known() ? sel : 0]).getString();
         int shown = Math.round(name.length() * span(t, 0.16f, 0.35f));
         Component full = osBig(name);
@@ -758,6 +787,8 @@ public class MirrorScreen extends Screen {
     int cooldown(int i) {
         try {
             if (w() == Identity.MIDDLE) return new int[]{0, 8, 20, 30, 7}[i];
+            if (w() == Identity.THUMB) return new int[]{0, 5, 12, 20, 7}[i];
+            if (w() == Identity.RING) return new int[]{0, 5, 12, 30, 7}[i];
             return switch (i) {
                 case 1 -> Config.ID_PROCESSION_CD.get();
                 case 2 -> Config.ID_REQUIEM_CD.get();

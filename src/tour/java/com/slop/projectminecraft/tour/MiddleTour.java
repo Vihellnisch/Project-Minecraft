@@ -530,7 +530,7 @@ public final class MiddleTour {
     }
 
     /** ricardo_moves: each move at a punching bag (a still iron golem), filmed from the side. {name, start tick, length}. */
-    static final Object[][] MOVES = {{"combo", 20, 30}, {"kick", 60, 32}, {"back", 100, 48}, {"grab", 160, 42}, {"upper", 212, 24}, {"payback", 245, 40},
+    static final Object[][] MOVES = {{"combo", 20, 30}, {"kick", 60, 32}, {"back", 100, 48}, {"promised", 160, 42}, {"tests", 212, 24}, {"payback", 245, 40},
             {"test", 295, 115}, {"assemble", 420, 32}, {"coupons", 460, 80}, {"exterm", 548, 108}};
     private static net.minecraft.world.entity.animal.IronGolem bag;
 
@@ -845,7 +845,7 @@ public final class MiddleTour {
                     + ", chains counted " + Middle.counted(p) + " (4 alone)");
             com.slop.projectminecraft.identity.Identity.transform(p, com.slop.projectminecraft.identity.Identity.MIDDLE);
             log("id: worn " + com.slop.projectminecraft.identity.Identity.active(p) + ", in hand " + p.getMainHandItem().getItem() + ", book kept " + p.getInventory().getItem(7).getItem()
-                    + ", bread stashed " + (p.getInventory().countItem(net.minecraft.world.item.Items.BREAD) == 0) + ", chains counted " + Middle.counted(p) + ", armor " + p.getArmorValue()
+                    + ", bread kept " + (p.getInventory().countItem(net.minecraft.world.item.Items.BREAD) == 5) + ", chains counted " + Middle.counted(p) + ", armor " + p.getArmorValue()
                     + " | " + com.slop.projectminecraft.identity.MiddleKit.debug(p) + " (tattoo 9: one a tattoo)");
             com.slop.projectminecraft.identity.MiddleKit.tourSetup(p, 3, 5, 0);
             bag = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(p.level());

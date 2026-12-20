@@ -48,15 +48,17 @@ public final class Identity {
             () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
 
     /** The Identities there are (bit numbers). Wild Hunt Heathcliff first, then the Middle's Big Brother (1.5). */
-    public static final int WILD_HUNT = 0, MIDDLE = 1, COUNT = 2;
-    public static final String[] IDS = {"wild_hunt", "middle"};
+    public static final int WILD_HUNT = 0, MIDDLE = 1, THUMB = 2, RING = 3, COUNT = 4;
+    public static final String[] IDS = {"wild_hunt", "middle", "thumb", "ring"};
     /** What an ID is made of: its card, its Thread (extract and uptie), its bound weapon. */
     public record Kind(Supplier<? extends Item> card, Supplier<? extends Item> thread, Supplier<? extends Item> weapon) {}
     private static Kind[] kinds;
 
     public static Kind kind(int id) {
         if (kinds == null) kinds = new Kind[]{new Kind(ModItems.WILD_HUNT_CARD, ModItems.WILD_HUNT_THREAD, ModItems.WILD_HUNT_GREATSWORD),
-                new Kind(ModItems.MIDDLE_CARD, ModItems.MIDDLE_THREAD, ModItems.MIDDLE_KNUCKLES)};
+                new Kind(ModItems.MIDDLE_CARD, ModItems.MIDDLE_THREAD, ModItems.MIDDLE_KNUCKLES),
+                new Kind(ModItems.THUMB_CARD, ModItems.THUMB_THREAD, ModItems.TIANTUI_BLADE),
+                new Kind(com.slop.projectminecraft.ring.Ring.RING_CARD, com.slop.projectminecraft.ring.Ring.RING_THREAD, com.slop.projectminecraft.ring.Ring.RUFO_CLAW)};
         return kinds[id];
     }
     /** Changing who you are: how often (ticks). */
@@ -147,6 +149,29 @@ public final class Identity {
         setFlag(p, "vision");
     }
 
+    /** Who else beat a boss alongside {@code winner}: a tenth or more of the players' damage, alive and near. They get its vision and card too. */
+    public static java.util.List<ServerPlayer> helpers(ServerLevel sl, java.util.Map<java.util.UUID, Float> dealt, @org.jetbrains.annotations.Nullable ServerPlayer winner,
+                                                         net.minecraft.world.entity.Entity boss) {
+        java.util.List<ServerPlayer> out = new java.util.ArrayList<>();
+        float total = 0;
+        for (var en : dealt.entrySet()) if (sl.getServer().getPlayerList().getPlayer(en.getKey()) != null) total += en.getValue();
+        if (total <= 0) return out;
+        for (var en : dealt.entrySet()) {
+            ServerPlayer p = sl.getServer().getPlayerList().getPlayer(en.getKey());
+            if (p == null || p == winner || !p.isAlive() || p.isSpectator() || p.level() != sl || p.distanceToSqr(boss) > 64 * 64) continue;
+            if (en.getValue() >= total * 0.1f) out.add(p);
+        }
+        return out;
+    }
+
+    /** The Mirror shows them {@code id}'s world, the first time only (beating its boss again doesn't replay it). */
+    public static boolean firstVision(ServerPlayer p, int id) {
+        if (sawVision(p, id)) return false;
+        markVision(p, id);
+        Network.sendTo(p, id == WILD_HUNT ? MirrorPayload.showVision() : MirrorPayload.showVision(id));
+        return true;
+    }
+
     public static void markVision(ServerPlayer p, int id) {
         if (id == WILD_HUNT) markVision(p);
         else set(p, "visions", data(p).getInt("visions") | (1 << id));
@@ -175,6 +200,8 @@ public final class Identity {
             sync(sp);
             WildHuntKit.sync(sp);
             MiddleKit.sync(sp);
+            ThumbKit.sync(sp);
+            RingKit.sync(sp);
         }
     }
 
@@ -184,6 +211,8 @@ public final class Identity {
             sync(sp);
             WildHuntKit.sync(sp);
             MiddleKit.sync(sp);
+            ThumbKit.sync(sp);
+            RingKit.sync(sp);
         }
     }
 
@@ -192,6 +221,8 @@ public final class Identity {
         if (event.getEntity() instanceof ServerPlayer sp) {
             WildHuntKit.reset(sp);
             MiddleKit.reset(sp);
+            ThumbKit.reset(sp);
+            RingKit.reset(sp);
             sync(sp);
         }
     }
@@ -203,6 +234,8 @@ public final class Identity {
             Network.sendTo(viewer, new com.slop.projectminecraft.network.KitPayload(seen.getId(), (byte) 0, WildHuntKit.coffin(seen), WildHuntKit.tier(seen),
                     0, 0, 0, 0, 0, 0, false));
             Network.sendTo(viewer, MiddleKit.lookOf(seen));
+            Network.sendTo(viewer, ThumbKit.lookOf(seen));
+            Network.sendTo(viewer, RingKit.lookOf(seen));
         }
     }
 
@@ -280,6 +313,8 @@ public final class Identity {
         takeWeapon(p);
         WildHuntKit.reset(p);
         MiddleKit.reset(p);
+        ThumbKit.reset(p);
+        RingKit.reset(p);
         // becoming the ID: your own things put away (the PDA stays on you, and the Middle's Big Brother keeps his Book); yourself
         // again: they're back
         if (now < 0 && id >= 0) stash(p, id);
@@ -296,10 +331,14 @@ public final class Identity {
         save(p, t);
         if (id >= 0) giveWeapon(p, kind(id).weapon().get());
         if (id == MIDDLE) MiddleKit.begin(p);
+        if (id == THUMB) ThumbKit.begin(p);
+        if (id == RING) RingKit.sync(p);
         com.slop.projectminecraft.middle.Middle.refresh(p);       // the chain's last stages count (or don't) now
         com.slop.projectminecraft.middle.Middle.sync(p);
         WildHuntKit.sync(p);
         MiddleKit.sync(p);
+        ThumbKit.sync(p);
+        RingKit.sync(p);
         // the glass shattering as the Identity overrides them, and the headache after
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.blockPosition(), com.slop.projectminecraft.registry.ModSounds.ID_SHATTER.get(), SoundSource.PLAYERS, 1.4f, 1.0f);
@@ -316,22 +355,38 @@ public final class Identity {
     static void giveWeapon(ServerPlayer p, Item weapon) {
         Inventory inv = p.getInventory();
         ItemStack w = new ItemStack(weapon);
-        // into their hand: what was there moves to a free slot (the pack first), or drops if they're full
+        // into their hand: what was there moves to a free slot (the pack first); if there is none, the weapon takes a kept slot
         int slot = inv.selected;
-        ItemStack held = inv.getItem(slot).copy();
-        inv.setItem(slot, w);
+        ItemStack held = kept(inv.getItem(slot)) ? ItemStack.EMPTY : inv.getItem(slot).copy();
         if (!held.isEmpty()) {
             int free = -1;
             for (int i = 9; free < 0 && i < 36; i++) if (inv.getItem(i).isEmpty()) free = i;
             for (int i = 0; free < 0 && i < 9; i++) if (inv.getItem(i).isEmpty()) free = i;
             if (free >= 0) inv.setItem(free, held);
-            else p.drop(held, false);
+            else {
+                // full: the weapon takes one of your kept slots (the hotbar's first), and what's in your hand stays there
+                for (int i = 0; i < 36; i++)
+                    if (kept(inv.items.get(i))) {
+                        inv.items.set(i, w);
+                        return;
+                    }
+                p.drop(held, false);    // (not one kept slot either: a whole inventory of food)
+            }
         }
+        inv.setItem(slot, w);
     }
 
     static final net.minecraft.resources.ResourceLocation HIDE = ProjectMinecraft.id("identity_hide");
-    /** An Identity's natural armour (your own is put away while you wear it): about an iron suit's, a little toughness. */
-    public static final double HIDE_ARMOR = 12, HIDE_TOUGHNESS = 3;
+    /** An Identity's natural armour (your own is put away while you wear it): a full diamond suit's, Protection II on every piece. */
+    public static final double HIDE_ARMOR = 20, HIDE_TOUGHNESS = 8;
+    /** (Protection II x4 = 8 points; vanilla takes 4% a point off whatever doesn't bypass enchantments.) */
+    public static final int HIDE_PROTECTION = 8;
+
+    @SubscribeEvent
+    public static void onIncoming(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && active(p) >= 0 && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_ENCHANTMENTS))
+            e.setAmount(e.getAmount() * (1 - HIDE_PROTECTION / 25f));
+    }
 
     /** The ID's armour on them while they wear it, off when they don't. */
     static void hide(ServerPlayer p, boolean on) {
@@ -363,6 +418,10 @@ public final class Identity {
     public static void onToss(ItemTossEvent event) {
         // bound: it can't be thrown away (it goes back in the pack)
         ItemStack s = event.getEntity().getItem();
+        if (kept(s)) {
+            event.setCanceled(true);
+            return;
+        }
         if (!bound(s)) return;
         event.setCanceled(true);
         if (active(event.getPlayer()) >= 0) event.getPlayer().getInventory().add(s.copy());
@@ -371,7 +430,7 @@ public final class Identity {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         // never on the ground, whatever put it there
-        if (event.getEntity() instanceof ItemEntity it && bound(it.getItem())) event.setCanceled(true);
+        if (event.getEntity() instanceof ItemEntity it && (bound(it.getItem()) || kept(it.getItem()))) event.setCanceled(true);
     }
 
     /**
@@ -407,6 +466,8 @@ public final class Identity {
         takeWeapon(p);
         WildHuntKit.reset(p);
         MiddleKit.reset(p);
+        ThumbKit.reset(p);
+        RingKit.reset(p);
         unstash(p);
         CompoundTag t = data(p).copy();
         t.putInt("active", -1);
@@ -417,6 +478,8 @@ public final class Identity {
         com.slop.projectminecraft.middle.Middle.sync(p);
         WildHuntKit.sync(p);
         MiddleKit.sync(p);
+        ThumbKit.sync(p);
+        RingKit.sync(p);
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.blockPosition(), com.slop.projectminecraft.registry.ModSounds.ID_SHATTER.get(), SoundSource.PLAYERS, 1.6f, 1.0f);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.1, p.getZ(), 50, 0.5, 0.8, 0.5, 0.25);
@@ -428,30 +491,140 @@ public final class Identity {
     static void stash(ServerPlayer p, int id) {
         Inventory inv = p.getInventory();
         ItemStack pda = ItemStack.EMPTY, book = ItemStack.EMPTY;
+        int pdaFrom = -1, bookFrom = -1;        // (where they were: a main slot, or 150 for the offhand)
         if (id == MIDDLE)
             for (var list : java.util.List.of(inv.items, inv.offhand))
                 for (int i = 0; i < list.size() && book.isEmpty(); i++)
                     if (list.get(i).is(ModItems.BOOK_OF_VENGEANCE.get())) {
                         book = list.get(i).copy();
                         list.set(i, ItemStack.EMPTY);
+                        bookFrom = list == inv.items ? i : 150 + i;
                     }
+        if (id == THUMB) {
+            int best = -1, bi = -1;
+            net.minecraft.core.NonNullList<ItemStack> bl = inv.items;
+            for (var list : java.util.List.of(inv.items, inv.offhand))
+                for (int i = 0; i < list.size(); i++)
+                    if (list.get(i).getItem() instanceof com.slop.projectminecraft.thumb.ThumbBadge b && b.rank > best) {
+                        best = b.rank;
+                        bi = i;
+                        bl = list;
+                    }
+            if (bi >= 0) {
+                book = bl.get(bi).copy();
+                bl.set(bi, ItemStack.EMPTY);
+                bookFrom = bl == inv.items ? bi : 150 + bi;
+            }
+        }
+        if (id == RING)     // (The Ring stays on you: the Students still know you)
+            for (var list : java.util.List.of(inv.items, inv.offhand))
+                for (int i = 0; i < list.size() && book.isEmpty(); i++)
+                    if (list.get(i).is(com.slop.projectminecraft.ring.Ring.THE_RING.get())) {
+                        book = list.get(i).copy();
+                        list.set(i, ItemStack.EMPTY);
+                        bookFrom = list == inv.items ? i : 150 + i;
+                    }
+        // food and healing kept on you, each where it was (golden apples, potions, bread...)
+        java.util.Map<Integer, ItemStack> food = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < inv.items.size(); i++)
+            if (healing(inv.items.get(i))) {
+                food.put(i, inv.items.get(i).copy());
+                inv.items.set(i, ItemStack.EMPTY);
+            }
+        ItemStack offFood = healing(inv.offhand.get(0)) ? inv.offhand.get(0).copy() : ItemStack.EMPTY;
+        if (!offFood.isEmpty()) inv.offhand.set(0, ItemStack.EMPTY);
         // (the main slots and the offhand only: never the armor slots, which other mods may redirect)
         for (var list : java.util.List.of(inv.items, inv.offhand)) {
             for (int i = 0; i < list.size() && pda.isEmpty(); i++)
                 if (list.get(i).is(ModItems.LCB_PDA.get())) {
                     pda = list.get(i).copy();
                     list.set(i, ItemStack.EMPTY);
+                    pdaFrom = list == inv.items ? i : 150 + i;
                 }
         }
         net.minecraft.nbt.ListTag list = inv.save(new net.minecraft.nbt.ListTag());
+        // every main slot something of yours was in is kept for it (the food's stay with the food)
+        long keep = 0;
+        for (net.minecraft.nbt.Tag tag : list) {
+            int slot = ((CompoundTag) tag).getByte("Slot") & 255;
+            if (slot < 36) keep |= 1L << slot;
+        }
+        if (pdaFrom >= 0 && pdaFrom < 36) keep |= 1L << pdaFrom;
+        if (bookFrom >= 0 && bookFrom < 36) keep |= 1L << bookFrom;
         CompoundTag t = data(p).copy();
         t.put("stash", list);
+        t.putLong("keptSlots", keep);
+        t.putInt("pdaFrom", pdaFrom);
+        t.putInt("bookFrom", bookFrom);
         t.put("stashExtra", ExtraArmorCompat.takeOff(p));     // Extra Armor Slots' columns too, if it's there
         save(p, t);
         inv.clearContent();
-        if (!pda.isEmpty()) inv.setItem(8, pda);
-        if (!book.isEmpty()) inv.setItem(7, book);
+        // the food first, each in its own slot; then the PDA to the last hotbar slot and the Book beside it (or, if food's
+        // there, back in their own slots: nothing is pushed out, so nothing drops however full you are)
+        inv.offhand.set(0, offFood);
+        for (var f : food.entrySet()) inv.items.set(f.getKey(), f.getValue());
+        if (!pda.isEmpty() && !putAt(inv, 8, pda) && !putAt(inv, pdaFrom, pda) && !inv.add(pda)) p.drop(pda, false);
+        if (!book.isEmpty() && !putAt(inv, 7, book) && !putAt(inv, bookFrom, book) && !inv.add(book)) p.drop(book, false);
+        keepSlots(p, keep);
         p.inventoryMenu.broadcastChanges();
+    }
+
+    static boolean kept(ItemStack s) {
+        return s.is(ModItems.KEPT_SLOT.get());
+    }
+
+    /** The Big Brother's Book, a Thumb badge, The Ring: what stash keeps on you for the ID. */
+    static boolean ownBook(ItemStack s) {
+        return s.is(ModItems.BOOK_OF_VENGEANCE.get()) || s.getItem() instanceof com.slop.projectminecraft.thumb.ThumbBadge
+                || s.is(com.slop.projectminecraft.ring.Ring.THE_RING.get());
+    }
+
+    /**
+     * Your kept slots ({@code keep}: a bit for each main slot) each hold a KeptSlot while you're an ID, so nothing you pick up
+     * or move lands in them; one anywhere else is taken away, and anything that got into one anyway (an inventory sorter, the
+     * creative screen) is moved out to a free slot. What the ID itself put there (its weapon, the PDA, the Book) may stay.
+     */
+    static void keepSlots(ServerPlayer p, long keep) {
+        Inventory inv = p.getInventory();
+        var menu = p.containerMenu;
+        if (kept(menu.getCarried())) menu.setCarried(ItemStack.EMPTY);
+        for (net.minecraft.world.inventory.Slot slot : menu.slots)
+            if (slot.container != inv && kept(slot.getItem())) slot.set(ItemStack.EMPTY);
+        // (the armor and offhand lists themselves: never read through getItem, which other mods may redirect)
+        for (var l : java.util.List.of(inv.armor, inv.offhand))
+            for (int i = 0; i < l.size(); i++) if (kept(l.get(i))) l.set(i, ItemStack.EMPTY);
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        for (int i = 0; i < inv.items.size(); i++) {
+            ItemStack s = inv.items.get(i);
+            if (i >= 36 || (keep >> i & 1) == 0) {
+                if (kept(s)) inv.items.set(i, ItemStack.EMPTY);
+            } else if (s.isEmpty()) inv.items.set(i, new ItemStack(ModItems.KEPT_SLOT.get()));
+            else if (!kept(s) && !bound(s) && !s.is(ModItems.LCB_PDA.get()) && !ownBook(s)) {
+                out.add(s);
+                inv.items.set(i, new ItemStack(ModItems.KEPT_SLOT.get()));
+            }
+        }
+        for (ItemStack s : out) if (!inv.add(s)) p.drop(s, false);
+    }
+
+    @SubscribeEvent
+    public static void onKeepSlots(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        long keep = data(p).getLong("keptSlots");
+        if (keep != 0 || p.tickCount % 20 == 0) keepSlots(p, keep);
+    }
+
+    /** Nor swapped into your offhand (F). */
+    @SubscribeEvent
+    public static void onSwapHands(net.neoforged.neoforge.event.entity.living.LivingSwapItemsEvent.Hands event) {
+        if (kept(event.getItemSwappedToMainHand()) || kept(event.getItemSwappedToOffHand())) event.setCanceled(true);
+    }
+
+    /** What an ID lets you keep: anything you eat, and potions you drink or throw. (They come back with the rest: unstash keeps
+     *  whatever you carry as the ID.) */
+    static boolean healing(ItemStack s) {
+        return !s.isEmpty() && (s.has(net.minecraft.core.component.DataComponents.FOOD) || s.is(net.minecraft.world.item.Items.POTION)
+                || s.is(net.minecraft.world.item.Items.SPLASH_POTION) || s.is(net.minecraft.world.item.Items.LINGERING_POTION));
     }
 
     /** Your own things back (whatever you picked up as the ID kept too, the PDA with it; dropped if there's no room). */
@@ -459,21 +632,46 @@ public final class Identity {
         CompoundTag t = data(p);
         if (!t.contains("stash")) return;
         Inventory inv = p.getInventory();
-        // what they picked up as the ID, read through the inventory's own save: asking each slot (getItem) from here would
+        // what they carry as the ID, read through the inventory's own save: asking each slot (getItem) from here would
         // let mods that redirect armor reads (Extra Armor Slots shows other mods its extra column while the normal slot is
         // empty, as it is in an ID) hand us their armor too, and give it back as a copy while it stays worn
-        java.util.List<ItemStack> kept = new java.util.ArrayList<>();
-        for (net.minecraft.nbt.Tag tag : inv.save(new net.minecraft.nbt.ListTag()))
-            ItemStack.parse(p.registryAccess(), tag).filter(s -> !s.isEmpty() && !bound(s)).ifPresent(kept::add);
+        net.minecraft.nbt.ListTag carried = inv.save(new net.minecraft.nbt.ListTag());
         inv.clearContent();
         inv.load(t.getList("stash", net.minecraft.nbt.Tag.TAG_COMPOUND));
-        for (ItemStack s : kept) if (!inv.add(s)) p.drop(s, false);
+        // your own things are back in their slots; what you picked up stays in the slot it's in (the kept ones were never
+        // free for it), the PDA and the Book go back where they were, and anything with nowhere of its own finds room
+        int pdaFrom = t.contains("pdaFrom") ? t.getInt("pdaFrom") : -1, bookFrom = t.contains("bookFrom") ? t.getInt("bookFrom") : -1;
+        java.util.List<ItemStack> loose = new java.util.ArrayList<>();
+        for (net.minecraft.nbt.Tag tag : carried) {
+            int slot = ((CompoundTag) tag).getByte("Slot") & 255;
+            ItemStack s = ItemStack.parse(p.registryAccess(), tag).orElse(ItemStack.EMPTY);
+            if (s.isEmpty() || bound(s) || kept(s)) continue;
+            int home = s.is(ModItems.LCB_PDA.get()) ? pdaFrom : ownBook(s) ? bookFrom : -1;
+            if (home >= 0 && putAt(inv, home, s)) {
+                if (home == pdaFrom) pdaFrom = -1;
+                else bookFrom = -1;
+            } else if (!putAt(inv, slot, s)) loose.add(s);
+        }
+        for (ItemStack s : loose) if (!inv.add(s)) p.drop(s, false);
         ExtraArmorCompat.putBack(p, t.getList("stashExtra", net.minecraft.nbt.Tag.TAG_COMPOUND));
         CompoundTag c = t.copy();
         c.remove("stash");
         c.remove("stashExtra");
+        c.remove("keptSlots");
+        c.remove("pdaFrom");
+        c.remove("bookFrom");
         save(p, c);
         p.inventoryMenu.broadcastChanges();
+    }
+
+    /** {@code s} into slot {@code slot} as Inventory.save numbers them (main 0-35, armor 100+, offhand 150), if it's empty. */
+    static boolean putAt(Inventory inv, int slot, ItemStack s) {
+        if (slot < 0) return false;
+        net.minecraft.core.NonNullList<ItemStack> l = slot < 36 ? inv.items : slot >= 150 ? inv.offhand : slot >= 100 ? inv.armor : null;
+        int i = slot < 36 ? slot : slot >= 150 ? slot - 150 : slot - 100;
+        if (l == null || i >= l.size() || !l.get(i).isEmpty()) return false;
+        l.set(i, s);
+        return true;
     }
 
     /** Nor hung in an item frame, or handed to an allay. */
@@ -502,6 +700,8 @@ public final class Identity {
         // (their own 2x2 crafting grid counts too)
         for (net.minecraft.world.inventory.Slot slot : p.containerMenu.slots)
             if (slot.container != inv && bound(slot.getItem())) slot.set(ItemStack.EMPTY);
+        // every ID: a slow mend, half a heart every 3 s
+        if (a >= 0 && p.isAlive() && p.tickCount % 60 == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);
         if (a < 0 && has) takeWeapon(p);
         else if (a >= 0 && a < COUNT && !has) giveWeapon(p, kind(a).weapon().get());
     }
@@ -609,6 +809,8 @@ public final class Identity {
                 Component.translatable("message.projectminecraft.faust." + (id == WILD_HUNT ? "" : IDS[id] + "_") + "uptie" + (tier + 1)).withStyle(ChatFormatting.GRAY)), false);
         WildHuntKit.sync(p);
         MiddleKit.sync(p);
+        ThumbKit.sync(p);
+        RingKit.sync(p);
         sync(p);
         sendTerminal(p, false);
     }
@@ -622,14 +824,20 @@ public final class Identity {
             case A_PATCH -> setPatch(p, a, b);
             case A_SKILL -> {
                 if (active(p) == MIDDLE) MiddleKit.swing(p);
+                else if (active(p) == THUMB) ThumbKit.swing(p);
+                else if (active(p) == RING) RingKit.swing(p);
                 else WildHuntKit.swing(p);
             }
             case A_MOUNT -> {
                 if (active(p) == MIDDLE) MiddleKit.guard(p);
+                else if (active(p) == THUMB) ThumbKit.guard(p);
+                else if (active(p) == RING) RingKit.guard(p);
                 else WildHuntKit.mount(p);
             }
             case A_USE -> {
                 if (active(p) == MIDDLE) MiddleKit.use(p, a == 1);
+                else if (active(p) == THUMB) ThumbKit.use(p, a == 1);
+                else if (active(p) == RING) RingKit.use(p, a == 1);
                 else WildHuntKit.useSword(p, a == 1);
             }
             case A_UPTIE -> uptie(p, a);

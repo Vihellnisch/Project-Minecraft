@@ -24,13 +24,14 @@ public final class RicardoAnim {
     /** The player's own moves (the Middle Big Brother Identity), beside Ricardo's poses: a right jab, a left jab. */
     public static final int P_JAB1 = 20, P_JAB2 = 21, P_KICK = 22, P_BACK = 23, P_EXTERM = 24, P_COUPONS = 25;
     public static final int RAX = 0, RAY = 1, RAZ = 2, LAX = 3, LAY = 4, LAZ = 5, RLX = 6, RLZ = 7, LLX = 8, LLZ = 9, HX = 10, HZ = 11, LEAN = 12,
-            TWIST = 13, YAW = 14, PITCH = 15, RY = 16, RZ = 17, N = 18;
-    static final String[] NAMES = {"rax", "ray", "raz", "lax", "lay", "laz", "rlx", "rlz", "llx", "llz", "hx", "hz", "lean", "twist", "yaw", "pitch", "ry", "rz"};
+            TWIST = 13, YAW = 14, PITCH = 15, RY = 16, RZ = 17, WR = 18, RK = 19, LK = 20, N = 21;
+    static final String[] NAMES = {"rax", "ray", "raz", "lax", "lay", "laz", "rlx", "rlz", "llx", "llz", "hx", "hz", "lean", "twist", "yaw", "pitch", "ry", "rz", "wr", "rk", "lk"};
     /** Ticks to blend a new move in from the last pose. */
     public static final float BLEND = 3.5f;
     /** His leg, hip to sole (blocks, at his size): how far a spread stance lowers him. */
     static final float LEG = 0.75f * Ricardo.SCALE;
 
+    /** (wr: a held weapon's turn in the fist, about x, for anyone who carries one: Lei Heng's dadao. Nothing else reads it.) */
     record Key(float t, float[] v) {}
 
     static final Map<Integer, Key[]> ANIMS = new HashMap<>();
@@ -41,11 +42,11 @@ public final class RicardoAnim {
     }
 
     /** Keys carry over: each one starts from the one before and changes what it names (nested arrays are spliced in). */
-    static final class Anim {
+    public static final class Anim {
         final List<Key> keys = new ArrayList<>();
         float[] cur = new float[N];
 
-        Anim k(float t, Object... kv) {
+        public Anim k(float t, Object... kv) {
             cur = cur.clone();
             set(kv);
             keys.add(new Key(t, cur));
@@ -62,18 +63,18 @@ public final class RicardoAnim {
             }
         }
 
-        void put(int anim) {
+        public void put(int anim) {
             ANIMS.put(anim, keys.toArray(new Key[0]));
         }
     }
 
-    static Object[] o(Object... kv) {
+    public static Object[] o(Object... kv) {
         return kv;
     }
 
     /** Everything back to standing straight. */
-    static final Object[] ZERO = o("rax", 0, "ray", 0, "raz", 0, "lax", 0, "lay", 0, "laz", 0, "rlx", 0, "rlz", 0, "llx", 0, "llz", 0, "hx", 0, "hz", 0,
-            "lean", 0, "twist", 0, "yaw", 0, "pitch", 0, "ry", 0, "rz", 0);
+    public static final Object[] ZERO = o("rax", 0, "ray", 0, "raz", 0, "lax", 0, "lay", 0, "laz", 0, "rlx", 0, "rlz", 0, "llx", 0, "llz", 0, "hx", 0, "hz", 0,
+            "lean", 0, "twist", 0, "yaw", 0, "pitch", 0, "ry", 0, "rz", 0, "wr", 0);
     /** His boxer's guard (skill sheets' first frames): fists up by his jaw, left foot forward, leaning in. */
     static final Object[] GUARD = o(ZERO, "rax", -1.05, "ray", -0.45, "raz", 0.05, "lax", -1.15, "lay", 0.4, "laz", -0.05, "rlx", 0.32, "llx", -0.38,
             "rlz", 0.06, "llz", -0.06, "lean", 0.18, "hx", 0.12);
@@ -223,11 +224,11 @@ public final class RicardoAnim {
         // yielding: staggered, down on one knee, head bowed; head up again, defiant; back on his feet by the time he walks off
         new Anim().k(0, ZERO)
                 .k(3, "lean", -0.22, "hx", -0.3, "rax", 0.2, "lax", 0.2)
-                .k(10, "ry", -0.06, "rlx", -1.45, "llx", 0.95, "lean", 0.35, "rax", -0.95, "ray", -0.2, "lax", 0.15, "laz", -0.15, "hx", 0.5)
+                .k(10, "rlx", -1.4, "rk", 1.45, "llx", 0.12, "lk", 1.5, "lean", 0.3, "rax", -0.95, "ray", -0.2, "lax", 0.15, "laz", -0.15, "hx", 0.5)
                 .k(38, "hx", 0.45)
                 .k(46, "hx", -0.15, "lean", 0.22)
                 .k(80, "hx", -0.2)
-                .k(86, "rlx", -0.6, "llx", 0.3, "lean", 0.15, "rax", -0.2, "ray", 0)
+                .k(86, "rlx", -0.7, "rk", 0.7, "llx", 0.1, "lk", 0.45, "lean", 0.15, "rax", -0.2, "ray", 0)
                 .k(91, ZERO)
                 .put(Ricardo.KNEEL);
         // the player's jabs (Kicking's first two beats): a quick right, a quick left, each landing at 3
@@ -357,8 +358,35 @@ public final class RicardoAnim {
     }
 
     public static float drop(float[] v, float leg) {
-        float r = (float) Math.sqrt(v[RLX] * v[RLX] + v[RLZ] * v[RLZ]), l = (float) Math.sqrt(v[LLX] * v[LLX] + v[LLZ] * v[LLZ]);
-        return leg * (1 - Mth.cos(Math.min(r, l)));
+        return leg * (1 - Math.max(reach(v[RLX], v[RLZ], v[RK]), reach(v[LLX], v[LLZ], v[LK])));
+    }
+
+    /** How far down a leg reaches (of its length): straight, its tilt; bent (rk/lk), the thigh's half and the shin's. */
+    static float reach(float x, float z, float knee) {
+        float r = (float) Math.sqrt(x * x + z * z);
+        if (knee == 0) return Mth.cos(r);
+        return 0.5f * Mth.cos(r) + 0.5f * Mth.cos(x + knee) * Mth.cos(z);
+    }
+
+    /** Bends a leg at the knee, if it has one (models built with legs as thigh + shin: the shin is its "knee" child). */
+    static void knee(net.minecraft.client.model.geom.ModelPart leg, float k) {
+        if (leg.hasChild("knee")) leg.getChild("knee").xRot = k;
+    }
+
+    /**
+     * For a model without knees (the player's): each bent leg straightened to point where its foot was (the thigh turned half the
+     * knee's bend), so a crouch reads as a crouch rather than the splits.
+     */
+    public static float[] foldKnees(PlayerModel<?> m, float[] v) {
+        if (!m.rightLeg.hasChild("knee") && v[RK] != 0) {
+            v[RLX] += v[RK] * 0.5f;
+            v[RK] = 0;
+        }
+        if (!m.leftLeg.hasChild("knee") && v[LK] != 0) {
+            v[LLX] += v[LK] * 0.5f;
+            v[LK] = 0;
+        }
+        return v;
     }
 
     /** His own walking pose, read off the model, in channels. */
@@ -412,6 +440,10 @@ public final class RicardoAnim {
         m.leftSleeve.copyFrom(m.leftArm);
         m.rightPants.copyFrom(m.rightLeg);
         m.leftPants.copyFrom(m.leftLeg);
+        knee(m.rightLeg, v[RK]);
+        knee(m.rightPants, v[RK]);
+        knee(m.leftLeg, v[LK]);
+        knee(m.leftPants, v[LK]);
     }
 
     static void shoulder(ModelPart arm, float sx, float px, float py, float pz, float sa, float ca, float sb, float cb, float a, float b) {

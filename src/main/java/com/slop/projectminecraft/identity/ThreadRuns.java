@@ -42,6 +42,14 @@ public final class ThreadRuns {
             List.of(EntityType.SPIDER, EntityType.SPIDER, EntityType.VINDICATOR));
     /** The World of the Middle's: Little Brothers, two, three, then four. */
     static List<List<EntityType<? extends Mob>>> waves(int id) {
+        if (id == Identity.THUMB) {
+            EntityType<? extends Mob> s = com.slop.projectminecraft.registry.ModEntities.THUMB_SOLDATO.get();
+            return List.of(List.of(s, s), List.of(s, s, s), List.of(s, s, s, s));
+        }
+        if (id == Identity.RING) {
+            EntityType<? extends Mob> s = com.slop.projectminecraft.ring.Ring.STUDENT.get();
+            return List.of(List.of(s, s), List.of(s, s, s), List.of(s, s, s));
+        }
         if (id != Identity.MIDDLE) return WAVES;
         EntityType<? extends Mob> s = com.slop.projectminecraft.registry.ModEntities.MIDDLE_SIBLING.get();
         return List.of(List.of(s, s), List.of(s, s, s), List.of(s, s, s, s));

@@ -106,7 +106,8 @@ def thorns(d, cx, cy, r, w, col, n, seed):
         d.polygon([(x - w * 0.7, y), (x + w * 0.7, y), (tx, ty)], fill=col)
 
 
-def emblem():
+def disc():
+    """The red round sinner-style badge every Identity's emblem sits on."""
     n = 128
     im = canvas(n)
     d = ImageDraw.Draw(im)
@@ -123,6 +124,11 @@ def emblem():
     im.alpha_composite(hi)
     d = ImageDraw.Draw(im)
     d.ellipse([10 * s, 10 * s, (n - 10) * s, (n - 10) * s], outline=BONE + (230,), width=int(2.2 * s))
+    return im, d, s, c, n
+
+
+def emblem():
+    im, d, s, c, n = disc()
     # a coffin, standing
     cw, ch, cy = 30 * s, 58 * s, c + 12 * s
     coffin = [(c - cw * 0.32, cy - ch / 2), (c + cw * 0.32, cy - ch / 2), (c + cw / 2, cy - ch * 0.22),
@@ -135,6 +141,52 @@ def emblem():
     # the crown of thorns over it
     thorns(d, c, cy - ch / 2 - 4 * s, 24 * s, 2.6 * s, BONE + (255,), 14, 3)
     return save(down(im, n), 'emblem')
+
+
+def emblem_middle():
+    """The Middle: a clenched fist raised, knuckles out, under a bar of tally marks (every debt counted)."""
+    im, d, s, c, n = disc()
+    ink, bone = (28, 10, 12, 255), BONE + (255,)
+    # the wrist and forearm up from the bottom
+    d.rounded_rectangle([c - 13 * s, c + 8 * s, c + 13 * s, c + 44 * s], radius=int(4 * s), fill=ink, outline=bone, width=int(2.4 * s))
+    # the fist: the back of the hand, four knuckles on top, the thumb wrapped across
+    d.rounded_rectangle([c - 22 * s, c - 18 * s, c + 22 * s, c + 14 * s], radius=int(7 * s), fill=ink, outline=bone, width=int(2.4 * s))
+    for i in range(4):
+        x = c - 22 * s + i * 11 * s
+        d.rounded_rectangle([x + 1 * s, c - 30 * s, x + 11 * s, c - 12 * s], radius=int(5 * s), fill=ink, outline=bone, width=int(2.2 * s))
+    d.rounded_rectangle([c - 24 * s, c - 6 * s, c + 8 * s, c + 4 * s], radius=int(5 * s), fill=ink, outline=bone, width=int(2.2 * s))
+    # the tally over it
+    for i in range(4):
+        x = c - 15 * s + i * 8 * s
+        d.line([(x, c - 46 * s), (x, c - 36 * s)], fill=bone, width=int(2.6 * s))
+    d.line([(c - 19 * s, c - 37 * s), (c + 13 * s, c - 45 * s)], fill=bone, width=int(2.6 * s))
+    return save(down(im, n), 'emblem_middle')
+
+
+def emblem_thumb():
+    """The Thumb: a thumb raised from a fist, a cartridge standing beside it, over a band of tiger stripes."""
+    im, d, s, c, n = disc()
+    ink, bone = (28, 10, 12, 255), BONE + (255,)
+    cx = c - 6 * s
+    # the thumb, up
+    tx = cx - 11 * s
+    d.rounded_rectangle([tx - 7 * s, c - 38 * s, tx + 7 * s, c - 4 * s], radius=int(7 * s), fill=ink, outline=bone, width=int(2.4 * s))
+    d.line([(tx - 4 * s, c - 29 * s), (tx + 4 * s, c - 29 * s)], fill=bone, width=int(1.8 * s))
+    # the fist under it, fingers curled (the four knuckle lines)
+    d.rounded_rectangle([cx - 18 * s, c - 10 * s, cx + 14 * s, c + 22 * s], radius=int(7 * s), fill=ink, outline=bone, width=int(2.4 * s))
+    for i in range(1, 4):
+        y = c - 10 * s + i * 8 * s
+        d.line([(cx - 2 * s, y), (cx + 14 * s, y)], fill=bone, width=int(1.8 * s))
+    # a round standing beside it
+    bx = c + 24 * s
+    d.rectangle([bx - 5 * s, c - 12 * s, bx + 5 * s, c + 20 * s], fill=GOLD + (255,), outline=ink, width=int(1.2 * s))
+    d.polygon([(bx - 5 * s, c - 12 * s), (bx, c - 26 * s), (bx + 5 * s, c - 12 * s)], fill=GOLD_HI + (255,))
+    d.rectangle([bx - 6.5 * s, c + 18 * s, bx + 6.5 * s, c + 22 * s], fill=GOLD_DK + (255,))
+    # tiger stripes along the bottom
+    for i in range(5):
+        x = c - 30 * s + i * 14 * s
+        d.polygon([(x, c + 30 * s), (x + 8 * s, c + 30 * s), (x + 3 * s, c + 42 * s - abs(i - 2) * 3 * s)], fill=bone)
+    return save(down(im, n), 'emblem_thumb')
 
 
 def lock():
@@ -286,6 +338,91 @@ def card_front_middle():
     d.text(((w * s - tw) / 2, 150.5 * s), t, font=f, fill=GOLD_HI + (255,))
     frame(d, w, h, s)
     return save(down(im, w, h), 'card_front_middle')
+
+
+def card_front_thumb():
+    """The Thumb East Capo IIII's Identity Card: rose-crimson with the coat's gold flower print, the Tiantui Star's Blade across
+    it (gold bands, the revolver cylinder, the exhaust pipes), the aviators and the fedora going up in flames over them."""
+    w, h = 128, 192
+    s = SS
+    im = canvas(w, h)
+    d = ImageDraw.Draw(im)
+    top, bot = (122, 18, 34), (38, 6, 12)
+    for y in range(h * s):
+        t = y / (h * s)
+        col = tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3))
+        d.line([(0, y), (w * s, y)], fill=col + (255,))
+    rnd = random.Random(41)
+    # the coat's print: small gold five-petal flowers scattered over the ground
+    for i in range(30):
+        x, y = rnd.random() * w * s, rnd.random() * h * s
+        r = (2.6 + rnd.random() * 2.2) * s
+        for k in range(5):
+            a = k / 5 * math.tau + rnd.random() * 0.3
+            px, py = x + math.cos(a) * r * 0.75, y + math.sin(a) * r * 0.75
+            d.ellipse([px - r * 0.5, py - r * 0.5, px + r * 0.5, py + r * 0.5], fill=(214, 160, 64, 70))
+        d.ellipse([x - r * 0.3, y - r * 0.3, x + r * 0.3, y + r * 0.3], fill=(250, 210, 120, 110))
+    # embers rising
+    for i in range(40):
+        x, y = rnd.random() * w * s, (60 + rnd.random() * 120) * s
+        q = (0.5 + rnd.random() * 1.1) * s
+        d.ellipse([x - q, y - q, x + q, y + q], fill=(255, 140 + rnd.randrange(80), 40, 120 + rnd.randrange(100)))
+    # the blade, corner to corner: hilt low left, the point up right
+    def along(u, v):
+        ax, ay, bx, by = 22, 140, 112, 66
+        L = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / L, (by - ay) / L
+        return ((ax + ux * u - uy * v) * s, (ay + uy * u + ux * v) * s)
+    # the grip and its ring pommel
+    d.line([along(-6, 0), along(18, 0)], fill=(70, 12, 22, 255), width=int(7 * s))
+    for u in range(-4, 18, 4):
+        d.line([along(u, -3.2), along(u + 2, 3.2)], fill=(150, 34, 50, 255), width=int(1.2 * s))
+    cx, cy = along(-10, 0)
+    d.ellipse([cx - 6 * s, cy - 6 * s, cx + 6 * s, cy + 6 * s], outline=GOLD + (255,), width=int(2.4 * s))
+    # the guard and the revolver cylinder
+    d.polygon([along(18, -9), along(24, -9), along(24, 9), along(18, 9)], fill=GOLD_DK + (255,))
+    d.polygon([along(24, -7), along(36, -7), along(36, 7), along(24, 7)], fill=(70, 64, 70, 255), outline=(30, 26, 30, 255))
+    for k in range(3):
+        px, py = along(27 + k * 3.5, -3 + k * 3)
+        d.ellipse([px - 1.6 * s, py - 1.6 * s, px + 1.6 * s, py + 1.6 * s], fill=(214, 160, 64, 255))
+    # the broad blade, the edge (+v) gold, the spine dark with its rungs, the exhaust pipes along the back
+    blade = [along(36, -6), along(118, -8.5), along(126, -2), along(118, 9.5), along(36, 7)]
+    d.polygon(blade, fill=(150, 26, 44, 255), outline=(40, 6, 12, 255))
+    d.polygon([along(36, 4.5), along(118, 7), along(124, 0), along(118, 9.5), along(36, 7)], fill=GOLD + (255,))
+    d.line([along(40, 5), along(118, 7.6)], fill=GOLD_HI + (255,), width=int(0.9 * s))
+    for u in range(42, 116, 12):
+        d.polygon([along(u, -6), along(u + 5, -6.3), along(u + 5, 4), along(u, 4)], fill=(196, 52, 70, 130))
+        d.line([along(u + 7, -6.4), along(u + 7, -2)], fill=GOLD + (255,), width=int(1.3 * s))
+    for u in (48, 70, 92):
+        p0, p1 = along(u, -11), along(u + 9, -11)
+        d.line([p0, p1], fill=(84, 76, 82, 255), width=int(3.2 * s))
+        d.ellipse([p1[0] - 1.8 * s, p1[1] - 1.8 * s, p1[0] + 1.8 * s, p1[1] + 1.8 * s], fill=(30, 24, 28, 255))
+        d.line([along(u + 2, -9), along(u + 2, -6)], fill=(84, 76, 82, 255), width=int(1.4 * s))
+    # the fedora up top, bursting into flame, the aviators under it
+    hx, hy = 64 * s, 38 * s
+    for i in range(16):
+        a = math.pi + i / 15 * math.pi
+        fx, fy = hx + math.cos(a) * 30 * s, hy - 8 * s + math.sin(a) * 18 * s
+        hgt = (10 + rnd.random() * 14) * s
+        d.polygon([(fx - 4 * s, fy + 4 * s), (fx + rnd.uniform(-3, 3) * s, fy - hgt), (fx + 4 * s, fy + 4 * s)], fill=(255, 120 + rnd.randrange(60), 30, 200))
+        d.polygon([(fx - 2 * s, fy + 3 * s), (fx, fy - hgt * 0.6), (fx + 2 * s, fy + 3 * s)], fill=(255, 230, 140, 220))
+    d.ellipse([hx - 34 * s, hy - 6 * s, hx + 34 * s, hy + 8 * s], fill=(110, 18, 30, 255), outline=(40, 6, 12, 255), width=int(1.4 * s))
+    d.rounded_rectangle([hx - 20 * s, hy - 24 * s, hx + 20 * s, hy + 2 * s], radius=8 * s, fill=(138, 24, 40, 255), outline=(40, 6, 12, 255), width=int(1.4 * s))
+    d.line([(hx - 6 * s, hy - 24 * s), (hx, hy - 17 * s), (hx + 6 * s, hy - 24 * s)], fill=(70, 10, 20, 255), width=int(2 * s))
+    d.rectangle([hx - 20 * s, hy - 6 * s, hx + 20 * s, hy - 1 * s], fill=(236, 214, 170, 255))
+    gy = hy + 18 * s
+    for gx in (hx - 15 * s, hx + 15 * s):
+        d.rounded_rectangle([gx - 12 * s, gy - 6 * s, gx + 12 * s, gy + 8 * s], radius=5 * s, fill=(24, 18, 22, 255), outline=GOLD + (255,), width=int(1.6 * s))
+        d.polygon([(gx - 9 * s, gy - 3 * s), (gx - 2 * s, gy - 3 * s), (gx - 7 * s, gy + 4 * s)], fill=(255, 210, 140, 110))
+    d.line([(hx - 3 * s, gy - 2 * s), (hx + 3 * s, gy - 2 * s)], fill=GOLD + (255,), width=int(1.8 * s))
+    # the name plate
+    d.rectangle([12 * s, 150 * s, 116 * s, 172 * s], fill=(14, 4, 8, 210))
+    f = ImageFont.truetype(FONT, int(15 * s))
+    t = 'THE THUMB'
+    tw = d.textlength(t, font=f)
+    d.text(((w * s - tw) / 2, 150.5 * s), t, font=f, fill=GOLD_HI + (255,))
+    frame(d, w, h, s)
+    return save(down(im, w, h), 'card_front_thumb')
 
 
 def card_back():
@@ -777,6 +914,219 @@ def middle_glyphs():
     return out
 
 
+def thumb_glyphs():
+    """The Thumb East Capo IIII's skills (MirrorScreen's third world): Double Slash - Blast, Triple Slash - Blast, Tanglecleaver,
+    Savage Tigerslayer's Perfected Flurry of Blades, "I'm Burning Up."; and a Tigermark Round for the Status box."""
+    def cut(d, S, x0, y0, x1, y1, w):
+        # a slash: a tapered sliver from (x0, y0) to (x1, y1), widest in the middle
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        nx, ny = -(y1 - y0), x1 - x0
+        L = math.hypot(nx, ny) or 1
+        nx, ny = nx / L * w, ny / L * w
+        d.polygon([(S * x0, S * y0), (S * (mx + nx), S * (my + ny)), (S * x1, S * y1), (S * (mx - nx * 0.4), S * (my - ny * 0.4))], fill=W)
+
+    def burst(d, S, cx, cy, r, n=8):
+        pts = []
+        for i in range(n * 2):
+            a = i / (n * 2) * math.tau
+            rr = r if i % 2 == 0 else r * 0.45
+            pts.append((S * (cx + math.cos(a) * rr), S * (cy + math.sin(a) * rr)))
+        d.polygon(pts, fill=W)
+
+    def double_slash(d, S):
+        cut(d, S, 0.1, 0.2, 0.78, 0.86, 0.09)
+        cut(d, S, 0.1, 0.62, 0.9, 0.38, 0.08)
+        burst(d, S, 0.76, 0.3, 0.17)
+
+    def triple_slash(d, S):
+        cut(d, S, 0.06, 0.3, 0.7, 0.92, 0.075)
+        cut(d, S, 0.06, 0.58, 0.94, 0.5, 0.07)
+        cut(d, S, 0.32, 0.06, 0.92, 0.82, 0.075)
+        burst(d, S, 0.8, 0.22, 0.15)
+
+    def tanglecleaver(d, S):
+        # the ring of Mang, and one cleave straight down through it
+        d.ellipse([S * 0.08, S * 0.5, S * 0.92, S * 0.92], outline=(255, 255, 255, 200), width=int(S * 0.05))
+        d.ellipse([S * 0.2, S * 0.6, S * 0.8, S * 0.84], outline=(255, 255, 255, 120), width=int(S * 0.03))
+        d.polygon([(S * 0.44, S * 0.02), (S * 0.6, S * 0.06), (S * 0.56, S * 0.8), (S * 0.5, S * 0.96), (S * 0.46, S * 0.8)], fill=W)
+        d.line([(S * 0.36, S * 0.16), (S * 0.68, S * 0.16)], fill=W, width=int(S * 0.06))
+
+    def flurry(d, S):
+        # cut after cut round a burning centre
+        for i in range(6):
+            a = i / 6 * math.tau + 0.3
+            r0, r1 = 0.18, 0.46
+            x0, y0 = 0.5 + math.cos(a) * r0, 0.52 + math.sin(a) * r0
+            x1, y1 = 0.5 + math.cos(a + 0.9) * r1, 0.52 + math.sin(a + 0.9) * r1
+            cut(d, S, x0, y0, x1, y1, 0.045)
+        d.polygon([(S * 0.5, S * 0.3), (S * 0.62, S * 0.58), (S * 0.5, S * 0.7), (S * 0.38, S * 0.58)], fill=W)
+
+    def burning_up(d, S):
+        # the blade held up and out in a guard, flames climbing behind it
+        for x, hgt in ((0.22, 0.5), (0.38, 0.66), (0.56, 0.58), (0.74, 0.46)):
+            d.polygon([(S * (x - 0.09), S * 0.94), (S * x, S * (0.94 - hgt)), (S * (x + 0.09), S * 0.94)], fill=(255, 255, 255, 140))
+        d.polygon([(S * 0.18, S * 0.82), (S * 0.86, S * 0.1), (S * 0.94, S * 0.18), (S * 0.26, S * 0.9)], fill=W)
+        d.line([(S * 0.1, S * 0.74), (S * 0.34, S * 0.98)], fill=W, width=int(S * 0.07))
+
+    def round_(d, S):
+        # a Tigermark Round standing up: the case, the bullet
+        d.rectangle([S * 0.34, S * 0.36, S * 0.66, S * 0.94], fill=W)
+        d.polygon([(S * 0.34, S * 0.36), (S * 0.5, S * 0.04), (S * 0.66, S * 0.36)], fill=W)
+        d.rectangle([S * 0.3, S * 0.86, S * 0.7, S * 0.96], fill=W)
+
+    out = [glyph('skill_' + n, fn, 96) for n, fn in (('double_slash', double_slash), ('triple_slash', triple_slash), ('tanglecleaver', tanglecleaver),
+                                                    ('flurry', flurry), ('burning_up', burning_up))]
+    out.append(glyph('icon_round', round_))
+    return out
+
+
+def emblem_ring():
+    """The Ring: the coiled silver band (three loops) with three claw rakes torn down across it, a paint drop beneath."""
+    im, d, s, c, n = disc()
+    ink, bone = (28, 10, 12, 255), BONE + (255,)
+    silver, silver_dk = (226, 230, 238, 255), (150, 156, 170, 255)
+    for k in range(3):                                    # the three coils, stacked
+        cy = c + 14 * s - k * 11 * s
+        d.ellipse([c - 30 * s, cy - 9 * s, c + 30 * s, cy + 9 * s], outline=ink, width=int(7 * s))
+        d.ellipse([c - 30 * s, cy - 9 * s, c + 30 * s, cy + 9 * s], outline=silver if k != 1 else silver_dk, width=int(4 * s))
+    for k in range(3):                                    # the claw rakes
+        x0 = c - 16 * s + k * 14 * s
+        d.polygon([(x0 - 2 * s, c - 40 * s), (x0 + 3 * s, c - 40 * s), (x0 + 11 * s, c + 26 * s), (x0 + 7 * s, c + 30 * s)], fill=ink)
+        d.polygon([(x0 - 0.5 * s, c - 38 * s), (x0 + 1.8 * s, c - 38 * s), (x0 + 9 * s, c + 25 * s), (x0 + 7.5 * s, c + 27 * s)], fill=bone)
+    d.ellipse([c - 5 * s, c + 30 * s, c + 5 * s, c + 40 * s], fill=bone)        # the drop
+    d.polygon([(c - 4.5 * s, c + 33 * s), (c, c + 24 * s), (c + 4.5 * s, c + 33 * s)], fill=bone)
+    return save(down(im, n), 'emblem_ring')
+
+
+def card_front_ring():
+    """The Ring Fauvist Docent's Identity Card: a white canvas ground thrown with red, blue and yellow paint, the blue-furred bear
+    arm raking across it (gold bands, five gold claws), the white wolf mask over it with its horns and its gold strap."""
+    w, h = 128, 192
+    s = SS
+    im = canvas(w, h)
+    d = ImageDraw.Draw(im)
+    top, bot = (236, 234, 228), (176, 182, 196)
+    for y in range(h * s):
+        t = y / (h * s)
+        col = tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3))
+        d.line([(0, y), (w * s, y)], fill=col + (255,))
+    rnd = random.Random(73)
+    # thrown paint: big splashes, then drips and spatter
+    for col, n in (((176, 20, 30), 7), ((38, 64, 170), 6), ((236, 186, 60), 3)):
+        for i in range(n):
+            x, y, r = rnd.random() * w * s, rnd.random() * h * s, (6 + rnd.random() * 14) * s
+            d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=col + (200,))
+            for k in range(6):
+                a = rnd.random() * math.tau
+                q = (1 + rnd.random() * 2.5) * s
+                px, py = x + math.cos(a) * r * (1.1 + rnd.random() * 0.7), y + math.sin(a) * r * (0.8 + rnd.random() * 0.6)
+                d.ellipse([px - q, py - q, px + q, py + q], fill=col + (220,))
+            d.line([(x, y), (x + rnd.uniform(-2, 2) * s, y + (10 + rnd.random() * 22) * s)], fill=col + (200,), width=int(2.2 * s))
+    # the bear arm, low left to the claws up right
+    def along(u, v):
+        ax, ay, bx, by = 8, 176, 104, 92
+        L = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / L, (by - ay) / L
+        return ((ax + ux * u - uy * v) * s, (ay + uy * u + ux * v) * s)
+    fur, fur_dk, fur_hi = (38, 54, 94, 255), (20, 30, 60, 255), (62, 86, 136, 255)
+    d.polygon([along(0, -16), along(78, -21), along(96, -15), along(96, 16), along(78, 21), along(0, 15)], fill=fur, outline=fur_dk)
+    for i in range(26):                                       # the fur's tufts
+        u, v = rnd.uniform(4, 92), rnd.uniform(-15, 15)
+        d.line([along(u, v), along(u + 5, v + rnd.uniform(-2, 2))], fill=fur_hi if i % 3 else fur_dk, width=int(1.4 * s))
+    for u in (30, 60):                                        # the black bands with their gold brushwork
+        d.polygon([along(u, -19), along(u + 8, -20), along(u + 8, 20), along(u, 19)], fill=(20, 20, 26, 255))
+        for v in range(-16, 17, 6):
+            d.line([along(u + 1, v), along(u + 7, v + 3)], fill=GOLD + (255,), width=int(1.2 * s))
+    for k in range(5):                                        # five gold claws
+        v = -14 + k * 7
+        base, tip = along(96, v), along(116 - abs(k - 2) * 3, v * 1.4)
+        nx, ny = -(tip[1] - base[1]), tip[0] - base[0]
+        L = math.hypot(nx, ny) or 1
+        nx, ny = nx / L * 2.6 * s, ny / L * 2.6 * s
+        d.polygon([(base[0] + nx, base[1] + ny), tip, (base[0] - nx, base[1] - ny)], fill=GOLD + (255,), outline=GOLD_DK + (255,))
+    # the wolf mask: white fur, two pairs of horns, the muzzle strapped shut with gold
+    mx, my = 64 * s, 48 * s
+    horn = (232, 236, 242, 255)
+    for side in (-1, 1):
+        d.polygon([(mx + side * 14 * s, my - 14 * s), (mx + side * 30 * s, my - 40 * s), (mx + side * 36 * s, my - 36 * s), (mx + side * 20 * s, my - 8 * s)],
+                  fill=horn, outline=(140, 150, 166, 255))
+        d.polygon([(mx + side * 20 * s, my - 4 * s), (mx + side * 40 * s, my - 14 * s), (mx + side * 42 * s, my - 8 * s), (mx + side * 22 * s, my + 4 * s)],
+                  fill=(200, 206, 216, 255), outline=(140, 150, 166, 255))
+    d.ellipse([mx - 24 * s, my - 22 * s, mx + 24 * s, my + 18 * s], fill=(240, 242, 246, 255), outline=(150, 160, 176, 255), width=int(1.4 * s))
+    d.polygon([(mx - 13 * s, my + 2 * s), (mx + 13 * s, my + 2 * s), (mx + 9 * s, my + 30 * s), (mx - 9 * s, my + 30 * s)], fill=(232, 236, 242, 255),
+              outline=(150, 160, 176, 255))
+    d.rectangle([mx - 12 * s, my + 13 * s, mx + 12 * s, my + 18 * s], fill=GOLD + (255,))
+    d.ellipse([mx - 4 * s, my + 25 * s, mx + 4 * s, my + 31 * s], fill=(26, 22, 28, 255))
+    for side in (-1, 1):
+        d.polygon([(mx + side * 6 * s, my - 6 * s), (mx + side * 16 * s, my - 9 * s), (mx + side * 14 * s, my - 3 * s)], fill=(20, 22, 30, 255))
+    # the name plate
+    d.rectangle([12 * s, 150 * s, 116 * s, 172 * s], fill=(14, 12, 18, 210))
+    f = ImageFont.truetype(FONT, int(15 * s))
+    t = 'THE RING'
+    tw = d.textlength(t, font=f)
+    d.text(((w * s - tw) / 2, 150.5 * s), t, font=f, fill=(236, 238, 244, 255))
+    frame(d, w, h, s)
+    return save(down(im, w, h), 'card_front_ring')
+
+
+def ring_glyphs():
+    """The Ring Fauvist Docent's skills (MirrorScreen's fourth world): Vehement Overpainting, Expression of Primary Colors,
+    Déchaînement Brutal, Burst Forth the Pulsing Crimson, Trimming the Medium."""
+    def rake(d, S, x0, y0, x1, y1, w, n=3, gap=0.1):
+        # n claw marks side by side, each a tapered sliver
+        nx, ny = -(y1 - y0), x1 - x0
+        L = math.hypot(nx, ny) or 1
+        nx, ny = nx / L, ny / L
+        for k in range(n):
+            o = (k - (n - 1) / 2) * gap
+            ax, ay, bx, by = x0 + nx * o, y0 + ny * o, x1 + nx * o, y1 + ny * o
+            mx, my = (ax + bx) / 2, (ay + by) / 2
+            d.polygon([(S * ax, S * ay), (S * (mx + nx * w), S * (my + ny * w)), (S * bx, S * by), (S * (mx - nx * w * 0.4), S * (my - ny * w * 0.4))], fill=W)
+
+    def overpainting(d, S):
+        # a dash streaking through, the rake left behind it
+        for y, a in ((0.36, 120), (0.5, 200), (0.64, 120)):
+            d.polygon([(S * 0.04, S * y), (S * 0.62, S * (y - 0.03)), (S * 0.62, S * (y + 0.03))], fill=(255, 255, 255, a))
+        rake(d, S, 0.56, 0.12, 0.9, 0.88, 0.05, 3, 0.12)
+
+    def primary_colors(d, S):
+        # the rising crescent and the cut down into the floor
+        d.arc([S * 0.08, S * 0.1, S * 0.92, S * 0.94], 200, 330, fill=W, width=int(S * 0.08))
+        d.polygon([(S * 0.5, S * 0.3), (S * 0.6, S * 0.34), (S * 0.56, S * 0.86), (S * 0.5, S * 0.96), (S * 0.46, S * 0.86)], fill=W)
+        d.rectangle([S * 0.14, S * 0.9, S * 0.86, S * 0.95], fill=(255, 255, 255, 170))
+
+    def dechainement(d, S):
+        # the paw print, swollen: a broad pad, four toes, a claw curving off each, threads drawn tight across the pad
+        d.ellipse([S * 0.2, S * 0.46, S * 0.8, S * 0.94], fill=W)
+        for k, (cx, cy) in enumerate(((0.16, 0.36), (0.36, 0.2), (0.62, 0.2), (0.84, 0.36))):
+            d.ellipse([S * (cx - 0.1), S * (cy - 0.1), S * (cx + 0.1), S * (cy + 0.1)], fill=W)
+            a = math.atan2(cy - 0.66, cx - 0.5)
+            tx, ty = cx + math.cos(a) * 0.2, cy + math.sin(a) * 0.2
+            d.polygon([(S * (cx - 0.04), S * (cy - 0.02)), (S * tx, S * ty), (S * (cx + 0.04), S * (cy - 0.02))], fill=W)
+        for y in (0.62, 0.72, 0.82):
+            d.line([(S * 0.16, S * (y + 0.05)), (S * 0.84, S * (y - 0.03))], fill=(0, 0, 0, 0), width=int(S * 0.035))
+
+    def burst_forth(d, S):
+        # the wolf's head with its horns, threads streaming out of its mouth
+        d.ellipse([S * 0.26, S * 0.2, S * 0.74, S * 0.62], fill=W)
+        for side in (-1, 1):
+            d.polygon([(S * (0.5 + side * 0.14), S * 0.26), (S * (0.5 + side * 0.36), S * 0.02), (S * (0.5 + side * 0.4), S * 0.08),
+                       (S * (0.5 + side * 0.2), S * 0.32)], fill=W)
+        d.polygon([(S * 0.4, S * 0.5), (S * 0.6, S * 0.5), (S * 0.56, S * 0.72), (S * 0.44, S * 0.72)], fill=W)
+        for k in range(5):
+            x = 0.3 + k * 0.1
+            d.line([(S * 0.5, S * 0.72), (S * x, S * 0.98)], fill=(255, 255, 255, 200), width=int(S * 0.025))
+
+    def trimming(d, S):
+        # a counter: a hooked arrow turned back, a claw cut down over it
+        d.arc([S * 0.12, S * 0.3, S * 0.72, S * 0.9], 180, 360, fill=(255, 255, 255, 190), width=int(S * 0.06))
+        d.polygon([(S * 0.06, S * 0.6), (S * 0.2, S * 0.48), (S * 0.24, S * 0.7)], fill=(255, 255, 255, 190))
+        rake(d, S, 0.42, 0.06, 0.86, 0.9, 0.05, 2, 0.14)
+
+    return [glyph('skill_' + n, fn, 96) for n, fn in (('overpainting', overpainting), ('primary_colors', primary_colors),
+                                                      ('dechainement', dechainement), ('burst_forth', burst_forth), ('trimming', trimming))]
+
+
 def furniture():
     out = [glyph('icon_' + k, f) for k, f in (('back', icon_back), ('info', icon_info), ('eyepatch', icon_eyepatch), ('swap', icon_swap),
                                              ('expand', icon_expand), ('heart', icon_heart), ('shield', icon_shield), ('sword', icon_sword),
@@ -784,13 +1134,35 @@ def furniture():
     out += [coin(), badge_frame(), badge_fill()]
     out += list(skill_glyphs())
     out += middle_glyphs()
+    out += thumb_glyphs()
+    out += ring_glyphs()
     return out
 
 
 
 def main():
+    if 'emblems' in sys.argv:
+        ims = [emblem(), emblem_middle(), emblem_thumb()]
+        sheet = Image.new('RGBA', (3 * 136, 136), (60, 54, 50, 255))
+        for i, e in enumerate(ims):
+            sheet.alpha_composite(e, (4 + i * 136, 4))
+        sheet.save(os.path.join(ROOT, 'run-tour', 'gifs', 'emblems_preview.png'))
+        return
     if 'middle_card' in sys.argv:
         card_front_middle()
+        return
+    if 'ring' in sys.argv:
+        ims = [emblem_ring(), card_front_ring()] + ring_glyphs()
+        sheet = Image.new('RGBA', (sum(i.width + 8 for i in ims), 208), (60, 54, 50, 255))
+        x = 4
+        for i in ims:
+            sheet.alpha_composite(i, (x, 4))
+            x += i.width + 8
+        sheet.save(os.path.join(ROOT, 'run-tour', 'gifs', 'ring_mirror_preview.png'))
+        return
+    if 'thumb' in sys.argv:
+        card_front_thumb()
+        thumb_glyphs()
         return
     ims = [vignette(), grain(), glow(), emblem(), lock(), card_front(), card_back(), chain(), field_rope(), field_rune(), field_core(), lock_body(), lock_shackle()] + furniture()
     def fit(i):

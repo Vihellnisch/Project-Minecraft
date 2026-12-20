@@ -1,0 +1,26 @@
+{
+ "loader": "neoforge:separate_transforms",
+ "base": {
+  "parent": "projectminecraft:item/blood_brush_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "projectminecraft:item/blood_brush"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "projectminecraft:item/blood_brush"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "projectminecraft:item/blood_brush"
+   }
+  }
+ }
+}

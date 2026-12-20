@@ -27,6 +27,8 @@ public final class ModDamageTypes {
     public static final ResourceKey<DamageType> DRUGGED = ResourceKey.create(Registries.DAMAGE_TYPE, ProjectMinecraft.id("drugged"));
     /** Reverb, Cavernous Wailing's resonance: the croak itself (through armour, enchantments and Resistance). */
     public static final ResourceKey<DamageType> SONIC = ResourceKey.create(Registries.DAMAGE_TYPE, ProjectMinecraft.id("sonic"));
+    /** Burn (the Thumb's): not fire, through armour. */
+    public static final ResourceKey<DamageType> BURN = ResourceKey.create(Registries.DAMAGE_TYPE, ProjectMinecraft.id("burn"));
     public static final ResourceKey<DamageType> CLAW_WARP = ResourceKey.create(Registries.DAMAGE_TYPE, ProjectMinecraft.id("claw_warp"));
 
     public static DamageSource source(Level level, ResourceKey<DamageType> key, @Nullable Entity direct, @Nullable Entity causing) {

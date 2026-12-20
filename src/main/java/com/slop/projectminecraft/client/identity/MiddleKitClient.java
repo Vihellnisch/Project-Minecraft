@@ -151,7 +151,7 @@ public final class MiddleKitClient {
             k.shown = RicardoAnim.own(m);       // where the next move blends in from
             return;
         }
-        float[] v = pose(k, age, RicardoAnim.own(m));
+        float[] v = RicardoAnim.foldKnees(m, pose(k, age, RicardoAnim.own(m)));
         k.shown = v;
         RicardoAnim.apply(m, v);
         DIRTY.add(m);

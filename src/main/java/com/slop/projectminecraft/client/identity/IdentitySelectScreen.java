@@ -61,9 +61,10 @@ public class IdentitySelectScreen extends Screen {
 
     public IdentitySelectScreen() {
         super(Component.translatable("gui.projectminecraft.id_wheel"));
+        // yourself in the big shard in the middle, your IDs round you
         List<Integer> l = new ArrayList<>();
-        for (int i = 0; i < Identity.COUNT; i++) if ((IdentityClient.synced & (1 << i)) != 0) l.add(i);
         l.add(YOURSELF);
+        for (int i = 0; i < Identity.COUNT; i++) if ((IdentityClient.synced & (1 << i)) != 0) l.add(i);
         for (int i = 0; i < Identity.COUNT; i++) if ((IdentityClient.synced & (1 << i)) == 0) l.add(LOCKED);
         for (int k = 0; k < holds.length; k++) holds[k] = k < l.size() ? l.get(k) : EMPTY;
         Random r = new Random(7);

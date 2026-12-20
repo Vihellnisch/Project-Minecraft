@@ -11,6 +11,11 @@ public final class ServerReset {
 
     public static void onStopped(ServerStoppedEvent e) {
         WorkConsoleBlockEntity.WORKING.clear();
+        com.slop.projectminecraft.thumb.ThumbSpawns.clearStatics();
+        com.slop.projectminecraft.ring.RufoHunt.reset();
+        com.slop.projectminecraft.ring.Corridor.clearStatics();
+        com.slop.projectminecraft.thumb.LeiHengDebt.clearStatics();
+        com.slop.projectminecraft.thumb.ThumbGear.clearStatics();
         FreischutzFight.LOCKED.clear();
         MagicBulletRifle.MARKING.clear();
         MagicBulletRifle.REQUESTED.clear();
@@ -36,6 +41,8 @@ public final class ServerReset {
         com.slop.projectminecraft.identity.BusCalls.clearStatics();
         com.slop.projectminecraft.identity.ThreadRuns.clearStatics();
         com.slop.projectminecraft.identity.MiddleKit.clearStatics();
+        com.slop.projectminecraft.identity.ThumbKit.clearStatics();
+        com.slop.projectminecraft.identity.RingKit.clearStatics();
         com.slop.projectminecraft.abno.Enkephalin.clearStatics();
     }
 }

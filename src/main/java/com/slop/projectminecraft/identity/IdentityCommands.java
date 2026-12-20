@@ -38,6 +38,8 @@ public final class IdentityCommands {
                 .then(identity())
                 .then(wildhunt())
                 .then(com.slop.projectminecraft.middle.MiddleCommands.node())
+                .then(com.slop.projectminecraft.thumb.ThumbCommands.node())
+                .then(com.slop.projectminecraft.ring.RingCommands.node())
                 .then(Commands.literal("vergilius").then(Commands.literal("defeated").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     WildHunt.setMetLimbus(p);

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "projectminecraft:block/museum_heads"
+  },
+  "facing=east": {
+   "model": "projectminecraft:block/museum_heads",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "projectminecraft:block/museum_heads",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "projectminecraft:block/museum_heads",
+   "y": 270
+  }
+ }
+}

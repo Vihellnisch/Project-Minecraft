@@ -1,0 +1,399 @@
+{
+ "texture": "projectminecraft:textures/models/armor/ring_suit_layer_1.png",
+ "sheet": 128,
+ "parts": [
+  {
+   "name": "suit_body",
+   "parent": "body",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      0
+     ],
+     "from": [
+      -4,
+      0,
+      -2
+     ],
+     "size": [
+      8,
+      12,
+      4
+     ],
+     "inflate": 0.03
+    }
+   ]
+  },
+  {
+   "name": "sleeve_r",
+   "parent": "right_arm",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      24,
+      0
+     ],
+     "from": [
+      -3,
+      -2,
+      -2
+     ],
+     "size": [
+      4,
+      10,
+      4
+     ],
+     "inflate": 0.03
+    }
+   ]
+  },
+  {
+   "name": "sleeve_l",
+   "parent": "left_arm",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      40,
+      0
+     ],
+     "from": [
+      -1,
+      -2,
+      -2
+     ],
+     "size": [
+      4,
+      10,
+      4
+     ],
+     "inflate": 0.03
+    }
+   ]
+  },
+  {
+   "name": "sleeve_r_slim",
+   "parent": "right_arm",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      56,
+      0
+     ],
+     "from": [
+      -2,
+      -2,
+      -2
+     ],
+     "size": [
+      3,
+      10,
+      4
+     ],
+     "inflate": 0.03
+    }
+   ]
+  },
+  {
+   "name": "sleeve_l_slim",
+   "parent": "left_arm",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      70,
+      0
+     ],
+     "from": [
+      -1,
+      -2,
+      -2
+     ],
+     "size": [
+      3,
+      10,
+      4
+     ],
+     "inflate": 0.03
+    }
+   ]
+  },
+  {
+   "name": "lapel_r",
+   "parent": "body",
+   "pivot": [
+    -3.1,
+    1.2,
+    -2.0
+   ],
+   "rot": [
+    0,
+    0,
+    -0.3
+   ],
+   "boxes": [
+    {
+     "uv": [
+      84,
+      0
+     ],
+     "from": [
+      -0.95,
+      0,
+      -0.34
+     ],
+     "size": [
+      1.9,
+      7.6,
+      0.34
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lapel_l",
+   "parent": "body",
+   "pivot": [
+    3.1,
+    1.2,
+    -2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0.3
+   ],
+   "boxes": [
+    {
+     "uv": [
+      89,
+      0
+     ],
+     "from": [
+      -0.95,
+      0,
+      -0.34
+     ],
+     "size": [
+      1.9,
+      7.6,
+      0.34
+     ]
+    }
+   ]
+  },
+  {
+   "name": "jacket_hem",
+   "parent": "body",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      94,
+      0
+     ],
+     "from": [
+      -4.3,
+      9.2,
+      -2.3
+     ],
+     "size": [
+      8.6,
+      2.8,
+      4.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "shoe_r",
+   "parent": "right_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      0,
+      16
+     ],
+     "from": [
+      -2.0,
+      10.6,
+      -2.9
+     ],
+     "size": [
+      4.0,
+      1.4,
+      4.9
+     ],
+     "inflate": 0.25
+    }
+   ]
+  },
+  {
+   "name": "shoe_l",
+   "parent": "left_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      18,
+      16
+     ],
+     "from": [
+      -2.0,
+      10.6,
+      -2.9
+     ],
+     "size": [
+      4.0,
+      1.4,
+      4.9
+     ],
+     "inflate": 0.25
+    }
+   ]
+  },
+  {
+   "name": "trouser_r",
+   "parent": "right_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      36,
+      16
+     ],
+     "from": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      4,
+      12,
+      4
+     ],
+     "inflate": 0.03
+    }
+   ]
+  },
+  {
+   "name": "trouser_l",
+   "parent": "left_leg",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    {
+     "uv": [
+      52,
+      16
+     ],
+     "from": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      4,
+      12,
+      4
+     ],
+     "inflate": 0.03
+    }
+   ]
+  }
+ ]
+}

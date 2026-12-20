@@ -45,6 +45,33 @@ public final class IdentityItems {
     }
 
     /** The LCB-PDA: where your Identities are kept. Use it for the ID wheel; sneak-use for the eyepatch editor. */
+    /**
+     * What fills a slot of yours while you're an ID (your own thing in it is put away): nothing to see, and nothing goes in
+     * it, so what you pick up finds the empty slots and your things come back where they were. It never leaves that slot
+     * (Identity.keepSlots takes it from anywhere else).
+     */
+    public static final class KeptSlot extends Item {
+        public KeptSlot() {
+            super(new Properties().stacksTo(1));
+        }
+
+        @Override
+        public boolean overrideOtherStackedOnMe(ItemStack me, ItemStack other, net.minecraft.world.inventory.Slot slot,
+                                                net.minecraft.world.inventory.ClickAction action, Player player, net.minecraft.world.entity.SlotAccess carried) {
+            return true;
+        }
+
+        @Override
+        public boolean overrideStackedOnOther(ItemStack me, net.minecraft.world.inventory.Slot slot, net.minecraft.world.inventory.ClickAction action, Player player) {
+            return true;
+        }
+
+        @Override
+        public boolean onDroppedByPlayer(ItemStack item, Player player) {
+            return false;
+        }
+    }
+
     public static final class Pda extends Item {
         public Pda() {
             super(new Properties().stacksTo(1).rarity(Rarity.RARE));
@@ -109,6 +136,8 @@ public final class IdentityItems {
             ItemStack s = player.getItemInHand(hand);
             if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(s);
             if (!level.isClientSide && id == Identity.MIDDLE) MiddleKit.use((ServerPlayer) player, player.isShiftKeyDown());
+            else if (!level.isClientSide && id == Identity.THUMB) ThumbKit.use((ServerPlayer) player, player.isShiftKeyDown());
+            else if (!level.isClientSide && id == Identity.RING) RingKit.use((ServerPlayer) player, player.isShiftKeyDown());
             else if (!level.isClientSide) WildHuntKit.useSword((ServerPlayer) player, player.isShiftKeyDown());
             return InteractionResultHolder.consume(s);
         }

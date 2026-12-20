@@ -16,6 +16,9 @@ public final class ClientNet {
         if (p.fx() == FxPayload.MIDDLE_KICK) com.slop.projectminecraft.client.middle.MiddleClient.kick(p.pos(), new net.minecraft.world.phys.Vec3(p.x2(), p.y2(), p.z2()));
         if (p.fx() == FxPayload.MIDDLE_ARC) com.slop.projectminecraft.client.render.ArcFx.addSlash(p.pos(), new net.minecraft.world.phys.Vec3(p.x2(), p.y2(), p.z2()), 0.35f);
         if (p.fx() == FxPayload.MIDDLE_MARKS) com.slop.projectminecraft.client.middle.GrudgeHud.marks = p.data();
+        if (p.fx() == FxPayload.THUMB_ROUNDS) com.slop.projectminecraft.client.thumb.ThumbHud.set(p.data());
+        if (p.fx() == FxPayload.RING_BURST) com.slop.projectminecraft.client.identity.RingBurstClient.start(p.data(), p.pos(), p.pos2());
+        if (p.fx() == FxPayload.THUMB_FLURRY) com.slop.projectminecraft.client.identity.ThumbFlurryClient.start(p.data(), p.pos(), p.pos2());
         if (p.fx() == FxPayload.DASH) com.slop.projectminecraft.client.abno.DashClient.start(p.pos2(), p.data());
     }
 

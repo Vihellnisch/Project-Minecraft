@@ -271,6 +271,50 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> MID_COUPON = reg("middle.coupon");
     public static final DeferredHolder<SoundEvent, SoundEvent> MID_SHADES = reg("middle.shades");
     public static final DeferredHolder<SoundEvent, SoundEvent> MID_THEME = reg("middle.theme");
+    // the Thumb (Lei Heng, the Soldati, the Capo IIII Identity)
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_CUT = reg("thumb.cut");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_BLAST = reg("thumb.blast");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_CYLINDER = reg("thumb.cylinder");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_HINGE_OPEN = reg("thumb.hinge_open");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_HINGE_CLOSE = reg("thumb.hinge_close");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_HISS = reg("thumb.hiss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_MANG = reg("thumb.mang");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_CLEAVE = reg("thumb.cleave");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_LIGHTER = reg("thumb.lighter");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_WHISTLE = reg("thumb.whistle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_STAB = reg("thumb.stab");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_PARRY = reg("thumb.parry");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_HAT_BURN = reg("thumb.hat_burn");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THUMB_THEME = reg("thumb.theme");
+    // the Ring (Rufo, the Students, the Corridor, the brush, the Docent Identity): tools/gen_ring_sounds.py
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_CLAW = reg("ring.claw");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_DASH = reg("ring.dash");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_SPLAT = reg("ring.splat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_SLAM = reg("ring.slam");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_PUNCH = reg("ring.punch");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_THREADS = reg("ring.threads");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_SWELL = reg("ring.swell");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_CRITIQUE = reg("ring.critique");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_COUNTER = reg("ring.counter");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_PALETTE = reg("ring.palette");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_GROWL = reg("ring.growl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_HOWL = reg("ring.howl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_MASK = reg("ring.mask");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_DOOR_OPEN = reg("ring.door_open");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_DOOR_CLOSE = reg("ring.door_close");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_DOOR_BREAK = reg("ring.door_break");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_ALARM = reg("ring.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_COIL = reg("ring.coil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_CRACK = reg("ring.crack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_BRUSH = reg("ring.brush");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_FILL = reg("ring.fill");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_SIGN = reg("ring.sign");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_GRADE_GOOD = reg("ring.grade_good");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_GRADE_MID = reg("ring.grade_mid");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_GRADE_BAD = reg("ring.grade_bad");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_WING = reg("ring.wing");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_DEATH = reg("ring.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RING_THEME = reg("ring.theme");
 
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ProjectMinecraft.id(name)));

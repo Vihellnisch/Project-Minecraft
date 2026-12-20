@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "projectminecraft:item/the_ring_1"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "projectminecraft:coils": 0.5
+   },
+   "model": "projectminecraft:item/the_ring_2"
+  },
+  {
+   "predicate": {
+    "projectminecraft:coils": 0.9
+   },
+   "model": "projectminecraft:item/the_ring_3"
+  }
+ ]
+}

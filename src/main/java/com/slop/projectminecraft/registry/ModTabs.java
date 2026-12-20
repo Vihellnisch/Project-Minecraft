@@ -24,9 +24,22 @@ public final class ModTabs {
                         ModItems.HITLIST, ModItems.WHITE_HOT_GLADIUS, ModItems.VERGILIUS_EYES, ModItems.VERGILIUS_SPAWN_EGG,
                         ModItems.WILD_HUNT_THREAD, ModItems.BUS_CARD, ModItems.LCB_PDA, ModItems.WILD_HUNT_CARD,
                         ModItems.GOLD_CHAIN_LINK, ModItems.ENHANCEMENT_INK, ModItems.HAIR_COUPON, ModItems.BOOK_OF_VENGEANCE, ModItems.MIDDLE_THREAD,
-                        ModItems.MIDDLE_SIBLING_SPAWN_EGG, ModItems.RICARDO_SPAWN_EGG)) {
+                        ModItems.MIDDLE_SIBLING_SPAWN_EGG, ModItems.RICARDO_SPAWN_EGG,
+                        ModItems.THUMB_BADGE_1, ModItems.THUMB_BADGE_2, ModItems.THUMB_BADGE_3, ModItems.THUMB_BADGE_CAPO, ModItems.SOLDATO_RIFLE,
+                        ModItems.TIGERMARK_ROUND, ModItems.THUMB_THREAD, ModItems.THUMB_SOLDATO_SPAWN_EGG, ModItems.LEI_HENG_SPAWN_EGG)) {
                     out.accept(item.get());
                 }
+                for (var piece : com.slop.projectminecraft.thumb.ThumbGear.suitPieces()) out.accept(piece.get());
+                out.accept(com.slop.projectminecraft.ring.Ring.BLOOD_BRUSH.get());
+                for (int c = 1; c <= 3; c++) out.accept(com.slop.projectminecraft.ring.Ring.ring(c));
+                out.accept(com.slop.projectminecraft.ring.Ring.CORRIDOR_PASS.get());
+                out.accept(com.slop.projectminecraft.ring.Ring.GALLERY_INVITATION.get());
+                out.accept(com.slop.projectminecraft.ring.Ring.RING_THREAD.get());
+                out.accept(com.slop.projectminecraft.ring.Ring.RING_CARD.get());
+                for (var piece : com.slop.projectminecraft.ring.Ring.suitPieces()) out.accept(piece.get());
+                for (var b : com.slop.projectminecraft.ring.Ring.blocks()) out.accept(b.get());
+                out.accept(com.slop.projectminecraft.ring.Ring.RUFO_SPAWN_EGG.get());
+                out.accept(com.slop.projectminecraft.ring.Ring.STUDENT_SPAWN_EGG.get());
             })
             .build());
 

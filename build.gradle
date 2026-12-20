@@ -98,6 +98,8 @@ neoForge {
             systemProperty 'projectminecraft.tour.ruins', System.getProperty('tourRuins', 'false')
             systemProperty 'projectminecraft.tour.identity', System.getProperty('tourIdentity', 'false')
             systemProperty 'projectminecraft.tour.middle', System.getProperty('tourMiddle', 'false')
+            systemProperty 'projectminecraft.tour.thumb', System.getProperty('tourThumb', 'false')
+            systemProperty 'projectminecraft.tour.ring', System.getProperty('tourRing', 'false')
             systemProperty 'projectminecraft.tour.only', System.getProperty('tourOnly', '')
             systemProperty 'projectminecraft.tour.dreamOnly', System.getProperty('dreamOnly', '')
         }

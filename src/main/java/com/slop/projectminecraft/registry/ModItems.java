@@ -63,9 +63,24 @@ public final class ModItems {
     public static final DeferredItem<Item> RICARDO_SPAWN_EGG = ITEMS.register("ricardo_spawn_egg",
             () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.RICARDO, 0xE8338A, 0x8A2FA8, new Item.Properties()));
 
+    // ---- the Thumb (1.5): rank badges, the Soldato's rifle, Lei Heng's rounds, its Thread
+    public static final DeferredItem<com.slop.projectminecraft.thumb.ThumbBadge> THUMB_BADGE_1 = ITEMS.register("thumb_badge_1", () -> new com.slop.projectminecraft.thumb.ThumbBadge(1, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<com.slop.projectminecraft.thumb.ThumbBadge> THUMB_BADGE_2 = ITEMS.register("thumb_badge_2", () -> new com.slop.projectminecraft.thumb.ThumbBadge(2, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<com.slop.projectminecraft.thumb.ThumbBadge> THUMB_BADGE_3 = ITEMS.register("thumb_badge_3", () -> new com.slop.projectminecraft.thumb.ThumbBadge(3, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredItem<com.slop.projectminecraft.thumb.ThumbBadge> THUMB_BADGE_CAPO = ITEMS.register("thumb_badge_capo", () -> new com.slop.projectminecraft.thumb.ThumbBadge(4, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC)));
+    public static final DeferredItem<com.slop.projectminecraft.thumb.ThumbGear.SoldatoRifle> SOLDATO_RIFLE = ITEMS.register("soldato_rifle",
+            () -> new com.slop.projectminecraft.thumb.ThumbGear.SoldatoRifle(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> TIGERMARK_ROUND = ITEMS.register("tigermark_round", () -> new com.slop.projectminecraft.thumb.ThumbGear.TigermarkRound(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredItem<Item> THUMB_THREAD = ITEMS.register("thumb_thread", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredItem<Item> THUMB_SOLDATO_SPAWN_EGG = ITEMS.register("thumb_soldato_spawn_egg",
+            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.THUMB_SOLDATO, 0x1D1A1F, 0x8A1D2E, new Item.Properties()));
+    public static final DeferredItem<Item> LEI_HENG_SPAWN_EGG = ITEMS.register("lei_heng_spawn_egg",
+            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.LEI_HENG, 0x8A1D2E, 0xE2B04A, new Item.Properties()));
+
     // ---- Identities (1.4): the bus card, the LCB-PDA, the ID cards, their bound weapons
     public static final DeferredItem<Item> BUS_CARD = ITEMS.register("bus_card", com.slop.projectminecraft.identity.IdentityItems.BusCard::new);
     public static final DeferredItem<Item> LCB_PDA = ITEMS.register("lcb_pda", com.slop.projectminecraft.identity.IdentityItems.Pda::new);
+    public static final DeferredItem<Item> KEPT_SLOT = ITEMS.register("kept_slot", com.slop.projectminecraft.identity.IdentityItems.KeptSlot::new);
     public static final DeferredItem<Item> WILD_HUNT_CARD = ITEMS.register("wild_hunt_card",
             () -> new com.slop.projectminecraft.identity.IdentityItems.Card(com.slop.projectminecraft.identity.Identity.WILD_HUNT));
     public static final DeferredItem<Item> WILD_HUNT_GREATSWORD = ITEMS.register("wild_hunt_greatsword",
@@ -74,6 +89,10 @@ public final class ModItems {
             () -> new com.slop.projectminecraft.identity.IdentityItems.Card(com.slop.projectminecraft.identity.Identity.MIDDLE));
     public static final DeferredItem<Item> MIDDLE_KNUCKLES = ITEMS.register("middle_knuckles",
             () -> new com.slop.projectminecraft.identity.IdentityItems.Bound(com.slop.projectminecraft.identity.Identity.MIDDLE, 3, -1.0f));
+    public static final DeferredItem<Item> THUMB_CARD = ITEMS.register("thumb_card",
+            () -> new com.slop.projectminecraft.identity.IdentityItems.Card(com.slop.projectminecraft.identity.Identity.THUMB));
+    public static final DeferredItem<Item> TIANTUI_BLADE = ITEMS.register("tiantui_blade",
+            () -> new com.slop.projectminecraft.identity.IdentityItems.Bound(com.slop.projectminecraft.identity.Identity.THUMB, 5, -2.6f));
 
     private static DeferredItem<Item> part(String id, net.minecraft.world.item.Rarity rarity) {
         return ITEMS.register(id, () -> new com.slop.projectminecraft.item.ClawItems.Part(id, rarity));
