@@ -100,6 +100,7 @@ public final class MiddleSpawns {
             if (e != null && e.isAlive()) return false;
             HUNTING.remove(p.getUUID());
         }
+        if (Ricardo.near(p, 64) != null) return false;     // (he's here already: never a second one on top of him)
         if (!called && level.getGameTime() < NEXT.getOrDefault(p.getUUID(), 0L)) return false;
         Ricardo r = ModEntities.RICARDO.get().create(level);
         if (r == null) return false;

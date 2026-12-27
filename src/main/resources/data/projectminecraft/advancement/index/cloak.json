@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:index/obeyed",
+  "display": {
+    "icon": {
+      "id": "minecraft:white_wool"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.cloak.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.cloak.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

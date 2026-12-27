@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "projectminecraft:thumb_badge_1"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.root.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.root.description"
+    },
+    "background": "projectminecraft:textures/gui/advancements/thumb.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    },
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "projectminecraft:thumb_badge_1",
+              "projectminecraft:thumb_badge_2",
+              "projectminecraft:thumb_badge_3",
+              "projectminecraft:thumb_badge_capo"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done",
+      "has"
+    ]
+  ]
+}

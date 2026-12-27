@@ -1169,6 +1169,18 @@ public class LeiHeng extends Monster {
 
     // ------------------------------------------------------------------ the end: finish him, or walk away
 
+    /** (Commands: he goes down before them, and is finished or spared.) False with none near to beat. */
+    static boolean win(ServerPlayer p, boolean finished) {
+        LeiHeng l = ThumbSpawns.near(p, 64);
+        if (l == null || l.helper || l.finishing || l.act == Act.SPARED || l.act == Act.LEAVE) return false;
+        l.dealt.merge(p.getUUID(), l.getHealth(), Float::sum);
+        l.setHealth(l.getMaxHealth() * 0.1f);
+        if (l.act != Act.YIELD) l.startYield(p.serverLevel(), p);
+        if (finished) l.finish(p.serverLevel(), p);
+        else l.spare(p.serverLevel(), p);
+        return true;
+    }
+
     void startYield(ServerLevel sl, @Nullable Entity by) {
         act = Act.YIELD;
         actTick = 0;
@@ -1239,6 +1251,7 @@ public class LeiHeng extends Monster {
         invulnerableTime = 0;
         super.hurt(damageSources().playerAttack(p), getHealth() + 1000);
         ProjectMinecraft.LOGGER.info("Thumb: {} finished Lei Heng", p.getName().getString());
+        com.slop.projectminecraft.pinky.PinkyData.notice(p);           // (the Tiantui seat stands empty: the Pinky takes note)
     }
 
     /** Spared: he laughs, insulted and impressed; less loot, and he owes them one. Then up and off. */

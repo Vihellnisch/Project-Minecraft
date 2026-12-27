@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:thumb/capo",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:tiantui_blade"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.flurry.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.flurry.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

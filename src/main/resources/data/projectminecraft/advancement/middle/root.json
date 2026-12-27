@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "projectminecraft:gold_chain_link"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.root.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.root.description"
+    },
+    "background": "projectminecraft:textures/gui/advancements/middle.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    },
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "projectminecraft:gold_chain_link"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done",
+      "has"
+    ]
+  ]
+}

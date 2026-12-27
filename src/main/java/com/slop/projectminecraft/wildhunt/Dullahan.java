@@ -245,6 +245,10 @@ public class Dullahan extends PathfinderMob implements net.minecraft.world.entit
             return;
         }
         ServerLevel level = (ServerLevel) level();
+        if (getFirstPassenger() instanceof ErlkingHeathcliff held && com.slop.projectminecraft.apocalypse.Stasis.held(held) || com.slop.projectminecraft.apocalypse.Stasis.held(this)) {     // held still, or its rider: so's the charge
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
         life++;
         if (stampede) {
             if (owner == null && kitOwner == null || owner != null && !owner.isAlive() || kitOwner != null && !kitOwner.isAlive() || charge < 0 || horizontalCollision && life > 3) {

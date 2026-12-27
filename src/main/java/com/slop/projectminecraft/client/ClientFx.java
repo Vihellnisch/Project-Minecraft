@@ -35,6 +35,9 @@ public final class ClientFx {
         CameraShake.tick();
         HitStop.tick(mc);
         ArcFx.tick();
+        com.slop.projectminecraft.client.pinky.LordFx.tick();
+        com.slop.projectminecraft.client.index.ProxyFx.tick();
+        com.slop.projectminecraft.client.index.YanFx.tick();
         RingFx.tick();
         com.slop.projectminecraft.client.abno.MagicShotFx.tick();
         com.slop.projectminecraft.client.abno.FellFx.tick();
@@ -47,6 +50,10 @@ public final class ClientFx {
     public static void onRenderStage(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             ArcFx.render(event);
+            com.slop.projectminecraft.client.pinky.LordFx.render(event);
+            com.slop.projectminecraft.client.index.ProxyFx.render(event);
+            com.slop.projectminecraft.client.index.YanFx.render(event);
+            com.slop.projectminecraft.client.identity.SlipHud.mark(event);
             RingFx.render(event);
             com.slop.projectminecraft.client.abno.MagicShotFx.render(event);
             com.slop.projectminecraft.client.abno.FellFx.render(event);
@@ -101,6 +108,9 @@ public final class ClientFx {
         CinematicCamera.stop();
         HitStop.clear();
         ArcFx.clear();
+        com.slop.projectminecraft.client.pinky.LordFx.clear();
+        com.slop.projectminecraft.client.index.ProxyFx.clear();
+        com.slop.projectminecraft.client.index.YanFx.clear();
         com.slop.projectminecraft.client.abno.MagicShotFx.clear();
         com.slop.projectminecraft.client.abno.FellFx.clear();
     }

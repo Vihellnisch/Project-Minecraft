@@ -90,6 +90,7 @@ public final class Middle {
         p.setData(DATA, t);
         sync(p);
         refresh(p);
+        com.slop.projectminecraft.finger.FingerAdvancements.middle(p);
     }
 
     /** Their chain's armour (+1 a stage that counts) and the Ribs tattoo's toughness. */

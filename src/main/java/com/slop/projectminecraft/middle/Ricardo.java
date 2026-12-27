@@ -1208,6 +1208,16 @@ public class Ricardo extends Monster {
 
     // ------------------------------------------------------------------ yielding, leaving
 
+    /** (Commands: he yields to them now.) False with none near, or while he's coming or going. */
+    static boolean win(ServerPlayer p) {
+        Ricardo r = near(p, 64);
+        if (r == null || r.entrance >= 0 || r.act == Act.YIELD || r.act == Act.LEAVE) return false;
+        r.dealt.merge(p.getUUID(), r.getHealth(), Float::sum);
+        r.setHealth(r.getMaxHealth() * YIELD_AT);
+        r.startYield(p.serverLevel(), p);
+        return true;
+    }
+
     void startYield(ServerLevel sl, @Nullable Entity by) {
         testBar.setVisible(false);
         slabs.forEach(Entity::discard);

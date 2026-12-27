@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:thumb/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.brawl.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.brawl.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

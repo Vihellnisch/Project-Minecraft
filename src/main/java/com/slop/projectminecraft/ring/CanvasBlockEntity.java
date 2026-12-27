@@ -106,6 +106,7 @@ public class CanvasBlockEntity extends BlockEntity {
         changed();
         level.playSound(null, worldPosition, ModSounds.RING_SIGN.get(), SoundSource.BLOCKS, 1f, 1f);
         p.sendSystemMessage(Component.translatable("block.projectminecraft.blood_canvas.signed", data.title).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "ring/signed");
         Critique.queue(p, (net.minecraft.server.level.ServerLevel) level, worldPosition);
     }
 

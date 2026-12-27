@@ -309,18 +309,21 @@ public final class ThumbFlurryClient {
         if (r == null) return;
         float partial = dt.getGameTimeDeltaPartialTick(true);
         // real ticks since the cut-in froze, for an even slide whatever the slowing
-        float since = r.age + partial - realOf(CUTIN);
+        caption(g, r.age + partial - realOf(CUTIN), Component.translatable("gui.projectminecraft.mirror.thumb.skill.flurry.key").getString(),
+                Component.translatable("gui.projectminecraft.mirror.thumb.skill.flurry.name").getString(), 0xD02818, 0xF0C040);
+    }
+
+    /** A cut-in's caption, {@code since} ticks after it froze: a line in {@code gold}, the move's name big under it, a {@code red} bar. */
+    static void caption(GuiGraphics g, float since, String top, String name, int red, int gold) {
         if (since < 0 || since > 34) return;
-        Font font = mc.font;
+        Font font = Minecraft.getInstance().font;
         int w = g.guiWidth(), h = g.guiHeight();
         float k = since / 34f;
         int a = (int) (255 * Math.min(Mth.clamp(k * 8, 0, 1), Mth.clamp((1 - k) * 4, 0, 1)));
         if (a <= 8) return;
-        String top = Component.translatable("gui.projectminecraft.mirror.thumb.skill.flurry.key").getString().toUpperCase();
-        String name = Component.translatable("gui.projectminecraft.mirror.thumb.skill.flurry.name").getString();
+        top = top.toUpperCase();
         int y = (int) (h * 0.72f), slide = (int) ((1 - Mth.clamp(k * 6, 0, 1)) * -140);
         int bw = Math.max(font.width(top), font.width(name) * 2) + 24;
-        int red = 0xD02818, gold = 0xF0C040;
         g.fill(24 + slide, y - 4, 24 + slide + Math.min(bw, w - 40), y + 30, Math.min(200, a) << 24);
         g.fill(24 + slide, y - 4, 27 + slide, y + 30, (a << 24) | red);
         g.drawString(font, top, 34 + slide, y, (a << 24) | gold, false);

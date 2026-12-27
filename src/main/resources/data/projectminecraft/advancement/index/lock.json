@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:index/messenger",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:locked_greatsword"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.lock.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.lock.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

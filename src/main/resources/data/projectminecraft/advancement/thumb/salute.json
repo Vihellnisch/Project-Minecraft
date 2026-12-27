@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:thumb/bow",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:thumb_badge_3"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.salute.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.salute.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

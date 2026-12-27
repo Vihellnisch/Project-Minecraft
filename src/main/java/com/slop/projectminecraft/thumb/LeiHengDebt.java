@@ -66,6 +66,7 @@ public final class LeiHengDebt {
         if (t < WAIT) return;
         FIGHTING.remove(p.getUUID());
         Respect.setDebt(p, false);
+        com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "thumb/debt");
         ServerLevel sl = p.serverLevel();
         LeiHeng l = ModEntities.LEI_HENG.get().create(sl);
         if (l == null) return;
@@ -100,6 +101,7 @@ public final class LeiHengDebt {
         p.setHealth(Math.max(2, was == null ? 2 : was));
         p.invulnerableTime = 30;
         Respect.setDebt(p, false);
+        com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "thumb/debt");
         FIGHTING.remove(p.getUUID());
         ServerLevel sl = p.serverLevel();
         // yanked back out of it

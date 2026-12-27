@@ -176,6 +176,7 @@ public final class Corridor {
         Vec3 at = arrival(slot);
         p.teleportTo(cor, at.x, at.y, at.z, 180, 0);
         p.setPortalCooldown(60);
+        com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "ring/corridor");
         cor.playSound(null, at.x, at.y, at.z, ModSounds.RING_DOOR_CLOSE.get(), SoundSource.PLAYERS, 1f, 1f);
         p.displayClientMessage(Component.translatable("message.projectminecraft.corridor.arrive"), true);
     }
@@ -388,6 +389,7 @@ public final class Corridor {
             a.rufo = rufo.getUUID();
         }
         ALARMS.put(slot, a);
+        com.slop.projectminecraft.finger.FingerAdvancements.grant(vandal, "ring/alarm");
         dirty(level, slot);
         level.playSound(null, vandal.blockPosition(), ModSounds.RING_ALARM.get(), SoundSource.HOSTILE, 2f, 1f);
         vandal.connection.send(new ClientboundSetTitlesAnimationPacket(5, 40, 15));

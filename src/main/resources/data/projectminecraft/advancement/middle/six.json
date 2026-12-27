@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:middle/brother",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_leggings"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.six.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.six.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

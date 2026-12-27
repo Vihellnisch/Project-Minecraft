@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:index/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.worn.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.worn.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

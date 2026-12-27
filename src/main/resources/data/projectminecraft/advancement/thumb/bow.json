@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:thumb/root",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:thumb_fedora"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.bow.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.bow.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

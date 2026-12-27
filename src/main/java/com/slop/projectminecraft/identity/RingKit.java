@@ -168,6 +168,7 @@ public final class RingKit {
             start(p, s, S_BURST);
             s.target = on;
             s.burst = RingBurst.begin(p, on);
+            com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "ring/burst");
             p.displayClientMessage(Component.translatable("message.projectminecraft.ring_kit.burst").withStyle(ChatFormatting.RED), true);
             return;
         }

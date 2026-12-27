@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/signed",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:corridor_pass"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.pass.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.pass.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:middle/written",
+  "display": {
+    "icon": {
+      "id": "minecraft:purple_dye"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.tag.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.tag.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

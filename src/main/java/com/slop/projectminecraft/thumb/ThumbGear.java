@@ -110,10 +110,11 @@ public final class ThumbGear {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
-            tip.add(Component.translatable("item.projectminecraft.soldato_rifle.desc").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
             tip.add(Component.translatable("item.projectminecraft.soldato_rifle.stab").withStyle(ChatFormatting.GRAY));
             tip.add(Component.translatable("item.projectminecraft.soldato_rifle.lunge").withStyle(ChatFormatting.GRAY));
-            tip.add(Component.translatable("item.projectminecraft.soldato_rifle.rank").withStyle(ChatFormatting.GOLD));
+            com.slop.projectminecraft.finger.Fingers.how(tip, "soldato_rifle.burn");
+            com.slop.projectminecraft.finger.Fingers.worth(tip, "soldato_rifle.rank");
+            com.slop.projectminecraft.finger.Fingers.lore(tip, "soldato_rifle.desc");
         }
     }
 
@@ -213,8 +214,8 @@ public final class ThumbGear {
                 new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).durability(type.getDurability(22))) {
             @Override
             public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
-                tip.add(Component.translatable("item.projectminecraft.thumb_suit.desc").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
                 tip.add(Component.translatable("item.projectminecraft.thumb_suit.set", (int) (SUIT_RESIST * 100)).withStyle(ChatFormatting.GOLD));
+                com.slop.projectminecraft.finger.Fingers.lore(tip, "thumb_suit.desc");
             }
         });
     }
@@ -256,7 +257,9 @@ public final class ThumbGear {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
-            tip.add(Component.translatable("item.projectminecraft.tigermark_round.desc").withStyle(ChatFormatting.GRAY));
+            com.slop.projectminecraft.finger.Fingers.how(tip, "tigermark_round.how");
+            com.slop.projectminecraft.finger.Fingers.note(tip, "tigermark_round.from");
+            com.slop.projectminecraft.finger.Fingers.lore(tip, "tigermark_round.desc");
         }
     }
 

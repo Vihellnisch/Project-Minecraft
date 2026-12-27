@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/student",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:ring_jacket"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.suit.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.suit.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:ring/rufo",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.cracked.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.cracked.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

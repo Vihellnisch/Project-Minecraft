@@ -33,6 +33,8 @@ public class ProjectMinecraft {
         com.slop.projectminecraft.abno.scorched.ScorchedItems.init();
         com.slop.projectminecraft.thumb.ThumbGear.init();
         com.slop.projectminecraft.ring.Ring.init(modBus);
+        com.slop.projectminecraft.pinky.Pinky.init(modBus);
+        com.slop.projectminecraft.index.Index.init(modBus);
         com.slop.projectminecraft.abno.mountain.MountainItems.init();
         com.slop.projectminecraft.abno.siltcurrent.SiltItems.init();
         com.slop.projectminecraft.abno.toad.ToadItems.init();
@@ -110,6 +112,10 @@ public class ProjectMinecraft {
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.MiddleKit.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.ThumbKit.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.RingKit.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.PinkyKit.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.IndexKit.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.DistortForm.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.identity.IndexSlips.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.ruins.Facility.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.ruins.Intoxication.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.arsenal.GladiusServer.class);

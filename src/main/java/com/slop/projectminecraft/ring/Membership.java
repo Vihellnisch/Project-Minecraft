@@ -44,6 +44,7 @@ public final class Membership {
 
     public static void setCoils(Player p, int n) {
         tag(p).putInt("coils", Math.max(0, Math.min(3, n)));
+        if (p instanceof ServerPlayer sp) com.slop.projectminecraft.finger.FingerAdvancements.ring(sp);
     }
 
     public static boolean member(Player p) {
@@ -56,6 +57,7 @@ public final class Membership {
 
     public static void setCracked(Player p, boolean c) {
         tag(p).putBoolean("cracked", c);
+        if (p instanceof ServerPlayer sp) com.slop.projectminecraft.finger.FingerAdvancements.ring(sp);
     }
 
     public static int pieces(Player p) {

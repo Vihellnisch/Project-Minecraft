@@ -1036,6 +1036,15 @@ public class Rufo extends PathfinderMob {
 
     // ------------------------------------------------------------------ the end
 
+    /** (Commands: she's beaten, by them.) False with none near to beat. */
+    static boolean win(ServerPlayer p) {
+        Rufo r = p.serverLevel().getEntitiesOfClass(Rufo.class, p.getBoundingBox().inflate(64), Rufo::isAlive).stream().findFirst().orElse(null);
+        if (r == null || r.departing >= 0 || r.act == Act.DEATH) return false;
+        r.dealt.merge(p.getUUID(), r.getHealth(), Float::sum);
+        r.startDeath(p.serverLevel(), p);
+        return true;
+    }
+
     void startDeath(ServerLevel sl, @Nullable Entity by) {
         begin(Act.DEATH, DEATH);
         setHealth(Math.max(1, Math.min(getHealth(), 1)));
@@ -1119,6 +1128,8 @@ public class Rufo extends PathfinderMob {
                 card.setDefaultPickUpDelay();
                 sl.addFreshEntity(card);
             }
+            com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "ring/rufo");
+            if (hunt) com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "ring/invited");
             com.slop.projectminecraft.identity.Identity.firstVision(p, ring);
         }
         if (wing >= 0) Corridor.rufoSlain(sl, wing);

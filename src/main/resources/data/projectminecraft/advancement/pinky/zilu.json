@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:pinky/challenge",
+  "display": {
+    "icon": {
+      "id": "minecraft:bamboo"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.zilu.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.zilu.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

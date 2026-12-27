@@ -1,0 +1,23 @@
+{
+  "parent": "projectminecraft:middle/ink",
+  "display": {
+    "icon": {
+      "id": "minecraft:glow_ink_sac"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.inked.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.inked.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:middle/root",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:book_of_vengeance"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.book.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.book.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

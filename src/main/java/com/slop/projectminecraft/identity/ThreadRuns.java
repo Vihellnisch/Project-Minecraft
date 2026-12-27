@@ -50,6 +50,14 @@ public final class ThreadRuns {
             EntityType<? extends Mob> s = com.slop.projectminecraft.ring.Ring.STUDENT.get();
             return List.of(List.of(s, s), List.of(s, s, s), List.of(s, s, s));
         }
+        if (id == Identity.PINKY) {
+            EntityType<? extends Mob> h = com.slop.projectminecraft.pinky.Pinky.MAO_HARE.get();
+            return List.of(List.of(h, h), List.of(h, h, h), List.of(h, h, h));
+        }
+        if (id == Identity.INDEX) {
+            EntityType<? extends Mob> s = com.slop.projectminecraft.index.Index.PROSELYTE.get();
+            return List.of(List.of(s, s), List.of(s, s, s), List.of(s, s, s, s));
+        }
         if (id != Identity.MIDDLE) return WAVES;
         EntityType<? extends Mob> s = com.slop.projectminecraft.registry.ModEntities.MIDDLE_SIBLING.get();
         return List.of(List.of(s, s), List.of(s, s, s), List.of(s, s, s, s));

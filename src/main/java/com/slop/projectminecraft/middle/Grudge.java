@@ -73,6 +73,7 @@ public final class Grudge {
         f.accept(t);
         p.setData(Middle.DATA, t);
         sync(p);
+        com.slop.projectminecraft.finger.FingerAdvancements.middle(p);
     }
 
     public static void sync(ServerPlayer p) {
@@ -175,6 +176,7 @@ public final class Grudge {
         if (!(event.getPlayer() instanceof ServerPlayer p) || !event.getOriginalStack().is(ModItems.HAIR_COUPON.get())) return;
         if (event.getItemEntity().getOwner() == p) return;                  // your own, dropped and picked back up
         p.playNotifySound(com.slop.projectminecraft.registry.ModSounds.MID_COUPON.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
+        com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "middle/coupon");
         offend(p, Config.GRUDGE_COUPON.get(), "picked up a hair coupon");
     }
 
@@ -234,6 +236,7 @@ public final class Grudge {
                 level.setBlock(at, s, 3);
                 level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5f, 1.6f);
                 say(p, "grudge.tag", ChatFormatting.DARK_PURPLE);
+                com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "middle/tag");
                 ProjectMinecraft.LOGGER.debug("Middle tag at {}", at);
                 return true;
             }

@@ -356,6 +356,15 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue DROP_RIFLE = C.comment("A Soldato's chance to drop his rifle.").defineInRange("dropRifle", 0.06, 0.0, 1.0);
     public static final ModConfigSpec.DoubleValue DROP_SUIT = C.comment("A Soldato's chance to drop a piece of his suit (fedora, coat, trousers or shoes).").defineInRange("dropSuit", 0.05, 0.0, 1.0);
     static { C.pop(); }
+    static { C.push("index"); }
+    /** What a Prescript may ask for. */
+    public enum Cruelty { HARMLESS, NO_PETS_OR_ITEMS, ANYTHING }
+    public static final ModConfigSpec.EnumValue<Cruelty> PRESCRIPT_CRUELTY = C.comment("What the Index's Prescripts may ask of you. ANYTHING: your own pets, bed, house and best things too (the mod never harms them itself, it only gives the order).",
+            "NO_PETS_OR_ITEMS: villagers and other players may still be asked for, what's yours isn't. HARMLESS: nothing cruel.").defineEnum("prescriptCruelty", Cruelty.ANYTHING);
+    public static final ModConfigSpec.IntValue PRESCRIPT_MINUTES = C.comment("Minutes of play between one Prescript ending and the next coming, on average (a third more or less).").defineInRange("prescriptMinutes", 15, 1, 600);
+    public static final ModConfigSpec.DoubleValue PROSELYTE_CHANCE = C.comment("The chance, every 10 seconds at night or round villages, per player who has never worn the blindfold, of a lone Proselyte standing about nearby.").defineInRange("indexLoneChance", 0.08, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue PROCESSION_CHANCE = C.comment("The chance, every 10 seconds at night or round villages, per player, of a Proxy of the Index walking by with five or six Proselytes. They leave you alone if you leave them alone (mostly).").defineInRange("indexWalkChance", 0.06, 0.0, 1.0);
+    static { C.pop(); }
     public static final ModConfigSpec COMMON_SPEC = C.build();
 
     // ---------------- CLIENT (visuals) ----------------

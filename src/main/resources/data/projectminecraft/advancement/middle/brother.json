@@ -1,0 +1,21 @@
+{
+  "parent": "projectminecraft:middle/ricardo",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:lcb_pda"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.brother.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.brother.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:middle/root",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:hair_coupon"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.coupon.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.coupon.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "projectminecraft:ring/corridor",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:ring_thread"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.rufo.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.rufo.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

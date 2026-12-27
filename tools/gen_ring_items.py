@@ -625,9 +625,10 @@ def write_parts(name, P, sub='ring'):
 FACES = {'north': 'front', 'south': 'back', 'west': 'right', 'east': 'left', 'up': 'top', 'down': 'bottom'}
 
 
-def bake_block(name, P, extra=(), extra_tex=None, particle=None, folder='block', yshift=0.0, tint=(), display=None):
+def bake_block(name, P, extra=(), extra_tex=None, particle=None, folder='block', yshift=0.0, tint=(), display=None, turn_children=False):
     """A parts set (root 'body', y 0 the floor, up -y, x and z -8..8) as a block model: every box an element, its faces' UVs the
-    box-layout rectangles (mirrored as the block faces see them). Root parts may turn on one axis by a multiple of 22.5 degrees."""
+    box-layout rectangles (mirrored as the block faces see them). Root parts may turn on one axis by a multiple of 22.5 degrees;
+    with turn_children, so may the children of a part that isn't turned itself (they lose their own turn otherwise)."""
     units = P.s.n // K
     P.s.save(os.path.join(A, 'textures', folder, name + '.png'))
     T = f'projectminecraft:{folder}/{name}'
@@ -636,7 +637,7 @@ def bake_block(name, P, extra=(), extra_tex=None, particle=None, folder='block',
     for p in P.parts:
         par = world[p['parent']]
         piv = par[0] + np.array(p['pivot'], float)
-        rot = p['rot'] if p['parent'] == 'body' else par[1]
+        rot = p['rot'] if p['parent'] == 'body' or turn_children and not any(par[1]) else par[1]
         world[p['name']] = (piv, rot)
         for b in p['boxes']:
             (x, y, z), (w, h, d) = b['from'], b['size']

@@ -21,7 +21,9 @@ public class ThumbBadge extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("item.projectminecraft.thumb_badge.desc", rank).withStyle(ChatFormatting.GRAY));
+        com.slop.projectminecraft.finger.Fingers.how(lines, "thumb_badge.rank", rank);
+        com.slop.projectminecraft.finger.Fingers.how(lines, "thumb_badge.how");
+        com.slop.projectminecraft.finger.Fingers.note(lines, "thumb_badge.but", Respect.MAX);
         lines.add(Component.translatable("item.projectminecraft.thumb_badge.bonus", 4 * rank).withStyle(ChatFormatting.GOLD));
     }
 }

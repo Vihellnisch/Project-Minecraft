@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:thumb/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.slight.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.slight.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

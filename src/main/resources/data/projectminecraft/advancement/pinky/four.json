@@ -1,0 +1,21 @@
+{
+  "parent": "projectminecraft:pinky/lord",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.four.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.four.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

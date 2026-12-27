@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:thumb/salute",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:thumb_coat"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.suit.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.suit.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -289,6 +289,7 @@ public class ThumbSoldato extends Monster {
         hold(pose, 30);
         greetCooldown = cooldown;
         shout(line, true);
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) com.slop.projectminecraft.finger.FingerAdvancements.grant(sp, "thumb/" + line);
         ProjectMinecraft.LOGGER.debug("Soldato {} to {}", line, p.getName().getString());
     }
 

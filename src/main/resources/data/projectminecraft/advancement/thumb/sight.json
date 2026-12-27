@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:thumb/slight",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.sight.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.sight.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

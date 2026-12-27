@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:pinky/lord",
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.blood.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.blood.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

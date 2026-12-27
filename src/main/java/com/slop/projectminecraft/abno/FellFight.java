@@ -180,8 +180,20 @@ public final class FellFight {
 
     // ------------------------------------------------------------------ the loop
 
+    /** Ticks it's been held still (Stasis): its fight stands still with it. */
+    private long held;
+
+    long now(ServerLevel level) {
+        return level.getGameTime() - held;
+    }
+
     void tick(ServerLevel level) {
-        long t = level.getGameTime();
+        if (com.slop.projectminecraft.apocalypse.Stasis.held(f)) {
+            held++;
+            if (f.tickCount % 10 == 0) bars(level);
+            return;
+        }
+        long t = now(level);
         if (f.tickCount % 10 == 0) bars(level);
         boolean anyone = !fighters(level, LEASH).isEmpty();
         if (anyone) lastFighter = t;
@@ -365,7 +377,7 @@ public final class FellFight {
     }
 
     boolean execution(ServerLevel level) {
-        return level.getGameTime() < executionUntil;
+        return now(level) < executionUntil;
     }
 
     /** His rounds against his own soldiers (Limbus: Fatal). */
@@ -585,7 +597,7 @@ public final class FellFight {
 
     float onHurt(DamageSource source, float amount) {
         if (!(f.level() instanceof ServerLevel level)) return amount;
-        if (state == IDLE && source.getEntity() instanceof LivingEntity l && isFighter(l)) begin(level, level.getGameTime());
+        if (state == IDLE && source.getEntity() instanceof LivingEntity l && isFighter(l)) begin(level, now(level));
         if (state == AIM && (shot == SEE || shot >= DESIGNATED) && source.getEntity() != null) {
             clash += amount;
             if (clash >= Config.FELL_CLASH.get().floatValue()) clashWon(level);
@@ -604,7 +616,7 @@ public final class FellFight {
     }
 
     void clashWon(ServerLevel level) {
-        long t = level.getGameTime();
+        long t = now(level);
         f.clearAim();
         sound(level, f.position(), ModSounds.FELL_STAGGER.get(), 3f, 1f);
         level.sendParticles(ParticleTypes.CRIT, f.getX(), f.getY() + 2, f.getZ(), 30, 0.5, 0.5, 0.5, 0.4);
@@ -636,7 +648,7 @@ public final class FellFight {
     }
 
     void stagger(ServerLevel level) {
-        long t = level.getGameTime();
+        long t = now(level);
         state = STAGGERED;
         until = t + 160;
         shield = 0;
@@ -668,7 +680,7 @@ public final class FellFight {
 
     /** Soldiers climb out of the mud round the mound: the Head Manager and two veterans, or (reinforcing) one veteran. */
     void summon(ServerLevel level, boolean manager) {
-        lastSummon = level.getGameTime();
+        lastSummon = now(level);
         int n = manager ? 3 : 1;
         for (int i = 0; i < n; i++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = 6 + level.random.nextDouble() * 7;
@@ -689,7 +701,7 @@ public final class FellFight {
     /** Phase 2: while fewer than {@link #SQUAD} of his soldiers stand, another climbs out every {@link #REINFORCE} ticks. */
     void soldiersTick(ServerLevel level) {
         if (f.tickCount % 20 != 0) return;
-        long t = level.getGameTime();
+        long t = now(level);
         if (aliveSoldiers(level) < SQUAD && phase2 && state != SUMMON && state != STAGGERED && t - lastSummon >= REINFORCE) {
             summon(level, false);
             sound(level, f.position(), ModSounds.FELL_SUMMON.get(), 2.5f, 1.1f);
@@ -752,7 +764,7 @@ public final class FellFight {
             fight.mark = null;
             f.setMark(null);
             if (byHim) {
-                fight.executionUntil = level.getGameTime() + 200;
+                fight.executionUntil = fight.now(level) + 200;
                 fight.hint(level, "Designated Execution: he spent his own soldier, and grows faster and harder");
             } else fight.loseSetting(level, "Someone else took his target.");
         }
@@ -767,7 +779,7 @@ public final class FellFight {
      * see (cover stops them; Bleed), and over every fighter farther off a circle opens and rains rounds on them.
      */
     void allyKilled(ServerLevel level, GCorpSoldier s) {
-        long t = level.getGameTime();
+        long t = now(level);
         Vec3 c = s.getBoundingBox().getCenter();
         float m = mult(level);
         tracer(level, c, c.add(0, 0.01, 0), 5);

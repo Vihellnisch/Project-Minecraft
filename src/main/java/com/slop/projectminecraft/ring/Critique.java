@@ -240,10 +240,13 @@ public final class Critique {
         painter.sendSystemMessage(Component.translatable("block.projectminecraft.blood_canvas.marks", r.coverage(), r.colours(), r.structure(), r.rare(), r.total())
                 .withStyle(ChatFormatting.DARK_GRAY));
 
+        if (r.plagiarised()) com.slop.projectminecraft.finger.FingerAdvancements.grant(painter, "ring/copy");
         if (g == 0) {
+            com.slop.projectminecraft.finger.FingerAdvancements.grant(painter, "ring/fail");
             int fails = Membership.fails(painter) + 1;
             if (fails >= Membership.FAILS_TO_DIE) {
                 Membership.setFails(painter, 0);
+                com.slop.projectminecraft.finger.FingerAdvancements.grant(painter, "ring/third");
                 say(partner != null ? partner : lead, line(rand, "execute", 3), name);
                 return true;
             }
@@ -259,7 +262,10 @@ public final class Critique {
         if (!painter.getOffhandItem().isEmpty() && painter.getOffhandItem().is(Ring.BLOOD_BRUSH.get())) brush = painter.getOffhandItem();
         if (!brush.isEmpty() && Blood.add(brush, RARE[rand.nextInt(RARE.length)], true, 6 + g * 2))
             painter.sendSystemMessage(Component.translatable("projectminecraft.ring.gift_blood").withStyle(ChatFormatting.LIGHT_PURPLE));
-        if (g >= Grading.B_PLUS) give(painter, new ItemStack(Ring.CORRIDOR_PASS.get()));
+        if (g >= Grading.B_PLUS) {
+            com.slop.projectminecraft.finger.FingerAdvancements.grant(painter, "ring/pass");
+            give(painter, new ItemStack(Ring.CORRIDOR_PASS.get()));
+        }
         if (g >= Grading.A_MINUS) {
             Corridor.Members.get(painter.server).add(painter, be.data());
             if (!Membership.member(painter)) {

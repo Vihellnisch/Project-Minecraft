@@ -95,6 +95,7 @@ public final class RingEffects {
         e.removeEffect(BLEU);
         e.removeEffect(TOUCHE);
         e.addEffect(new MobEffectInstance(PALETTE, PALETTE_T, n - 1));
+        if (e.getKillCredit() instanceof ServerPlayer by && by != e) com.slop.projectminecraft.finger.FingerAdvancements.grant(by, "ring/palette");
         sl.sendParticles(RED, e.getX(), e.getY(0.6), e.getZ(), 16, 0.4, 0.5, 0.4, 0);
         sl.sendParticles(BLUE, e.getX(), e.getY(0.6), e.getZ(), 16, 0.4, 0.5, 0.4, 0);
         sl.sendParticles(GOLD, e.getX(), e.getY(0.6), e.getZ(), 16, 0.4, 0.5, 0.4, 0);

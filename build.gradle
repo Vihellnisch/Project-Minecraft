@@ -100,6 +100,9 @@ neoForge {
             systemProperty 'projectminecraft.tour.middle', System.getProperty('tourMiddle', 'false')
             systemProperty 'projectminecraft.tour.thumb', System.getProperty('tourThumb', 'false')
             systemProperty 'projectminecraft.tour.ring', System.getProperty('tourRing', 'false')
+            systemProperty 'projectminecraft.tour.pinky', System.getProperty('tourPinky', 'false')
+            systemProperty 'projectminecraft.tour.index', System.getProperty('tourIndex', 'false')
+            systemProperty 'projectminecraft.tour.texts', System.getProperty('tourTexts', '')
             systemProperty 'projectminecraft.tour.only', System.getProperty('tourOnly', '')
             systemProperty 'projectminecraft.tour.dreamOnly', System.getProperty('dreamOnly', '')
         }
@@ -159,6 +162,9 @@ configurations {
 dependencies {
     // Curios is optional: Black Silence goes in its hands slot when it's installed
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    tourCompileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    // (tours run without it; -PtourCurios: with it)
+    if (project.hasProperty('tourCurios')) tourRuntimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     // JEI in dev runs only (localRuntime: not in the jar, not a dependency)
     localRuntime "mezz.jei:jei-1.21.1-neoforge:19.76.1.484"

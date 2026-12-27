@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/fail",
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_sword"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.third.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.third.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

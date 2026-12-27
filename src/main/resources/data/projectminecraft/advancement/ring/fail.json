@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/signed",
+  "display": {
+    "icon": {
+      "id": "minecraft:dead_bush"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.fail.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.fail.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

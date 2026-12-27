@@ -1,0 +1,21 @@
+{
+  "parent": "projectminecraft:pinky/yield",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:lcb_pda"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.lord.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.lord.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

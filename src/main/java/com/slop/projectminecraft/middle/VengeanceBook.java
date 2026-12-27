@@ -129,6 +129,8 @@ public final class VengeanceBook {
             list.add(new Entry(key, name, stacks));
         }
         save(b, list);
+        com.slop.projectminecraft.finger.FingerAdvancements.grant(owner, "middle/book");
+        if (stacks >= MAX_STACKS) com.slop.projectminecraft.finger.FingerAdvancements.grant(owner, "middle/filled");
         owner.displayClientMessage(Component.translatable("msg.projectminecraft.middle.book.written", name, stacks).withStyle(ChatFormatting.LIGHT_PURPLE), true);
         owner.level().playSound(null, owner.blockPosition(), com.slop.projectminecraft.registry.ModSounds.MID_BOOK.get(), SoundSource.PLAYERS, 0.6f, 1.1f);
         return true;

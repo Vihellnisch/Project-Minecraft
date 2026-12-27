@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_dye"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.blood.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.blood.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

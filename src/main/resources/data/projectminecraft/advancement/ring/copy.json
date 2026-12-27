@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/fail",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.copy.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.copy.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

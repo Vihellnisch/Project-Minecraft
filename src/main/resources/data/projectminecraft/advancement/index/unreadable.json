@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:index/obeyed",
+  "display": {
+    "icon": {
+      "id": "minecraft:ink_sac"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.unreadable.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.unreadable.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

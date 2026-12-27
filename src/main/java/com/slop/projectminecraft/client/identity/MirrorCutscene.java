@@ -58,6 +58,8 @@ final class MirrorCutscene {
         if (s.w() == com.slop.projectminecraft.identity.Identity.MIDDLE) c.front = CARD_FRONT_MIDDLE;
         if (s.w() == com.slop.projectminecraft.identity.Identity.THUMB) c.front = CARD_FRONT_THUMB;
         if (s.w() == com.slop.projectminecraft.identity.Identity.RING) c.front = CARD_FRONT_RING;
+        if (s.w() == com.slop.projectminecraft.identity.Identity.PINKY) c.front = CARD_FRONT_PINKY;
+        if (s.w() == com.slop.projectminecraft.identity.Identity.INDEX) c.front = CARD_FRONT_INDEX;
         float x0 = s.mcx - s.mw / 2f, x1 = s.mcx + s.mw / 2f;
         c.cracks = cracks(new Random().nextLong(), s.mcx, s.mtop + s.mh * 0.42f, 14, s.mh, 5, x0 + 2, s.mtop + 2, x1 - 2, s.mtop + s.mh - 2);
         return c;

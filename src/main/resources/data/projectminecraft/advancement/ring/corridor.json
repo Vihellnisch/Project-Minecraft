@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/pass",
+  "display": {
+    "icon": {
+      "id": "minecraft:birch_door"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.corridor.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.corridor.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -60,6 +60,11 @@ public final class Respect {
         return data(p).getBoolean("beaten");
     }
 
+    /** How many times they've finished Lei Heng (not spared him). */
+    public static int wins(Player p) {
+        return data(p).getInt("wins");
+    }
+
     static long day(Level level) {
         return level.getServer() == null ? 0 : level.getServer().overworld().getDayTime() / 24000L;
     }
@@ -68,6 +73,7 @@ public final class Respect {
         CompoundTag t = data(p).copy();
         f.accept(t);
         p.setData(DATA, t);
+        com.slop.projectminecraft.finger.FingerAdvancements.thumb(p);
     }
 
     static void say(ServerPlayer p, String key, ChatFormatting style) {
@@ -81,7 +87,8 @@ public final class Respect {
         long today = day(p.level());
         edit(p, t -> {
             t.putInt("infractions", to);
-            t.putLong("offenceDay", today);
+            // (at the top already, more of the same doesn't hold off the days' forgetting: a war you can't win by fighting on)
+            if (to > before) t.putLong("offenceDay", today);
             t.putLong("checkedDay", Math.max(t.getLong("checkedDay"), today));
         });
         ProjectMinecraft.LOGGER.debug("Thumb infractions {} -> {} for {} ({})", before, to, p.getName().getString(), why);

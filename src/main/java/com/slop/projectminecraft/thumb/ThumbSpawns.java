@@ -40,6 +40,8 @@ public final class ThumbSpawns {
 
     static final Map<UUID, UUID> HUNTING = new HashMap<>();
     static final Map<UUID, Long> NEXT = new HashMap<>();
+    /** (No new squad for a player till then: 5 minutes after one at 0 Infractions, down to 2½ at 5.) */
+    static final Map<UUID, Long> SQUAD_NEXT = new HashMap<>();
 
     static boolean night(Level level) {
         long t = level.getServer().overworld().getDayTime() % 24000L;
@@ -59,14 +61,17 @@ public final class ThumbSpawns {
                 if (brawl(p) > 0) continue;
             }
             if (!Config.THUMB_SPAWNS.get() || !night && !village && inf < Respect.ON_SIGHT) continue;
+            if (level.getGameTime() < SQUAD_NEXT.getOrDefault(p.getUUID(), 0L)) continue;
             double chance = Config.THUMB_CHANCE.get() * (1 + inf * 0.25) * (night && village ? 1.5 : 1);
             if (level.random.nextDouble() >= chance) continue;
             if (near(p, 64) != null || Ricardo.near(p, 64) != null) continue;
-            if (level.getEntitiesOfClass(ThumbSoldato.class, p.getBoundingBox().inflate(64)).size() >= 3 + inf / 2) continue;
+            // (one squad at a time: the last one has to be dealt with, or have wandered off, first)
+            if (!level.getEntitiesOfClass(ThumbSoldato.class, p.getBoundingBox().inflate(64), s -> !s.support).isEmpty()) continue;
             Vec3 at = hiddenSpot(level, p, 20, 32);
             if (at == null) continue;
             int n = 2 + level.random.nextInt(2);
             squad(level, at, n, null, p);
+            SQUAD_NEXT.put(p.getUUID(), level.getGameTime() + 6000L - inf * 600L);
             ProjectMinecraft.LOGGER.debug("Thumb: {} Soldati near {} (infractions {})", n, p.getName().getString(), inf);
         }
     }
@@ -136,6 +141,7 @@ public final class ThumbSpawns {
     public static void clearStatics() {
         HUNTING.clear();
         NEXT.clear();
+        SQUAD_NEXT.clear();
     }
 
     public static void reset(ServerPlayer p) {
@@ -172,6 +178,7 @@ public final class ThumbSpawns {
                 m.brawl = true;
                 if (!thumb.isEmpty()) m.setTarget(thumb.get(level.random.nextInt(thumb.size())));
             }
+            com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "thumb/brawl");
             p.displayClientMessage(Component.translatable("msg.projectminecraft.thumb.brawl").withStyle(ChatFormatting.GOLD), true);
             ProjectMinecraft.LOGGER.info("Thumb: the Middle and the Thumb come to blows near {} ({} vs {})", p.getName().getString(), middle, thumb.size());
             return thumb.size() + middle;

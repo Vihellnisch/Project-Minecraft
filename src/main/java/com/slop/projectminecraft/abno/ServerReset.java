@@ -13,6 +13,9 @@ public final class ServerReset {
         WorkConsoleBlockEntity.WORKING.clear();
         com.slop.projectminecraft.thumb.ThumbSpawns.clearStatics();
         com.slop.projectminecraft.ring.RufoHunt.reset();
+        com.slop.projectminecraft.index.PrescriptTracker.clearStatics();
+        com.slop.projectminecraft.index.Loom.clearStatics();
+        com.slop.projectminecraft.index.PrescriptTracker.clearSpawns();
         com.slop.projectminecraft.ring.Corridor.clearStatics();
         com.slop.projectminecraft.thumb.LeiHengDebt.clearStatics();
         com.slop.projectminecraft.thumb.ThumbGear.clearStatics();
@@ -43,6 +46,8 @@ public final class ServerReset {
         com.slop.projectminecraft.identity.MiddleKit.clearStatics();
         com.slop.projectminecraft.identity.ThumbKit.clearStatics();
         com.slop.projectminecraft.identity.RingKit.clearStatics();
+        com.slop.projectminecraft.identity.PinkyKit.clearStatics();
+        com.slop.projectminecraft.identity.IndexKit.clearStatics();
         com.slop.projectminecraft.abno.Enkephalin.clearStatics();
     }
 }

@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:index/yan",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:forgers_stamp"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.forged.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.forged.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

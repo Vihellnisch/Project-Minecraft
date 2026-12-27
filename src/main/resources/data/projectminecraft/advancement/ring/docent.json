@@ -1,0 +1,25 @@
+{
+  "parent": "projectminecraft:ring/student",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:the_ring",
+      "components": {
+        "minecraft:custom_data": {
+          "coils": 2
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.docent.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.docent.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

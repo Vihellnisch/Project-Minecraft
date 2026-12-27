@@ -140,6 +140,7 @@ public final class LCorpTour {
                 else if (st[0].equals("mountain_look")) mountainLook(mc, server, t - at);
                 else if (st[0].equals("mountain_unit")) mountainUnit(mc, server, t - at);
                 else if (st[0].equals("mountain_breach")) mountainBreach(mc, server, t - at);
+                else if (st[0].equals("carve_breach")) carveBreach(mc, server, t - at);
                 else if (st[0].equals("mountain_gear")) mountainGear(mc, server, t - at);
                 else if (st[0].equals("mountain_resonance")) mountainResonance(mc, server, t - at);
                 else if (st[0].equals("silt_look")) siltLook(mc, server, t - at);
@@ -162,6 +163,7 @@ public final class LCorpTour {
                 else if (st[0].equals("tool_copies")) toolCopies(mc, server, t - at);
                 else if (st[0].equals("onesin_unit")) oneSinUnit(mc, server, t - at);
                 else if (st[0].equals("scorched_breach")) scorchedBreach(mc, server, t - at);
+                else if (st[0].equals("stasis_hold")) stasisHold(mc, server, t - at);
                 else if (st[0].equals("scorched_unit")) scorchedUnit(mc, server, t - at);
                 else if (st[0].equals("onesin_gear")) oneSinGear(mc, server, t - at);
                 else if (st[0].equals("scorched_strike")) scorchedStrike(mc, server, t - at);
@@ -215,6 +217,7 @@ public final class LCorpTour {
         STOPS.add(new String[]{"mountain_look", "560"});
         STOPS.add(new String[]{"mountain_unit", "500"});
         STOPS.add(new String[]{"mountain_breach", "1160"});
+        STOPS.add(new String[]{"carve_breach", "940"});
         STOPS.add(new String[]{"mountain_gear", "270"});
         STOPS.add(new String[]{"mountain_resonance", "390"});
         STOPS.add(new String[]{"silt_look", "560"});
@@ -237,6 +240,7 @@ public final class LCorpTour {
         STOPS.add(new String[]{"tool_copies", "160"});
         STOPS.add(new String[]{"onesin_unit", "760"});
         STOPS.add(new String[]{"scorched_breach", "3000"});
+        STOPS.add(new String[]{"stasis_hold", "620"});
         STOPS.add(new String[]{"scorched_unit", "500"});
         STOPS.add(new String[]{"onesin_gear", "340"});
         STOPS.add(new String[]{"scorched_strike", "240"});
@@ -1696,6 +1700,102 @@ public final class LCorpTour {
         g.setNoAi(true);
         level.addFreshEntity(g);
         mbProps.add(g);
+    }
+
+    /**
+     * The Lord of Hongyuan's Carve (its cutscene) on the ones whose breach moves them, out in the main room: the Mountain grown to
+     * one with You, the Dreaming Current with Si: held still, hurt, and at it again after. Grown to three: no cutscene.
+     */
+    static Vec3 carveSpot, carveYou;
+
+    static void carveBreach(Minecraft mc, MinecraftServer server, int w) {
+        boolean first = w < 340 || w >= 680, grown = w >= 680;
+        int t = w % 340;
+        String name = grown ? "mountain3" : first ? "mountain1" : "dreaming3";
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            int c = first ? LCorpRuinsPiece.MOUNTAIN_Z : LCorpRuinsPiece.UNIT_Z[LCorpRuinsPiece.DREAMING_UNIT];
+            if (!(level.getBlockEntity(piece.world(LCorpRuinsPiece.UNIT_FRONT - 1, 1, c - (first ? 6 : 4))) instanceof com.slop.projectminecraft.abno.WorkConsoleBlockEntity be)) return;
+            if (t == 0) {
+                server.setDifficulty(Difficulty.NORMAL, true);
+                level.setDayTime(14000);
+                p.setGameMode(GameType.CREATIVE);
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 100000, 0, false, false));
+                look(p, at(37.0, 3.0, c - 3.5), at(44.5, 1.5, c + 0.5));
+                if (first) be.profile().keepInUnit(be, level);
+                else be.addQliphoth(-5);
+            }
+            if (t >= 10 && t <= 60 && t % 10 == 0 && be.event() == null) be.profile().meltdown(be, level);
+            var mb = be.event() instanceof com.slop.projectminecraft.abno.mountain.MountainBreach b ? b : null;
+            var db = be.event() instanceof com.slop.projectminecraft.abno.dreaming.DreamingBreach b ? b : null;
+            net.minecraft.world.entity.Mob m = mb != null ? mb.mountain() : db != null ? db.shark() : null;
+            if (m == null) {
+                if (t % 40 == 20) log("carve_breach: " + name + " +" + t + ": no breach");
+                return;
+            }
+            int kind = first ? com.slop.projectminecraft.pinky.Adept.YOU : com.slop.projectminecraft.pinky.Adept.SI;
+            if (t == 80) {
+                // where in the halls there'd be room for it on one so wide, by Adept; and the one nearest the main room's middle
+                carveSpot = null;
+                int[] got = new int[4];
+                int of = 0;
+                double best = 1e9;
+                float wide = Math.max(0, (m.getBbWidth() - 1) / 2);
+                for (int x = 1; x < LCorpRuinsPiece.WIDTH - 1; x += 2)
+                    for (int z = 1; z < LCorpRuinsPiece.DEPTH - 1; z += 2) {
+                        Vec3 v = at(x + 0.5, 1.0, z + 0.5), me = at(x + 0.5 + 1.5 + wide, 1.0, z + 0.5), ad = at(x + 0.5 - 1.5 - wide, 1.0, z + 0.5);
+                        if (!level.noCollision(m, m.getDimensions(m.getPose()).makeBoundingBox(v).deflate(0.05))) continue;
+                        double roof = level.clip(new net.minecraft.world.level.ClipContext(v.add(0, 1, 0), v.add(0, 10, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, m)).getLocation().y - v.y;
+                        if (roof > 9.9) continue;     // (outside)
+                        of++;
+                        float high = (float) Math.min(6, roof - 2.6);
+                        if (high < 2) continue;
+                        for (int k = 0; k < 4; k++) {
+                            if (com.slop.projectminecraft.identity.CarveScene.room(p, me, v, ad, k, wide, high) == null) continue;
+                            got[k]++;
+                            double d = Math.abs(x - 22) + Math.abs(z - 25);
+                            if (k == kind && d < best) {
+                                best = d;
+                                carveSpot = v;
+                                carveYou = me;
+                            }
+                        }
+                    }
+                log(String.format("carve_breach: %s: %.1f wide, %s: room at %d %d %d %d of %d spots (mao wu you si); %s", name, m.getBbWidth(), mb != null ? mb.phaseName() + " " + mb.mountain().balls() : db.phaseName(), got[0], got[1], got[2], got[3], of, carveSpot));
+            }
+            Vec3 spot = carveSpot != null ? carveSpot : at(20.5, 1.0, 25.0), you = (carveSpot != null ? carveYou : at(26.5, 1.0, 25.0)).add(0, p.getEyeHeight(), 0);
+            if (t == 95) {
+                if (mb != null) for (int n = 0; n < 9 && mb.mountain().balls() < (grown ? 3 : 1); n++) mb.tourAte();
+                p.getInventory().clearContent();
+                p.getInventory().add(new net.minecraft.world.item.ItemStack(com.slop.projectminecraft.registry.ModItems.LCB_PDA.get()));
+                server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(2), "projectminecraft pinky lord 3");
+                look(p, you, spot.add(0, 1, 0));
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.setGameMode(GameType.SURVIVAL);
+                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 4, false, false));
+            }
+            if (t == 118) {
+                m.moveTo(spot.x, spot.y, spot.z, 0, 0);
+                m.getNavigation().stop();
+                com.slop.projectminecraft.identity.PinkyKit.tourReady(p);
+                com.slop.projectminecraft.identity.PinkyKit.tourTier(p, 3);
+                com.slop.projectminecraft.identity.PinkyKit.tourContamination(p, 2);
+                com.slop.projectminecraft.identity.PinkyKit.tourNext(p, kind);
+                // (still while the Adept answers, too: else he dashes off out of their reach)
+                com.slop.projectminecraft.apocalypse.Stasis.holdOne(level, m, 75);
+                look(p, you, spot.add(0, 1, 0));
+            }
+            if (t == 120) com.slop.projectminecraft.identity.PinkyKit.use(p, true);
+            if (t > 120 && t < 190) level.getEntitiesOfClass(com.slop.projectminecraft.pinky.Adept.class, p.getBoundingBox().inflate(40)).forEach(a -> a.setInvulnerable(true));
+            if (t >= 120 && t % 10 == 0) log(String.format("carve_breach: %s +%d: %s | %s held %b at %.2f %.2f %.2f hp %.0f of %.0f | you hp %.0f clear %b", name, t, com.slop.projectminecraft.identity.PinkyKit.debug(p).replace('\n', ' '),
+                    mb != null ? mb.phaseName() : db.phaseName(), com.slop.projectminecraft.apocalypse.Stasis.held(m), m.getX() - spot.x, m.getY() - spot.y, m.getZ() - spot.z, m.getHealth(), m.getMaxHealth(), p.getHealth(), level.noCollision(p)));
+            if (t == 338 && !grown) {
+                be.profile().keepInUnit(be, level);
+                m.discard();
+            }
+        });
+        if (com.slop.projectminecraft.client.CinematicCamera.active() && t > 120 && t % 2 == 0) grab(mc, "tour_pinky_00_pinky_carve_" + name + String.format("_f%03d", t));
     }
 
     /** Where along the corridor (local z) it is. */
@@ -6256,6 +6356,39 @@ public final class LCorpTour {
             onServer(server, p -> look(p, at(40.5, 2.62, c + 0.5), at(52.5, 2.6, c + 0.5)));
         }
         if (w == 80) grab(mc, "tour_ruins_reform");
+    }
+
+    /** Held still as a cutscene holds its target (Stasis), for five seconds each: Scorched Girl on her way out, then Der Freischütz aiming. */
+    static void stasisHold(Minecraft mc, MinecraftServer server, int w) {
+        onServer(server, p -> {
+            ServerLevel level = p.serverLevel();
+            var her = (com.slop.projectminecraft.abno.WorkConsoleBlockEntity) level.getBlockEntity(piece.world(LCorpRuinsPiece.UNIT_FRONT - 1, 1, LCorpRuinsPiece.SCORCHED_Z - 4));
+            int c = LCorpRuinsPiece.UNIT_Z[LCorpRuinsPiece.SEALED_UNIT];
+            var his = (com.slop.projectminecraft.abno.WorkConsoleBlockEntity) level.getBlockEntity(piece.world(LCorpRuinsPiece.UNIT_FRONT - 1, 1, c - 4));
+            if (w == 0) {
+                server.setDifficulty(Difficulty.NORMAL, true);
+                p.setGameMode(GameType.CREATIVE);
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 100000, 0, false, false));
+                look(p, at(37.0, 2.62, 21.5), at(40.5, 2.0, 34.5));
+                her.profile().keepInUnit(her, level);
+            }
+            if (w == 20) her.profile().meltdown(her, level);
+            if (w > 20 && w <= 260 && her.event() instanceof com.slop.projectminecraft.abno.scorched.ScorchedBreach b && b.girl() != null) {
+                if (w == 100) com.slop.projectminecraft.apocalypse.Stasis.holdOne(level, b.girl(), 100);
+                if (w % 20 == 0) log(String.format("stasis: scorched +%d held %b phase %s at %.2f %.2f anim %s", w, com.slop.projectminecraft.apocalypse.Stasis.held(b.girl()), b.phaseName(), b.girl().getX(), b.girl().getZ(), com.slop.projectminecraft.abno.scorched.ScorchedGirl.ANIMS[b.girl().anim()]));
+            }
+            if (w == 262) her.profile().keepInUnit(her, level);
+            if (w == 270) look(p, at(40.5, 2.62, c + 0.5), at(52.5, 2.6, c + 0.5));
+            if (w == 280 || w == 284) his.action(p, com.slop.projectminecraft.abno.WorkConsoleBlockEntity.SUPPRESS);
+            var f = his.fight();
+            if (w > 280 && f != null) {
+                p.setHealth(p.getMaxHealth());
+                if (w == 380 && f.bossEntity() != null) com.slop.projectminecraft.apocalypse.Stasis.holdOne(level, f.bossEntity(), 100);
+                if (w % 10 == 0) log(String.format("stasis: freischutz +%d held %b bullet %d phase %d left %d age %d", w, f.bossEntity() != null && com.slop.projectminecraft.apocalypse.Stasis.held(f.bossEntity()), f.bullet(), f.phase(), f.windowLeft(), f.attackAge()));
+            }
+        });
     }
 
     /** The suppression from start to egg: every bullet in turn (a screenshot each), staggered each time he lowers the rifle. */

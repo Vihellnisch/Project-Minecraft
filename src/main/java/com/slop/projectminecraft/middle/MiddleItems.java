@@ -61,7 +61,10 @@ public final class MiddleItems {
 
         @Override
         public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.projectminecraft.gold_chain_link.desc").withStyle(ChatFormatting.GRAY));
+            com.slop.projectminecraft.finger.Fingers.how(lines, "gold_chain_link.how");
+            com.slop.projectminecraft.finger.Fingers.how(lines, "gold_chain_link.back");
+            com.slop.projectminecraft.finger.Fingers.worth(lines, "gold_chain_link.worth");
+            com.slop.projectminecraft.finger.Fingers.lore(lines, "gold_chain_link.desc");
         }
     }
 
@@ -87,7 +90,9 @@ public final class MiddleItems {
 
         @Override
         public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.projectminecraft.hair_coupon.desc").withStyle(ChatFormatting.GRAY));
+            com.slop.projectminecraft.finger.Fingers.how(lines, "hair_coupon.how");
+            com.slop.projectminecraft.finger.Fingers.note(lines, "hair_coupon.found");
+            com.slop.projectminecraft.finger.Fingers.lore(lines, "hair_coupon.desc");
         }
     }
 
@@ -105,7 +110,9 @@ public final class MiddleItems {
 
         @Override
         public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.projectminecraft.enhancement_ink.desc").withStyle(ChatFormatting.GRAY));
+            com.slop.projectminecraft.finger.Fingers.how(lines, "enhancement_ink.how");
+            com.slop.projectminecraft.finger.Fingers.note(lines, "enhancement_ink.cost");
+            com.slop.projectminecraft.finger.Fingers.lore(lines, "enhancement_ink.desc");
         }
     }
 
@@ -125,8 +132,11 @@ public final class MiddleItems {
         @Override
         public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
             int n = VengeanceBook.entries(s).size();
-            lines.add(Component.translatable("item.projectminecraft.book_of_vengeance.desc").withStyle(ChatFormatting.GRAY));
+            com.slop.projectminecraft.finger.Fingers.how(lines, "book_of_vengeance.how");
+            com.slop.projectminecraft.finger.Fingers.how(lines, "book_of_vengeance.read");
+            com.slop.projectminecraft.finger.Fingers.worth(lines, "book_of_vengeance.worth", VengeanceBook.MAX_STACKS);
             if (n > 0) lines.add(Component.translatable("item.projectminecraft.book_of_vengeance.names", n).withStyle(ChatFormatting.LIGHT_PURPLE));
+            com.slop.projectminecraft.finger.Fingers.lore(lines, "book_of_vengeance.desc");
         }
 
         @Override

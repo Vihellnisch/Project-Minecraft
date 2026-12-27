@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:pinky/orders",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.teacher.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.teacher.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:middle/ricardo",
+  "display": {
+    "icon": {
+      "id": "minecraft:shears"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.again.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.again.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

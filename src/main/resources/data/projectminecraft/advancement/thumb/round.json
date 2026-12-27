@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:thumb/five",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:tigermark_round"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.round.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.round.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

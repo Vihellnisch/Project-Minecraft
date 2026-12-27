@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:index/worn",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:index_slip",
+      "components": {
+        "minecraft:custom_data": {
+          "state": 2
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.torn.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.torn.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

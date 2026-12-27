@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:pinky/bolus",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:jin_gang_case"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.jingang.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.jingang.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

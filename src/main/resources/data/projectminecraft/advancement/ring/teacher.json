@@ -1,0 +1,21 @@
+{
+  "parent": "projectminecraft:ring/rufo",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:lcb_pda"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.teacher.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.teacher.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

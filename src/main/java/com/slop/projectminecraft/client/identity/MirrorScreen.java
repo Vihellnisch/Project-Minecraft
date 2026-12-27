@@ -41,7 +41,7 @@ public class MirrorScreen extends Screen {
         }
     }
 
-    static final int LIST = 5;
+    static final int LIST = 6;
     static final String[] ROMAN = {"I", "II", "III"};
     /** Wild Hunt Heathcliff's skills, by their sins in Limbus: Wrath, Envy, Gloom, Gloom, Lust (the defence, O Dullahan). */
     static final String[][] SKILLS_W = {{"beheading", "procession", "requiem", "lament", "dullahan"},
@@ -52,20 +52,30 @@ public class MirrorScreen extends Screen {
             {"double_slash", "triple_slash", "tanglecleaver", "flurry", "burning_up"},
             // the Ring Fauvist Docent's: Vehement Overpainting (Gloom), Expression of Primary Colors (Envy), Déchaînement Brutal and
             // Burst Forth (Lust), Trimming the Medium (Lust, the defence)
-            {"overpainting", "primary_colors", "dechainement", "burst_forth", "trimming"}};
+            {"overpainting", "primary_colors", "dechainement", "burst_forth", "trimming"},
+            // the Lord of Hongyuan's: I Wish to Open the Path, Tarnished Blood's Absolute Cleaver, Answer Me, Heishou Packs, I Carve the
+            // Path of a Lord (Lonesome Stand), Heishou Keenclaw (the defence)
+            {"open_path", "absolute_cleaver", "answer_me", "carve_path", "keenclaw"},
+            {"volition", "will", "brand", "distortion", "faith"}};
     static final int[][] SIN_W = {{0xFFE0322A, 0xFF9A4AD8, 0xFF2AA6C8, 0xFF2AA6C8, 0xFFF08A24},
             {0xFFE0322A, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF9A4AD8},
             {0xFFE8B830, 0xFFF08A24, 0xFFE0322A, 0xFFE0322A, 0xFFE8B830},
-            {0xFF2AA6C8, 0xFF9A4AD8, 0xFFF08A24, 0xFFF08A24, 0xFFF08A24}};
-    static final int[][] COINS_W = {{2, 3, 2, 2, 2}, {3, 2, 3, 2, 1}, {2, 3, 3, 5, 1}, {1, 2, 4, 4, 2}};
+            {0xFF2AA6C8, 0xFF9A4AD8, 0xFFF08A24, 0xFFF08A24, 0xFFF08A24},
+            // (Gloom, Gluttony, Pride, Pride, Gluttony)
+            {0xFF2AA6C8, 0xFF86AC2C, 0xFF3A62D8, 0xFF3A62D8, 0xFF86AC2C},
+            // (Gloom, Pride, Envy, Envy, Pride)
+            {0xFF2AA6C8, 0xFF3A62D8, 0xFF9A4AD8, 0xFF9A4AD8, 0xFF3A62D8}};
+    static final int[][] COINS_W = {{2, 3, 2, 2, 2}, {3, 2, 3, 2, 1}, {2, 3, 3, 5, 1}, {1, 2, 4, 4, 2}, {3, 3, 1, 5, 3}, {3, 1, 1, 4, 2}};
     static final String[][] RANK_W = {{"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "III", "DEF"},
-            {"I", "II", "III", "III", "DEF"}};
+            {"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "III", "DEF"}, {"I", "II", "III", "EX", "DEF"}};
     static final ResourceLocation[][] GLYPH_W = {
             {tex("skill_beheading"), tex("skill_procession"), tex("skill_requiem"), tex("skill_lament"), tex("skill_dullahan")},
             {tex("skill_kicking"), tex("skill_watch_back"), tex("skill_coupons"), tex("skill_extermination"), tex("skill_payback")},
             {tex("skill_double_slash"), tex("skill_triple_slash"), tex("skill_tanglecleaver"), tex("skill_flurry"), tex("skill_burning_up")},
-            {tex("skill_overpainting"), tex("skill_primary_colors"), tex("skill_dechainement"), tex("skill_burst_forth"), tex("skill_trimming")}};
-    static final ResourceLocation ICON_TATTOO = tex("icon_tattoo"), ICON_ROUND = tex("icon_round");
+            {tex("skill_overpainting"), tex("skill_primary_colors"), tex("skill_dechainement"), tex("skill_burst_forth"), tex("skill_trimming")},
+            {tex("skill_open_path"), tex("skill_absolute_cleaver"), tex("skill_answer_me"), tex("skill_carve_path"), tex("skill_keenclaw")},
+            {tex("skill_volition"), tex("skill_will"), tex("skill_brand"), tex("skill_distortion"), tex("skill_faith")}};
+    static final ResourceLocation ICON_TATTOO = tex("icon_tattoo"), ICON_ROUND = tex("icon_round"), ICON_COIL = tex("icon_coil"), ICON_BOLUS = tex("icon_bolus");
 
     /** The selected world's (the Wild Hunt's for the ones the Mirror can't reach). */
     int w() {
@@ -95,7 +105,8 @@ public class MirrorScreen extends Screen {
     /** A skill chained until tier III: the Wild Hunt's Requiem and Lament, the Big Brother's HAIR COUPONS and EXTERMINATION (the
      *  Docent's Déchaînement Brutal is hers from the start: only Burst Forth waits). */
     boolean tierLocked(int i) {
-        if (w() == Identity.RING) return tier() < 3 && i == 3;
+        if (w() == Identity.RING || w() == Identity.INDEX) return tier() < 3 && i == 3;     // (the Messenger: Distortion)
+        if (w() == Identity.PINKY) return false;     // (his moves are all his from the start; the upties add to them)
         return tier() < 3 && i >= 2 && i <= 3;
     }
 
@@ -139,7 +150,7 @@ public class MirrorScreen extends Screen {
 
     /** A world the Mirror can reach (an ID there is); the rest read ???. */
     boolean known() {
-        return sel < Identity.COUNT;
+        return sel < SKILLS_W.length;
     }
 
     boolean done() {
@@ -512,7 +523,7 @@ public class MirrorScreen extends Screen {
         float x = 10 - (1 - e) * 20, y = height - 32;
         labelTab(g, tr("status").getString(), x, y, e);
         float vx = x;
-        int[] vals = {(int) p.getMaxHealth(), p.getArmorValue(), (int) Math.round(p.getAttributeValue(Attributes.ATTACK_DAMAGE))};
+        int[] vals = {(int) p.getMaxHealth(), p.getArmorValue(), (int) Math.round(attack(p))};
         ResourceLocation[] ic = {ICON_HEART, ICON_SHIELD, ICON_SWORD};
         int[] col = {0xFFC8483A, 0xFFB8A890, 0xFFC8B48A};
         for (int i = 0; i < 3; i++) {
@@ -535,7 +546,24 @@ public class MirrorScreen extends Screen {
             // the Docent: The Ring's coils on you (Couleurs Sauvages reads paint, not a gauge)
             labelTab(g, Component.translatable("gui.projectminecraft.kit.coils").getString(), cx, y, e);
             int coils = com.slop.projectminecraft.client.ring.RingRenderers.coils(p);
-            for (int i = 0; i < 3; i++) blit(g, ICON_ROUND, cx + i * 8, y + 15, 6, 10, alpha(i < coils ? 0xFFDCE0E8 : 0xFF2A2C34, e), false);
+            for (int i = 0; i < 3; i++) blit(g, ICON_COIL, cx + i * 12, y + 15, 10, 10, alpha(i < coils ? 0xFFDCE0E8 : 0xFF2A2C34, e), false);
+            return;
+        }
+        if (w() == Identity.PINKY) {
+            // the Lord: Bolus Contamination on you (the Carve grows by it)
+            labelTab(g, Component.translatable("gui.projectminecraft.kit.bolus").getString(), cx, y, e);
+            int bolus = PinkyKitClient.contamination(p);
+            for (int i = 0; i < com.slop.projectminecraft.identity.PinkyKit.MAX_CONTAMINATION; i++)
+                blit(g, ICON_BOLUS, cx + i * 11, y + 15, 10, 10, alpha(i < bolus ? 0xFFE8B048 : 0xFF34261A, e), false);
+            return;
+        }
+        if (w() == Identity.INDEX) {
+            // the Messenger: the nine seals of Grace, and what Karma there is
+            IndexKitClient.Kit k = IndexKitClient.KIT.get(p.getId());
+            Component gr = Component.translatable("gui.projectminecraft.kit.grace");
+            labelTab(g, gr.getString(), cx, y, e);
+            labelTab(g, Component.translatable("gui.projectminecraft.kit.karma").getString() + " " + (k == null ? 0 : k.karma), cx + font.width(os(gr)) + 15, y, e);
+            SlipHud.grace(g, (int) cx, (int) y + 15, k == null ? 0 : k.grace, ft * 20);
             return;
         }
         if (w() == Identity.MIDDLE) {
@@ -551,6 +579,15 @@ public class MirrorScreen extends Screen {
             boolean on = i < coffin;
             blit(g, ICON_COFFIN, cx + i * 7, y + 15, 7, 10, alpha(on ? 0xFFE8D2A8 : 0xFF3A3430, e), false);
         }
+    }
+
+    /** Your attack with what's in your hand (the client is never told that attribute: it would always read 1). */
+    static double attack(LocalPlayer p) {
+        double[] v = {p.getAttributeBaseValue(Attributes.ATTACK_DAMAGE)};
+        p.getMainHandItem().forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (a, m) -> {
+            if (a.is(Attributes.ATTACK_DAMAGE) && m.operation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE) v[0] += m.amount();
+        });
+        return v[0];
     }
 
     /** Limbus's little label tab: a dark box with a thin edge and gold Oswald in it. */
@@ -574,16 +611,23 @@ public class MirrorScreen extends Screen {
     /** The kit's controls, in a Limbus panel by the icons. */
     void infoPanel(GuiGraphics g, float ft) {
         float x = 60, y = 30, w = Math.max(120, Math.min(220, Math.min(rx - 70, width - x - 10)));
+        // (a long one is set smaller, to stay clear of the status row)
         var lines = new java.util.ArrayList<FormattedCharSequence>();
-        for (int i = 1; i <= 5; i++) lines.addAll(font.split(os(tw("info" + i)), (int) w - 16));
-        float h = 20 + lines.size() * 10;
+        float sc = 1;
+        for (float k : new float[]{1, 0.9f, 0.8f, 0.72f, 0.64f}) {
+            sc = k;
+            lines.clear();
+            for (int i = 1; i <= 5; i++) lines.addAll(font.split(os(tw("info" + i)), (int) ((w - 16) / k)));
+            if (y + 20 + lines.size() * 10 * k <= height - 42) break;
+        }
+        float h = 20 + lines.size() * 10 * sc;
         frame(g, x, y, w, h, 1, ft, 0xF0140F0C, 1);
         labelTab(g, tr("icon_info").getString(), x + 6, y - 5, 1);
-        float yy = y + 12;
-        for (var l : lines) {
-            line(g, l, x + 8, yy, INK);
-            yy += 10;
-        }
+        g.pose().pushPose();
+        g.pose().translate(x + 8, y + 12, 0);
+        g.pose().scale(sc, sc, 1);
+        for (int i = 0; i < lines.size(); i++) line(g, lines.get(i), 0, i * 10, INK);
+        g.pose().popPose();
     }
 
     // ------------------------------------------------------------------ the right half
@@ -632,7 +676,7 @@ public class MirrorScreen extends Screen {
         hatch(g, rx + cw - 64, by + 3, 54, 5, alpha(HATCH, 0.35f * e));
         glow(g, rx + 16, by + bh / 2, 28, alpha(RED_HI, 0.3f * e));
         int who = known() ? sel : 0;
-        blit(g, who == Identity.RING ? EMBLEM_RING : who == Identity.THUMB ? EMBLEM_THUMB : who == Identity.MIDDLE ? EMBLEM_MIDDLE : EMBLEM, rx, by + bh / 2 - 16, 32, 32, alpha(0xFFFFFFFF, e), false);
+        blit(g, who == Identity.INDEX ? EMBLEM_INDEX : who == Identity.PINKY ? EMBLEM_PINKY : who == Identity.RING ? EMBLEM_RING : who == Identity.THUMB ? EMBLEM_THUMB : who == Identity.MIDDLE ? EMBLEM_MIDDLE : EMBLEM, rx, by + bh / 2 - 16, 32, 32, alpha(0xFFFFFFFF, e), false);
         String name = tr(Identity.IDS[known() ? sel : 0]).getString();
         int shown = Math.round(name.length() * span(t, 0.16f, 0.35f));
         Component full = osBig(name);
@@ -789,6 +833,8 @@ public class MirrorScreen extends Screen {
             if (w() == Identity.MIDDLE) return new int[]{0, 8, 20, 30, 7}[i];
             if (w() == Identity.THUMB) return new int[]{0, 5, 12, 20, 7}[i];
             if (w() == Identity.RING) return new int[]{0, 5, 12, 30, 7}[i];
+            if (w() == Identity.PINKY) return new int[]{0, 6, 16, 0, 7}[i];
+            if (w() == Identity.INDEX) return new int[]{0, 6, 14, 300, 10}[i];
             return switch (i) {
                 case 1 -> Config.ID_PROCESSION_CD.get();
                 case 2 -> Config.ID_REQUIEM_CD.get();
@@ -838,7 +884,7 @@ public class MirrorScreen extends Screen {
         badge(g, i, x + 6 + bs / 2, cy + 6 + bs / 2, bs, a, locked ? 0.45f : 1, false, ft);
         float tx = x + bs + 12;
         Component nm = os(tw("skill." + skills()[i] + ".name").getString());
-        float ns = fit(font, nm, w - bs - 20, 1);
+        float ns = fit(font, nm, w - bs - 30, 1);
         float tagW = font.width(nm) * ns + 10;
         poly(g, slant(tx, cy + 6, tagW, 12, 3), alpha(sin()[i], a), alpha(lerp(sin()[i], 0xFF000000, 0.45f), a));
         midText(g, font, nm, tx + 5, cy + 12, ns, alpha(0xFFFFFFFF, a), false, true);
@@ -866,8 +912,7 @@ public class MirrorScreen extends Screen {
             float pnx = x + 12 + font.width(os(tr("passive").getString())) + 12;
             poly(g, slant(pnx, py, font.width(pn) + 10, 11, 3), alpha(got ? ENVY : 0xFF3A3040, a), alpha(lerp(got ? ENVY : 0xFF3A3040, 0xFF000000, 0.45f), a));
             midText(g, font, pn, pnx + 5, py + 5.5f, 1, alpha(got ? 0xFFFFFFFF : DIM, a), false, false);
-            var pl = font.split(os(tw(got ? "erlking_desc" : "erlking_locked")), (int) w - 16);
-            for (int k = 0; k < Math.min(2, pl.size()); k++) line(g, pl.get(k), x + 8, py + 15 + k * 10, alpha(got ? INK : DIM, a));
+            para(g, os(tw(got ? "erlking_desc" : "erlking_locked")), x + 8, py + 15, w - 16, cy + ch - 1, alpha(got ? INK : DIM, a));
         }
     }
 
@@ -946,12 +991,23 @@ public class MirrorScreen extends Screen {
                 }
                 midText(g, font, tg, tgx + (got ? 4 : 14), cy + 7, 0.8f, alpha(got ? 0xFF1A1004 : (threads() >= uptieCost() ? GOLD_HI : NO), e), false, false);
             }
-            var lines = ch >= 22 ? font.split(os(tw("tier" + (i + 1) + "_desc")), (int) (x + w - 6 - tx)) : List.<FormattedCharSequence>of();
-            int fitLines = Math.max(0, Math.min(lines.size(), (int) ((ch - 18 - (got || next ? 0 : 5)) / 10)));
-            float blockH = 12 + fitLines * 10, ty = cy + Math.max(2, (ch - blockH) / 2);
+            // (smaller when it's long, or over a locked one's chain)
+            float room = ch - 18 - (got || next ? 0 : 5), sc = 1;
+            var lines = List.<FormattedCharSequence>of();
+            if (ch >= 22) for (float k : new float[]{1, 0.9f, 0.8f, 0.72f, 0.64f}) {
+                sc = k;
+                lines = font.split(os(tw("tier" + (i + 1) + "_desc")), (int) ((x + w - 6 - tx) / k));
+                if (lines.size() * 10 * k <= room + 0.5f) break;
+            }
+            int fitLines = Math.max(0, Math.min(lines.size(), (int) ((room + 0.5f) / (10 * sc))));
+            float blockH = 12 + fitLines * 10 * sc, ty = cy + Math.max(2, (ch - blockH) / 2);
             Component nm = os(tw("tier" + (i + 1) + "_name").getString().toUpperCase());
             midText(g, font, nm, tx, ty + 5, fit(font, nm, x + w - tx - tagW - 6, 1), alpha(got ? GOLD_HI : next ? INK : FAINT, e), false, got);
-            for (int k = 0; k < fitLines; k++) line(g, lines.get(k), tx, ty + 12 + k * 10, alpha(got ? INK : DIM, 0.8f * e));
+            g.pose().pushPose();
+            g.pose().translate(tx, ty + 12, 0);
+            g.pose().scale(sc, sc, 1);
+            for (int k = 0; k < fitLines; k++) line(g, lines.get(k), 0, k * 10, alpha(got ? INK : DIM, 0.8f * e));
+            g.pose().popPose();
             if (!got && !(next && i > 0) && !(next && i == 0)) {
                 chain(g, x + 4, cy + ch - 2.5f, x + w - 16, cy + ch - 2.5f, 0, 1, 4, 2.6f, 0.6f * e, 0, 0, ft);
                 sprite(g, LOCK_SHACKLE, x + w - 9, cy + ch - 8, 8, 8, 0, 0, 1, alpha(0xFFFFFFFF, 0.9f * e), false);

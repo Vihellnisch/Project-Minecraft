@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:index/obeyed",
+  "display": {
+    "icon": {
+      "id": "minecraft:lapis_lazuli"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.grace.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.grace.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

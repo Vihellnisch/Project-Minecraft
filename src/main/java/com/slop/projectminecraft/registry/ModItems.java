@@ -56,8 +56,7 @@ public final class ModItems {
             () -> new com.slop.projectminecraft.middle.MiddleItems.Coupon(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final DeferredItem<Item> BOOK_OF_VENGEANCE = ITEMS.register("book_of_vengeance",
             () -> new com.slop.projectminecraft.middle.MiddleItems.Book(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
-    public static final DeferredItem<Item> MIDDLE_THREAD = ITEMS.register("middle_thread",
-            () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredItem<Item> MIDDLE_THREAD = ITEMS.register("middle_thread", () -> new com.slop.projectminecraft.finger.Fingers.FingerThread("middle_thread"));
     public static final DeferredItem<Item> MIDDLE_SIBLING_SPAWN_EGG = ITEMS.register("middle_sibling_spawn_egg",
             () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.MIDDLE_SIBLING, 0x6A2A86, 0xE0AE3E, new Item.Properties()));
     public static final DeferredItem<Item> RICARDO_SPAWN_EGG = ITEMS.register("ricardo_spawn_egg",
@@ -71,7 +70,7 @@ public final class ModItems {
     public static final DeferredItem<com.slop.projectminecraft.thumb.ThumbGear.SoldatoRifle> SOLDATO_RIFLE = ITEMS.register("soldato_rifle",
             () -> new com.slop.projectminecraft.thumb.ThumbGear.SoldatoRifle(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final DeferredItem<Item> TIGERMARK_ROUND = ITEMS.register("tigermark_round", () -> new com.slop.projectminecraft.thumb.ThumbGear.TigermarkRound(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)));
-    public static final DeferredItem<Item> THUMB_THREAD = ITEMS.register("thumb_thread", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredItem<Item> THUMB_THREAD = ITEMS.register("thumb_thread", () -> new com.slop.projectminecraft.finger.Fingers.FingerThread("thumb_thread"));
     public static final DeferredItem<Item> THUMB_SOLDATO_SPAWN_EGG = ITEMS.register("thumb_soldato_spawn_egg",
             () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.THUMB_SOLDATO, 0x1D1A1F, 0x8A1D2E, new Item.Properties()));
     public static final DeferredItem<Item> LEI_HENG_SPAWN_EGG = ITEMS.register("lei_heng_spawn_egg",

@@ -179,8 +179,22 @@ public final class SiltFight {
 
     // ------------------------------------------------------------------ the loop
 
+    /** Ticks it's been held still (Stasis): its fight stands still with it. */
+    private long held;
+
+    long now(ServerLevel level) {
+        return level.getGameTime() - held;
+    }
+
     void tick(ServerLevel level) {
-        long t = level.getGameTime();
+        if (com.slop.projectminecraft.apocalypse.Stasis.held(s)) {
+            held++;
+            s.still();
+            if (floodUntil > now(level)) SiltServer.flood(s.home().below(4), floodUntil + held);
+            if (s.tickCount % 10 == 0) bars(level);
+            return;
+        }
+        long t = now(level);
         if (s.tickCount % 10 == 0) bars(level);
         List<LivingEntity> here = fighters(level, LEASH);
         if (!here.isEmpty()) lastFighter = t;
@@ -211,7 +225,7 @@ public final class SiltFight {
                     log("flood");
                     floodUntil = t + FLOOD_TICKS;
                     nextFlood = floodUntil + FLOOD_EVERY;
-                    SiltServer.flood(s.home().below(4), floodUntil);
+                    SiltServer.flood(s.home().below(4), floodUntil + held);
                     Vec3 c = s.position();
                     sound(level, c, com.slop.projectminecraft.registry.ModSounds.SILT_FLOOD.get(), 6f, 1f);
                     level.sendParticles(ParticleTypes.SPLASH, c.x, c.y + 6, c.z, 400, 14, 2, 14, 0.5);
@@ -531,7 +545,7 @@ public final class SiltFight {
     void shatter(ServerLevel level) {
         log("tubes shattered: Expanding Oxygen");
         tubes = 0;
-        tubesBackAt = level.getGameTime() + TUBE_REGROW;
+        tubesBackAt = now(level) + TUBE_REGROW;
         s.setTubesBroken(true);
         Vec3 c = s.position().add(0, 6, 0);
         level.sendParticles(ParticleTypes.GLOW, c.x, c.y, c.z, 200, 4, 3, 4, 0.3);
@@ -576,7 +590,7 @@ public final class SiltFight {
      * staggered), and a quarter of it cracks the tubes too. Returns what its body takes.
      */
     float onHurt(ServerLevel level, float amount, Entity by) {
-        long t = level.getGameTime();
+        long t = now(level);
         if (state == SLEEP) {
             if (by instanceof LivingEntity le && isFighter(le)) begin(level, t);
             return 0;

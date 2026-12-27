@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:index/noticed",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.pattern.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.pattern.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

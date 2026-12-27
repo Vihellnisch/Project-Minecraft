@@ -206,6 +206,11 @@ public class MountainBreach implements ConsoleEvent {
             end(killed ? "suppressed" : "stopped");
             return false;
         }
+        if (com.slop.projectminecraft.apocalypse.Stasis.held(m)) {     // held still: so's the breach
+            m.still();
+            bar.setProgress(Mth.clamp(m.getHealth() / m.getMaxHealth(), 0, 1));
+            return true;
+        }
         t++;
         phaseT++;
         bar.setProgress(Mth.clamp(m.getHealth() / m.getMaxHealth(), 0, 1));

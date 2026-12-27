@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:middle/brother",
+  "display": {
+    "icon": {
+      "id": "minecraft:mace"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.exterm.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.exterm.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

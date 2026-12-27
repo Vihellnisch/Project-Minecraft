@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:pinky/challenge",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:tiangang_staff"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.yield.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.yield.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

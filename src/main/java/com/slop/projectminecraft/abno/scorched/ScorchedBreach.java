@@ -159,6 +159,11 @@ public class ScorchedBreach implements ConsoleEvent {
             end("stopped");
             return false;
         }
+        if (com.slop.projectminecraft.apocalypse.Stasis.held(girl)) {     // held still: so's the breach
+            girl.still();
+            bar.setProgress(Mth.clamp(girl.getHealth() / girl.getMaxHealth(), 0, 1));
+            return true;
+        }
         t++;
         phaseT++;
         bar.setProgress(Mth.clamp(girl.getHealth() / girl.getMaxHealth(), 0, 1));

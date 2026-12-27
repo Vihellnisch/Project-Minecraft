@@ -58,13 +58,13 @@ public final class MirrorVision {
         if (now < SHATTER) {
             // the frame and the glass, you in the Wild Hunt's gear turning in it
             int a = (int) (255 * in);
-            boolean middle = world == 1, thumb = world == Identity.THUMB, ring = world == Identity.RING;
-            g.fill(mx - 4, my - 4, mx + mw + 4, my + mh + 4, a << 24 | (ring ? 0x1A2440 : thumb ? 0x3A0A12 : middle ? 0x2A1236 : 0x3A2A1C));
-            g.fill(mx - 2, my - 2, mx + mw + 2, my + mh + 2, a << 24 | (ring ? 0xE4E2DC : thumb ? 0xD8A040 : middle ? 0xC89A3A : 0x8C6A3A));
-            g.fill(mx, my, mx + mw, my + mh, a << 24 | (ring ? 0x100E14 : thumb ? 0x200608 : middle ? 0x180A20 : 0x0E161C));
+            boolean middle = world == 1, thumb = world == Identity.THUMB, ring = world == Identity.RING, pinky = world == Identity.PINKY, index = world == Identity.INDEX;
+            g.fill(mx - 4, my - 4, mx + mw + 4, my + mh + 4, a << 24 | (index ? 0x141826 : pinky ? 0x1A0608 : ring ? 0x1A2440 : thumb ? 0x3A0A12 : middle ? 0x2A1236 : 0x3A2A1C));
+            g.fill(mx - 2, my - 2, mx + mw + 2, my + mh + 2, a << 24 | (index ? 0xD8B860 : pinky ? 0xA8141C : ring ? 0xE4E2DC : thumb ? 0xD8A040 : middle ? 0xC89A3A : 0x8C6A3A));
+            g.fill(mx, my, mx + mw, my + mh, a << 24 | (index ? 0x0A1424 : pinky ? 0x0C0608 : ring ? 0x100E14 : thumb ? 0x200608 : middle ? 0x180A20 : 0x0E161C));
             if (mc.player != null && in > 0.5f) {
                 int was = IdentityClient.preview;
-                IdentityClient.preview = ring ? Identity.RING : thumb ? Identity.THUMB : middle ? IdentityClient.SELF : Identity.WILD_HUNT;
+                IdentityClient.preview = index ? Identity.INDEX : pinky ? Identity.PINKY : ring ? Identity.RING : thumb ? Identity.THUMB : middle ? IdentityClient.SELF : Identity.WILD_HUNT;
                 com.slop.projectminecraft.client.middle.MiddleClient.preview = middle;
                 Quaternionf turn = new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(150 + now * 1.6f));
                 g.enableScissor(mx, my, mx + mw, my + mh);
@@ -75,7 +75,9 @@ public final class MirrorVision {
             }
             // cracks spreading from where the blow landed
             cracks(g, mx, my, mw, mh, Mth.clamp((now - 20) / (SHATTER - 24f), 0, 1));
-            if (mc.player != null) g.drawCenteredString(mc.font, ring ? net.minecraft.network.chat.Component.translatable("gui.projectminecraft.vision.ring", mc.player.getName())
+            if (mc.player != null) g.drawCenteredString(mc.font, index ? net.minecraft.network.chat.Component.translatable("gui.projectminecraft.vision.index", mc.player.getName())
+                    : pinky ? net.minecraft.network.chat.Component.translatable("gui.projectminecraft.vision.pinky", mc.player.getName())
+                    : ring ? net.minecraft.network.chat.Component.translatable("gui.projectminecraft.vision.ring", mc.player.getName())
                     : thumb ? net.minecraft.network.chat.Component.translatable("gui.projectminecraft.vision.thumb", mc.player.getName())
                     : world == 1 ? net.minecraft.network.chat.Component.translatable("gui.projectminecraft.vision.middle", mc.player.getName())
                     : Identity.name(Identity.WILD_HUNT, mc.player), w / 2, my + mh + 10, (int) (255 * in) << 24 | 0xE8DCC0);

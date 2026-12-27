@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:ring/teacher",
+  "display": {
+    "icon": {
+      "id": "minecraft:magenta_dye"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.palette.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.palette.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

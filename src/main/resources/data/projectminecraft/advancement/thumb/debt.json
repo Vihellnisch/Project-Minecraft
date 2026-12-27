@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:thumb/spare",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.debt.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.debt.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

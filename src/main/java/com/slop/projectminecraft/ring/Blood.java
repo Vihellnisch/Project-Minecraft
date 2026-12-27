@@ -191,7 +191,7 @@ public final class Blood {
             int t = temper(cur.rgb);
             if (t != 0 && spend(brush, cur.rgb, 1)) mark(target, t > 0, p);
         }
-        if (target.isAlive()) add(brush, colour(target), vivid(target), HIT);
+        if (target.isAlive() && add(brush, colour(target), vivid(target), HIT)) com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "ring/blood");
     }
 
     static void onDeath(LivingDeathEvent e) {
@@ -201,6 +201,7 @@ public final class Blood {
         LivingEntity target = e.getEntity();
         boolean vivid = vivid(target);
         if (add(brush, colour(target), vivid, KILL)) {
+            com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "ring/blood");
             p.level().playSound(null, target.blockPosition(), ModSounds.RING_FILL.get(), SoundSource.PLAYERS, 0.6f, 1f);
             if (vivid) p.displayClientMessage(Component.translatable("item.projectminecraft.blood_brush.vivid").withStyle(ChatFormatting.LIGHT_PURPLE), true);
         } else p.displayClientMessage(Component.translatable("item.projectminecraft.blood_brush.full").withStyle(ChatFormatting.GRAY), true);

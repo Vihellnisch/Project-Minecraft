@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:pinky/yield",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:unanswered_question"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.again.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.again.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -64,8 +64,12 @@ public final class ThumbFlurry {
 
     /** Script time at {@code real} ticks in. */
     public static double scriptTime(double real) {
+        return scriptTime(real, SLOW);
+    }
+
+    static double scriptTime(double real, float[][] slow) {
         double cur = 0, r = real;
-        for (float[] w : SLOW) {
+        for (float[] w : slow) {
             double before = w[0] - cur;
             if (r <= before) return cur + r;
             r -= before;
@@ -79,8 +83,12 @@ public final class ThumbFlurry {
     }
 
     static int realOf(double script) {
+        return realOf(script, SLOW);
+    }
+
+    static int realOf(double script, float[][] slow) {
         double real = script;
-        for (float[] w : SLOW) if (script > w[0]) real += (Math.min(script, w[1]) - w[0]) * (1 / w[2] - 1);
+        for (float[] w : slow) if (script > w[0]) real += (Math.min(script, w[1]) - w[0]) * (1 / w[2] - 1);
         return (int) Math.ceil(real);
     }
 

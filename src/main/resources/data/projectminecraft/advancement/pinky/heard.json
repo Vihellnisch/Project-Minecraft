@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:pinky/teacher",
+  "display": {
+    "icon": {
+      "id": "minecraft:lectern"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.heard.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.heard.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

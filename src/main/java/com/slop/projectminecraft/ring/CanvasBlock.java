@@ -129,6 +129,7 @@ public class CanvasBlock extends Ring.Prop implements EntityBlock {
             CanvasData d = CanvasData.of(stack);
             if (d == null) {
                 tip.add(Component.translatable("block.projectminecraft.blood_canvas.blank").withStyle(ChatFormatting.GRAY));
+                tip.add(Component.translatable("block.projectminecraft.blood_canvas.sign").withStyle(ChatFormatting.DARK_GRAY));
                 return;
             }
             if (!d.signed) {

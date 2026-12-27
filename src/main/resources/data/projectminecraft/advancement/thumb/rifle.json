@@ -1,0 +1,35 @@
+{
+  "parent": "projectminecraft:thumb/root",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:soldato_rifle"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.rifle.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.rifle.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    },
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "projectminecraft:soldato_rifle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done",
+      "has"
+    ]
+  ]
+}

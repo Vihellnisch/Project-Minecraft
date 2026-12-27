@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "projectminecraft:pinky_thread"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.root.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.root.description"
+    },
+    "background": "projectminecraft:textures/gui/advancements/pinky.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

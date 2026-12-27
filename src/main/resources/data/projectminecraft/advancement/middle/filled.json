@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:middle/book",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.filled.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.filled.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -15,6 +15,9 @@ public record FxPayload(byte fx, double x, double y, double z, double x2, double
     public static final byte MIDDLE_ARC = 68;
     public static final byte THUMB_ROUNDS = 69;        // Lei Heng's rounds for the HUD (data: rounds, savage << 5, your prey bit << 10, on << 11; 0 = off)          // the Big Brother's purple-arc spin kick at pos, facing pos2
     public static final byte RING_BURST = 71;          // Burst Forth's cutscene: pos = where they stood, pos2 = their feet, data = their (the caster's) id
+    public static final byte LORD_FX = 72;            // the Lord of Hongyuan's crescents, pillars and rings (client/pinky/LordFx): pos, pos2 = facing, data = PinkyKit.fxAt's
+    public static final byte INDEX_FX = 73;           // the Proxies' petals, rings, slams and hits (client/index/ProxyFx): pos, pos2 = facing, data = Proxy.FX_* | size x 10 << 4
+    public static final byte YAN_SCENE = 74;          // Yan comes apart, or it's over (client/index/YanScenes): pos = his feet, pos2 = facing, data = Loom.SCENE_*
     public static final byte THUMB_FLURRY = 70;        // the Flurry's cutscene: pos = where they stood, pos2 = their feet, data = their (the caster's) id
     public static final byte MIDDLE_KICK = 67;         // Ricardo's fire-ring kick at pos
     public static final byte MIDDLE_CRASH = 63;        // Ricardo coming down out of the sky (MiddleClient.crash): pos = where

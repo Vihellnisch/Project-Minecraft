@@ -1123,8 +1123,358 @@ def ring_glyphs():
         d.polygon([(S * 0.06, S * 0.6), (S * 0.2, S * 0.48), (S * 0.24, S * 0.7)], fill=(255, 255, 255, 190))
         rake(d, S, 0.42, 0.06, 0.86, 0.9, 0.05, 2, 0.14)
 
+    def coil(d, S):
+        # one loop of The Ring, seen from a little above
+        d.ellipse([S * 0.06, S * 0.24, S * 0.94, S * 0.8], outline=W, width=int(S * 0.16))
+    glyph('icon_coil', coil)
+
     return [glyph('skill_' + n, fn, 96) for n, fn in (('overpainting', overpainting), ('primary_colors', primary_colors),
                                                       ('dechainement', dechainement), ('burst_forth', burst_forth), ('trimming', trimming))]
+
+
+def guandao_up(d, x, y0, y1, s, k=1.0):
+    """The Lord's guandao stood upright: butt at (x, y1), the tip at y0 (all in px, scaled by s)."""
+    H = y1 - y0
+    shaft, dark, steel, hi, black, crim = (150, 104, 54, 255), (92, 58, 28, 255), (150, 148, 158, 255), (236, 232, 238, 255), (20, 12, 18, 255), (150, 28, 42, 255)
+    P = lambda *pts: [((x + a * k) * s, (y1 - b * H) * s) for a, b in pts]
+    d.polygon(P((-1.6, 0.05), (0, 0), (1.6, 0.05), (1.6, 0.08), (-1.6, 0.08)), fill=hi)
+    d.polygon(P((-1.7, 0.08), (1.7, 0.08), (1.7, 0.56), (-1.7, 0.56)), fill=shaft)
+    for i in range(12):
+        b = 0.09 + i * 0.039
+        d.line(P((-1.7, b), (1.7, b + 0.02)), fill=dark, width=max(1, int(0.8 * s)))
+    d.polygon(P((-3.4, 0.55), (3.4, 0.55), (4.6, 0.62), (3.4, 0.66), (-3.4, 0.66), (-4.4, 0.61)), fill=steel)
+    d.polygon(P((3.0, 0.62), (9.5, 0.55), (4.6, 0.65)), fill=steel)                       # the horns, swept back
+    d.polygon(P((3.0, 0.585), (8.0, 0.51), (4.2, 0.61)), fill=steel)
+    blade = ((-5.4, 0.645), (-7.4, 0.74), (-7.0, 0.84), (-3.8, 0.93), (4.2, 1.0), (1.6, 0.9), (2.6, 0.85), (0.6, 0.82), (3.4, 0.76), (3.2, 0.655))
+    d.polygon(P(*blade), fill=black, outline=crim)
+    d.polygon(P((-3.0, 0.67), (-4.2, 0.75), (-3.8, 0.83), (-0.8, 0.91), (0.6, 0.93), (-0.4, 0.86), (-0.8, 0.8), (0.6, 0.74), (0.8, 0.67)), fill=crim)
+    d.line(P(*blade[:5]), fill=hi, width=max(1, int(1.3 * s)))
+
+
+def emblem_pinky():
+    """The Pinky: the gold guan pin over a knot of black hair, two crossed talisman strips, the hare's ears behind."""
+    im, d, s, c, n = disc()
+    ink, bone, gold, gold_dk = (24, 10, 12, 255), BONE + (255,), GOLD + (255,), GOLD_DK + (255,)
+    for side in (-1, 1):                                                                  # the hare's ears
+        d.polygon([(c + side * 6 * s, c + 2 * s), (c + side * 10 * s, c - 44 * s), (c + side * 19 * s, c - 42 * s), (c + side * 24 * s, c - 4 * s)], fill=ink)
+        d.polygon([(c + side * 10 * s, c - 4 * s), (c + side * 13 * s, c - 38 * s), (c + side * 18 * s, c - 34 * s), (c + side * 20 * s, c - 6 * s)], fill=bone)
+    for a in (-1, 1):                                                                     # the strips, crossed
+        pts = [(-7, -34), (7, -34), (7, 34), (-7, 34)]
+        r = math.radians(38 * a)
+        d.polygon([(c + (x * math.cos(r) - y * math.sin(r)) * s, c + 14 * s + (x * math.sin(r) + y * math.cos(r)) * s) for x, y in pts], fill=bone, outline=ink)
+        for k in range(4):
+            y = -24 + k * 16
+            d.line([(c + (x * math.cos(r) - y * math.sin(r)) * s, c + 14 * s + (x * math.sin(r) + y * math.cos(r)) * s) for x in (-4, 4)], fill=RED + (255,), width=int(2.4 * s))
+    d.ellipse([c - 17 * s, c - 8 * s, c + 17 * s, c + 24 * s], fill=ink)                    # the knot
+    d.polygon([(c - 34 * s, c + 7 * s), (c + 30 * s, c + 5.4 * s), (c + 38 * s, c + 8 * s), (c + 30 * s, c + 10.6 * s), (c - 34 * s, c + 9 * s)], fill=gold, outline=gold_dk)
+    d.polygon([(c - 13 * s, c + 14 * s), (c - 15 * s, c - 4 * s), (c - 6 * s, c + 1 * s), (c, c - 11 * s), (c + 6 * s, c + 1 * s), (c + 15 * s, c - 4 * s), (c + 13 * s, c + 14 * s)],
+              fill=gold, outline=gold_dk)
+    d.ellipse([c - 3.4 * s, c + 3 * s, c + 3.4 * s, c + 9.8 * s], fill=RED + (255,))
+    return save(down(im, n), 'emblem_pinky')
+
+
+def card_front_pinky():
+    """The Lord of Hongyuan's Identity Card: night over Hongyuan's roofs, a red moon, the guandao stood up before it, red petals
+    and black falling, the hares' ears along the foot."""
+    w, h, s = 128, 192, SS
+    im = canvas(w, h)
+    d = ImageDraw.Draw(im)
+    top, bot = (16, 8, 14), (74, 12, 20)
+    for y in range(h * s):
+        t = y / (h * s)
+        d.line([(0, y), (w * s, y)], fill=tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3)) + (255,))
+    rnd = random.Random(41)
+    for r, a in ((48, 40), (43, 70), (38, 255)):                                          # the moon
+        d.ellipse([(64 - r) * s, (66 - r) * s, (64 + r) * s, (66 + r) * s], fill=(188, 24, 34, a) if a < 255 else (196, 28, 38, 255))
+    for i in range(14):
+        a, q = rnd.random() * math.tau, rnd.random() * 30
+        x, y, r = 64 + math.cos(a) * q, 66 + math.sin(a) * q, 1.5 + rnd.random() * 5
+        d.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], fill=(170, 18, 30, 255))
+    for bx, by, bw in ((-14, 132, 70), (66, 126, 84)):                                    # roofs, eaves turned up
+        d.polygon([(bx * s, by * s), ((bx + 6) * s, (by - 3) * s), ((bx + bw * 0.3) * s, (by - 16) * s), ((bx + bw * 0.7) * s, (by - 16) * s),
+                   ((bx + bw - 6) * s, (by - 3) * s), ((bx + bw) * s, by * s), ((bx + bw - 9) * s, (by + 4) * s), ((bx + 9) * s, (by + 4) * s)], fill=(12, 8, 14, 255))
+        d.rectangle([(bx + 12) * s, (by + 3) * s, (bx + bw - 12) * s, h * s], fill=(12, 8, 14, 255))
+        d.line([((bx + bw * 0.3) * s, (by - 16) * s), ((bx + bw * 0.7) * s, (by - 16) * s)], fill=GOLD_DK + (255,), width=int(1.6 * s))
+    guandao_up(d, 64, 12, 148, s, 2.0)
+    for i in range(34):                                                                   # petals
+        x, y, a, r = rnd.random() * w, rnd.random() * 146, rnd.random() * math.tau, 2 + rnd.random() * 3
+        col = (222, 40, 52, 255) if i % 3 else (14, 6, 10, 255)
+        d.polygon([((x + math.cos(a) * r) * s, (y + math.sin(a) * r) * s), ((x + math.cos(a + 1.7) * r * 0.5) * s, (y + math.sin(a + 1.7) * r * 0.5) * s),
+                   ((x - math.cos(a) * r) * s, (y - math.sin(a) * r) * s), ((x + math.cos(a - 1.7) * r * 0.5) * s, (y + math.sin(a - 1.7) * r * 0.5) * s)], fill=col)
+    for x in (16, 34, 92, 110):                                                           # the hares, waiting
+        d.ellipse([(x - 6) * s, 142 * s, (x + 6) * s, 154 * s], fill=(8, 5, 9, 255))
+        for side in (-1, 1):
+            d.polygon([((x + side * 1.5) * s, 145 * s), ((x + side * 3) * s, 130 * s), ((x + side * 5.4) * s, 131 * s), ((x + side * 5) * s, 146 * s)], fill=(214, 176, 60, 255))
+    d.rectangle([12 * s, 150 * s, 116 * s, 172 * s], fill=(14, 8, 12, 225))
+    f = ImageFont.truetype(FONT, int(15 * s))
+    t = 'THE PINKY'
+    d.text(((w * s - d.textlength(t, font=f)) / 2, 150.5 * s), t, font=f, fill=(244, 226, 220, 255))
+    frame(d, w, h, s)
+    return save(down(im, w, h), 'card_front_pinky')
+
+
+def pinky_glyphs():
+    """The Lord of Hongyuan's skills (MirrorScreen's fifth world): I Wish to Open the Path, Tarnished Blood's Absolute Cleaver, Answer
+    Me, Heishou Packs, I Carve the Path of a Lord, Heishou Keenclaw."""
+    def crescent(d, S, cx, cy, r, a0, a1, w, fill=W):
+        # tapered at both ends, thickest in the middle
+        out, inn = [], []
+        for i in range(25):
+            u = i / 24
+            a = math.radians(a0 + (a1 - a0) * u)
+            out.append((S * (cx + math.cos(a) * r), S * (cy + math.sin(a) * r)))
+            q = r - w * math.sin(u * math.pi)
+            inn.append((S * (cx + math.cos(a) * q), S * (cy + math.sin(a) * q)))
+        d.polygon(out + inn[::-1], fill=fill)
+
+    def polearm(d, S, x0, y0, x1, y1, k=1.0):
+        # butt at 0, tip at 1: shaft, head, the curved blade
+        L = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        P = lambda *pts: [(S * (x0 + ux * L * a - uy * b * k), S * (y0 + uy * L * a + ux * b * k)) for a, b in pts]
+        d.polygon(P((0, 0), (0.05, 0.028), (0.62, 0.02), (0.62, -0.02), (0.05, -0.028)), fill=W)
+        d.polygon(P((0.6, 0.05), (0.66, 0.05), (0.66, -0.05), (0.6, -0.05), (0.52, -0.13)), fill=W)
+        d.polygon(P((0.68, 0.06), (0.78, 0.115), (0.9, 0.08), (1.0, -0.07), (0.88, -0.03), (0.84, -0.06), (0.8, -0.02), (0.68, -0.05)), fill=W)
+
+    def open_path(d, S):
+        # the shaft upright, a flat sweep opening round its foot
+        polearm(d, S, 0.5, 0.96, 0.5, 0.04)
+        d.arc([S * 0.06, S * 0.56, S * 0.94, S * 0.9], 200, 340, fill=(255, 255, 255, 120), width=int(S * 0.035))
+        crescent(d, S, 0.5, 0.52, 0.45, 20, 160, 0.12)
+
+    def absolute_cleaver(d, S):
+        # three cuts, the last the heaviest, straight down
+        crescent(d, S, 0.62, 0.42, 0.42, 150, 250, 0.08, (255, 255, 255, 130))
+        crescent(d, S, 0.62, 0.5, 0.5, 140, 235, 0.09, (255, 255, 255, 190))
+        crescent(d, S, 0.24, 0.62, 0.62, 275, 372, 0.2)
+        d.polygon([(S * 0.62, S * 0.96), (S * 0.98, S * 0.96), (S * 0.86, S * 0.78)], fill=W)
+
+    def answer_me(d, S):
+        # the guandao planted; the four Adepts round it, in their straw hats
+        for dx, top, k, a in ((0.39, 0.5, 0.75, 150), (0.23, 0.42, 1.0, 255)):                    # (the back two fainter)
+            for side in (-1, 1):
+                cx = 0.5 + side * dx
+                if a == 255:
+                    d.polygon([(S * (cx - 0.17), S * (top + 0.15)), (S * cx, S * (top - 0.04)), (S * (cx + 0.17), S * (top + 0.15)), (S * (cx + 0.14), S * 0.9), (S * (cx - 0.14), S * 0.9)], fill=(0, 0, 0, 0))
+                d.polygon([(S * (cx - 0.15 * k), S * (top + 0.13)), (S * cx, S * top), (S * (cx + 0.15 * k), S * (top + 0.13))], fill=(255, 255, 255, a))
+                d.polygon([(S * (cx - 0.06 * k), S * (top + 0.17)), (S * (cx + 0.06 * k), S * (top + 0.17)), (S * (cx + 0.12 * k), S * 0.88), (S * (cx - 0.12 * k), S * 0.88)], fill=(255, 255, 255, a))
+        polearm(d, S, 0.5, 0.94, 0.5, 0.04, 0.9)
+        d.rectangle([S * 0.12, S * 0.9, S * 0.88, S * 0.94], fill=(255, 255, 255, 170))
+
+    def carve_path(d, S):
+        # two crescents crossing from both sides, and the path struck straight through them
+        crescent(d, S, 0.86, 0.5, 0.62, 130, 230, 0.13)
+        crescent(d, S, 0.14, 0.5, 0.62, -50, 50, 0.13)
+        d.polygon([(S * 0.5, S * 0.02), (S * 0.58, S * 0.5), (S * 0.5, S * 0.98), (S * 0.42, S * 0.5)], fill=W)
+
+    def keenclaw(d, S):
+        # the shaft held across in guard, a blow turned back off it
+        polearm(d, S, 0.1, 0.92, 0.84, 0.1)
+        d.arc([S * 0.36, S * 0.36, S * 0.96, S * 0.96], 330, 480, fill=(255, 255, 255, 200), width=int(S * 0.06))
+        d.polygon([(S * 0.94, S * 0.5), (S * 0.78, S * 0.56), (S * 0.96, S * 0.72)], fill=(255, 255, 255, 220))
+
+    def bolus(d, S):
+        # the Jin Gang Bolus: a round pill, a light on it, a band round it
+        d.ellipse([S * 0.1, S * 0.1, S * 0.9, S * 0.9], fill=W)
+        d.arc([S * 0.1, S * 0.3, S * 0.9, S * 0.78], 8, 172, fill=(255, 255, 255, 70), width=int(S * 0.08))
+        d.ellipse([S * 0.26, S * 0.22, S * 0.44, S * 0.38], fill=(255, 255, 255, 110))
+    glyph('icon_bolus', bolus)
+
+    return [glyph('skill_' + n, fn, 96) for n, fn in (('open_path', open_path), ('absolute_cleaver', absolute_cleaver), ('answer_me', answer_me),
+                                                      ('carve_path', carve_path), ('keenclaw', keenclaw))]
+
+
+def aconite(d, x, y, s, pet, hi, dk, vein):
+    """The Index's flower: the hood over, two round petals at the sides, two hanging, pale stamens in the dark of it."""
+    P = lambda pts: [(x + a * s, y + b * s) for a, b in pts]
+    for side in (-1, 1):                                                                  # the two that hang
+        d.polygon(P([(side * 1, 8), (side * 13, 12), (side * 16, 26), (side * 11, 40), (side * 5, 34), (side * 1, 20)]), fill=pet, outline=dk)
+        d.line(P([(side * 5, 14), (side * 10, 34)]), fill=vein, width=max(1, int(1.2 * s)))
+    for side in (-1, 1):                                                                  # the round ones
+        pts = [(side * (19 + math.cos(a) * 15), 5 + math.sin(a) * 17) for a in [i / 24 * math.tau for i in range(24)]]
+        d.polygon(P(pts), fill=pet, outline=dk)
+        for k in (-7, 0, 7):
+            d.line(P([(side * 9, 5 + k * 0.5), (side * 29, 5 + k)]), fill=vein, width=max(1, int(1.1 * s)))
+    hood = [(-20, 6), (-22, -8), (-19, -24), (-11, -36), (0, -42), (11, -36), (19, -24), (22, -8), (20, 6), (12, -1), (0, -4), (-12, -1)]
+    d.polygon(P(hood), fill=hi, outline=dk)
+    d.polygon(P([(-14, -2), (-15, -14), (-11, -27), (-3, -35), (-7, -22), (-8, -8), (-6, -3)]), fill=pet)
+    for k in (-1, 0, 1):
+        d.line(P([(k * 10, -4), (k * 8, -20), (k * 3, -35)]), fill=vein, width=max(1, int(1.1 * s)))
+    d.ellipse([x - 9 * s, y - 4 * s, x + 9 * s, y + 13 * s], fill=dk)
+    for k in range(7):
+        a = math.radians(20 + k * 23)
+        d.ellipse([x + math.cos(a) * 6 * s - 1.7 * s, y + 3 * s + math.sin(a) * 6 * s - 1.7 * s, x + math.cos(a) * 6 * s + 1.7 * s, y + 3 * s + math.sin(a) * 6 * s + 1.7 * s], fill=BONE + (255,))
+
+
+def emblem_index():
+    """The Index: its aconite, over a slip of paper with its orders on it, a chain drawn round behind."""
+    im, d, s, c, n = disc()
+    ink, bone = (16, 18, 30, 255), BONE + (255,)
+    for k in range(22):                                                                   # the chain
+        a = k / 22 * math.tau
+        x, y = c + math.cos(a) * 43 * s, c + math.sin(a) * 43 * s
+        r, q = (5.6, 3) if k % 2 else (4.4, 1.6)
+        pts = [(math.cos(b) * r, math.sin(b) * q) for b in [i / 14 * math.tau for i in range(14)]]
+        t = a + math.pi / 2
+        d.polygon([(x + (u * math.cos(t) - v * math.sin(t)) * s, y + (u * math.sin(t) + v * math.cos(t)) * s) for u, v in pts], outline=GOLD + (255,), fill=GOLD_DK + (255,), width=int(1.4 * s))
+    d.polygon([(c - 15 * s, c - 47 * s), (c + 15 * s, c - 47 * s), (c + 15 * s, c + 43 * s), (c + 10 * s, c + 47 * s), (c + 4 * s, c + 43 * s), (c - 3 * s, c + 48 * s),
+               (c - 9 * s, c + 44 * s), (c - 15 * s, c + 47 * s)], fill=bone, outline=ink)
+    for k, y in enumerate((36, 40.5)):
+        d.line([(c - 10 * s, c + y * s), (c + (8 if k == 0 else 2) * s, c + y * s)], fill=ink, width=int(1.6 * s))
+    aconite(d, c, c - 1 * s, s * 0.98, (52, 92, 190, 255), (92, 140, 226, 255), ink, (28, 50, 120, 255))
+    return save(down(im, n), 'emblem_index')
+
+
+def chained_sword(d, x, y0, y1, s, k=1.0):
+    """The Messenger's greatsword point down: grip at y0, the point at y1; its chains, and the lock where they meet."""
+    H = y1 - y0
+    P = lambda *pts: [((x + a * k) * s, (y0 + b * H) * s) for a, b in pts]
+    edge, body, dark, gold, gdk = (222, 232, 244, 255), (92, 104, 128, 255), (34, 38, 54, 255), GOLD + (255,), GOLD_DK + (255,)
+    d.polygon(P((-8, 0.27), (8, 0.27), (8, 0.9), (0, 1.0), (-8, 0.9)), fill=body, outline=edge)
+    d.polygon(P((-8, 0.27), (-5, 0.27), (-5, 0.915), (-8, 0.9)), fill=edge)
+    d.polygon(P((-1.6, 0.29), (2.6, 0.29), (2.6, 0.86), (0.5, 0.92), (-1.6, 0.86)), fill=dark)
+    for i in range(9):                                                                    # the letters down it
+        d.rectangle([*P((-0.8, 0.33 + i * 0.056))[0], *P((1.8 - (i * 3 % 4) * 0.4, 0.352 + i * 0.056))[0]], fill=(120, 200, 255, 255))
+    d.polygon(P((-2, 0.03), (2, 0.03), (2, 0.24), (-2, 0.24)), fill=dark, outline=gdk)
+    d.polygon(P((-3, 0.0), (3, 0.0), (3.6, 0.03), (-3.6, 0.03)), fill=gold)
+    d.polygon(P((-17, 0.215), (0, 0.235), (17, 0.215), (15, 0.265), (4, 0.285), (-4, 0.285), (-15, 0.265)), fill=gold, outline=gdk)
+    for a, b in (((-10, 0.36), (10, 0.52)), ((10, 0.36), (-10, 0.52)), ((-10, 0.6), (10, 0.76)), ((10, 0.6), (-10, 0.76))):
+        for i in range(8):
+            u = (i + 0.5) / 8
+            px, py = P((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))[0]
+            r = (2.1 if i % 2 else 1.5) * s
+            d.ellipse([px - r, py - r * 0.7, px + r, py + r * 0.7], outline=gold, fill=gdk, width=max(1, int(0.7 * s)))
+    lx, ly = P((0, 0.44))[0]
+    d.arc([lx - 5 * s, ly - 10 * s, lx + 5 * s, ly + 3 * s], 180, 360, fill=gold, width=int(2 * s))
+    d.rounded_rectangle([lx - 7.5 * s, ly - 3.5 * s, lx + 7.5 * s, ly + 9 * s], 2 * s, fill=gold, outline=gdk, width=int(0.9 * s))
+    d.ellipse([lx - 1.9 * s, ly - 0.6 * s, lx + 1.9 * s, ly + 3.2 * s], fill=dark)
+    d.rectangle([lx - 0.9 * s, ly + 2 * s, lx + 0.9 * s, ly + 6.4 * s], fill=dark)
+
+
+def card_front_index():
+    """The Messenger's Identity Card: the dark over the loom, a great wheel, its threads drawn tight and blue, the chained sword stood
+    before it, slips coming down, ink along the foot."""
+    w, h, s = 128, 192, SS
+    im = canvas(w, h)
+    d = ImageDraw.Draw(im)
+    top, bot = (10, 14, 28), (58, 82, 124)
+    for y in range(h * s):
+        t = (y / (h * s)) ** 1.3
+        d.line([(0, y), (w * s, y)], fill=tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3)) + (255,))
+    rnd = random.Random(57)
+    cx, cy = 64, 62
+    glow_l = Image.new('L', im.size, 0)
+    ImageDraw.Draw(glow_l).ellipse([(cx - 44) * s, (cy - 44) * s, (cx + 44) * s, (cy + 44) * s], fill=130)
+    hi = Image.new('RGBA', im.size, (110, 170, 240, 0))
+    hi.putalpha(glow_l.filter(ImageFilter.GaussianBlur(16 * s)))
+    im.alpha_composite(hi)
+    d = ImageDraw.Draw(im)
+    for i in range(15):                                                                   # the threads
+        a = math.radians(-168 + i * 24 + rnd.random() * 6)
+        d.line([(cx * s, cy * s), ((cx + math.cos(a) * 150) * s, (cy + math.sin(a) * 150) * s)], fill=(120, 200, 255, 150 if i % 2 else 80), width=max(1, int((0.8 if i % 2 else 0.5) * s)))
+    bone = (226, 230, 238, 255)                                                           # the wheel
+    d.ellipse([(cx - 46) * s, (cy - 46) * s, (cx + 46) * s, (cy + 46) * s], outline=bone, width=int(4.4 * s))
+    d.ellipse([(cx - 39) * s, (cy - 39) * s, (cx + 39) * s, (cy + 39) * s], outline=GOLD_DK + (255,), width=int(1.4 * s))
+    for i in range(12):
+        a = i / 12 * math.tau + 0.13
+        d.line([((cx + math.cos(a) * 9) * s, (cy + math.sin(a) * 9) * s), ((cx + math.cos(a) * 43) * s, (cy + math.sin(a) * 43) * s)], fill=bone, width=int(2 * s))
+        x, y = cx + math.cos(a) * 49.5, cy + math.sin(a) * 49.5
+        d.ellipse([(x - 2) * s, (y - 2) * s, (x + 2) * s, (y + 2) * s], fill=bone)
+    d.ellipse([(cx - 11) * s, (cy - 11) * s, (cx + 11) * s, (cy + 11) * s], fill=GOLD_DK + (255,), outline=bone, width=int(1.6 * s))
+    for i in range(12):                                                                   # the slips
+        x, y, a = 12 + rnd.random() * 104, 14 + rnd.random() * 124, (rnd.random() - 0.5) * 1.3
+        if abs(x - 64) < 18:
+            x += 30 * (1 if x > 64 else -1)
+        R = lambda u, v: ((x + u * math.cos(a) - v * math.sin(a)) * s, (y + u * math.sin(a) + v * math.cos(a)) * s)
+        d.polygon([R(-3.4, -8), R(3.4, -8), R(3.4, 8), R(-3.4, 8)], fill=(240, 236, 224, 255), outline=(20, 24, 40, 255))
+        for k in range(4):
+            d.line([R(-1.8, -5 + k * 3), R(1.8 - (k * 5 % 3) * 0.8, -5 + k * 3)], fill=(30, 44, 84, 255), width=max(1, int(0.8 * s)))
+    pts = [(0, h)]                                                                        # the ink, risen
+    for i in range(33):
+        pts.append((i * 4, 141 + 5 * math.sin(i * 0.9) + rnd.random() * 5))
+    d.polygon([(a * s, b * s) for a, b in pts + [(w, h)]], fill=(8, 10, 18, 255))
+    chained_sword(d, 64, 14, 149, s, 1.25)
+    d.rectangle([12 * s, 150 * s, 116 * s, 172 * s], fill=(8, 10, 18, 235))
+    f = ImageFont.truetype(FONT, int(15 * s))
+    t = 'THE INDEX'
+    d.text(((w * s - d.textlength(t, font=f)) / 2, 150.5 * s), t, font=f, fill=(226, 238, 250, 255))
+    frame(d, w, h, s)
+    return save(down(im, w, h), 'card_front_index')
+
+
+def index_glyphs():
+    """The Index Messenger's skills (MirrorScreen's sixth world): Sword of Volition, The Will of the City, Baleful Brand, Distortion, Blind Faith."""
+    def crescent(d, S, cx, cy, r, a0, a1, w, fill=W):
+        out, inn = [], []
+        for i in range(25):
+            u = i / 24
+            a = math.radians(a0 + (a1 - a0) * u)
+            q = r - w * math.sin(u * math.pi)
+            out.append((S * (cx + math.cos(a) * r), S * (cy + math.sin(a) * r)))
+            inn.append((S * (cx + math.cos(a) * q), S * (cy + math.sin(a) * q)))
+        d.polygon(out + inn[::-1], fill=fill)
+
+    def sword(d, S, x0, y0, x1, y1, k=1.0):
+        # pommel at 0, point at 1: grip, the wide guard, the broad blade
+        L = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        P = lambda *pts: [(S * (x0 + ux * L * a - uy * b * k), S * (y0 + uy * L * a + ux * b * k)) for a, b in pts]
+        d.polygon(P((0, 0.025), (0.22, 0.025), (0.22, -0.025), (0, -0.025)), fill=W)
+        d.polygon(P((0.2, 0.15), (0.27, 0.13), (0.27, -0.13), (0.2, -0.15)), fill=W)
+        d.polygon(P((0.3, 0.07), (0.86, 0.07), (1, 0), (0.86, -0.07), (0.3, -0.07)), fill=W)
+
+    def volition(d, S):
+        # a rising cut, one brought down, a long thrust through both
+        crescent(d, S, 0.4, 0.56, 0.46, 165, 285, 0.12, (255, 255, 255, 150))
+        crescent(d, S, 0.44, 0.5, 0.46, -70, 60, 0.13, (255, 255, 255, 200))
+        sword(d, S, 0.04, 0.9, 0.96, 0.12)
+
+    def will(d, S):
+        # the sword across in guard; the letters it leaves hanging
+        crescent(d, S, 0.5, 0.36, 0.5, 20, 160, 0.12, (255, 255, 255, 150))
+        sword(d, S, 0.06, 0.5, 0.96, 0.5)
+        for i, (x, y) in enumerate(((0.16, 0.14), (0.36, 0.06), (0.58, 0.14), (0.78, 0.05), (0.88, 0.24))):
+            r = 0.055
+            d.line([(S * (x - r), S * y), (S * (x + r), S * y)], fill=W, width=int(S * 0.03))
+            d.line([(S * (x + (r if i % 2 else -r)), S * (y - r)), (S * (x + (r if i % 2 else -r)), S * (y + r * 1.6))], fill=W, width=int(S * 0.03))
+            if i % 2 == 0:
+                d.line([(S * x, S * (y + r * 1.4)), (S * (x + r), S * (y + r * 1.4))], fill=W, width=int(S * 0.03))
+
+    def brand(d, S):
+        # the mark they write, its ring not quite closed, the ink still running down off it
+        d.arc([S * 0.09, S * 0.02, S * 0.91, S * 0.84], -62, 278, fill=W, width=int(S * 0.075))
+        T = lambda x, y: (S * (0.5 + (x - 0.41) * 1.18), S * (0.43 + (y - 0.41) * 1.18))
+        for a in ((0.41, 0.14, 0.41, 0.68), (0.22, 0.28, 0.6, 0.28), (0.24, 0.5, 0.58, 0.42), (0.26, 0.28, 0.2, 0.44), (0.41, 0.56, 0.58, 0.62)):
+            d.line([T(a[0], a[1]), T(a[2], a[3])], fill=W, width=int(S * 0.065))
+        for x, y0, y1, r in ((0.24, 0.7, 0.88, 0.025), (0.41, 0.8, 0.95, 0.03), (0.66, 0.77, 0.9, 0.025)):
+            d.rectangle([S * (x - r * 0.6), S * y0, S * (x + r * 0.6), S * y1], fill=W)
+            d.ellipse([S * (x - r * 1.3), S * (y1 - r * 1.3), S * (x + r * 1.3), S * (y1 + r * 1.3)], fill=W)
+
+    def distortion(d, S):
+        # the padlock shut over a face, its teeth under it; a claw to each side
+        d.arc([S * 0.34, S * 0.04, S * 0.66, S * 0.46], 180, 360, fill=W, width=int(S * 0.06))
+        d.rounded_rectangle([S * 0.29, S * 0.25, S * 0.71, S * 0.6], S * 0.05, fill=W)
+        d.ellipse([S * 0.45, S * 0.32, S * 0.55, S * 0.42], fill=(0, 0, 0, 0))
+        d.polygon([(S * 0.475, S * 0.4), (S * 0.525, S * 0.4), (S * 0.545, S * 0.53), (S * 0.455, S * 0.53)], fill=(0, 0, 0, 0))
+        for i in range(5):
+            x = 0.33 + i * 0.07
+            d.polygon([(S * x, S * 0.64), (S * (x + 0.055), S * 0.64), (S * (x + 0.045), S * 0.75), (S * (x + 0.01), S * 0.75)], fill=W)
+        for side in (-1, 1):
+            X = lambda u: S * (0.5 + side * u)
+            d.polygon([(X(0.24), S * 0.9), (X(0.4), S * 0.78), (X(0.49), S * 0.84), (X(0.44), S * 0.97), (X(0.3), S * 0.98)], fill=W)
+            for k, (bx, tx, ty) in enumerate(((0.27, 0.27, 0.7), (0.35, 0.33, 0.52), (0.42, 0.4, 0.44), (0.48, 0.47, 0.54))):
+                d.polygon([(X(bx - 0.035), S * 0.86), (X(tx), S * ty), (X(bx + 0.02), S * 0.86)], fill=W)
+
+    def faith(d, S):
+        # a shield, and on it an eye that's shut
+        d.polygon([(S * 0.5, S * 0.03), (S * 0.9, S * 0.16), (S * 0.87, S * 0.56), (S * 0.5, S * 0.97), (S * 0.13, S * 0.56), (S * 0.1, S * 0.16)], fill=W)
+        d.polygon([(S * 0.5, S * 0.11), (S * 0.82, S * 0.215), (S * 0.795, S * 0.53), (S * 0.5, S * 0.865), (S * 0.205, S * 0.53), (S * 0.18, S * 0.215)], fill=(0, 0, 0, 0))
+        d.arc([S * 0.26, S * 0.18, S * 0.74, S * 0.56], 15, 165, fill=W, width=int(S * 0.06))
+        for a in (35, 62, 90, 118, 145):
+            r = math.radians(a)
+            d.line([(S * (0.5 + math.cos(r) * 0.21), S * (0.37 + math.sin(r) * 0.16)), (S * (0.5 + math.cos(r) * 0.29), S * (0.37 + math.sin(r) * 0.28))], fill=W, width=int(S * 0.045))
+
+    return [glyph('skill_' + n, fn, 96) for n, fn in (('volition', volition), ('will', will), ('brand', brand), ('distortion', distortion), ('faith', faith))]
 
 
 def furniture():
@@ -1136,6 +1486,8 @@ def furniture():
     out += middle_glyphs()
     out += thumb_glyphs()
     out += ring_glyphs()
+    out += pinky_glyphs()
+    out += index_glyphs()
     return out
 
 
@@ -1151,14 +1503,23 @@ def main():
     if 'middle_card' in sys.argv:
         card_front_middle()
         return
-    if 'ring' in sys.argv:
-        ims = [emblem_ring(), card_front_ring()] + ring_glyphs()
+    if 'ring' in sys.argv or 'pinky' in sys.argv:
+        ims = [emblem_ring(), card_front_ring()] + ring_glyphs() if 'ring' in sys.argv else [emblem_pinky(), card_front_pinky()] + pinky_glyphs()
         sheet = Image.new('RGBA', (sum(i.width + 8 for i in ims), 208), (60, 54, 50, 255))
         x = 4
         for i in ims:
             sheet.alpha_composite(i, (x, 4))
             x += i.width + 8
-        sheet.save(os.path.join(ROOT, 'run-tour', 'gifs', 'ring_mirror_preview.png'))
+        sheet.save(os.path.join(ROOT, 'run-tour', 'gifs', ('ring' if 'ring' in sys.argv else 'pinky') + '_mirror_preview.png'))
+        return
+    if 'index' in sys.argv:
+        ims = [emblem_index(), card_front_index()] + index_glyphs()
+        sheet = Image.new('RGBA', (sum(i.width + 8 for i in ims), 208), (60, 54, 50, 255))
+        x = 4
+        for i in ims:
+            sheet.alpha_composite(i, (x, 4))
+            x += i.width + 8
+        sheet.save(os.path.join(ROOT, 'run-tour', 'gifs', 'index_mirror_preview.png'))
         return
     if 'thumb' in sys.argv:
         card_front_thumb()

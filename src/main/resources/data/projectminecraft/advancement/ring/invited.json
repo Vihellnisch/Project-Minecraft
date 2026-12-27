@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/rufo",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:gallery_invitation"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.invited.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.invited.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

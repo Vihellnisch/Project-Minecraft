@@ -1,0 +1,21 @@
+{
+  "parent": "projectminecraft:pinky/yield",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:jin_gang_bolus"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.bolus.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.bolus.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

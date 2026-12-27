@@ -17,5 +17,7 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
         com.slop.projectminecraft.client.identity.MiddleKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
         com.slop.projectminecraft.client.identity.ThumbKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
         com.slop.projectminecraft.client.identity.RingKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
+        com.slop.projectminecraft.client.identity.PinkyKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
+        com.slop.projectminecraft.client.identity.IndexKitClient.pose((HumanoidModel<?>) (Object) this, entity, ageInTicks);
     }
 }

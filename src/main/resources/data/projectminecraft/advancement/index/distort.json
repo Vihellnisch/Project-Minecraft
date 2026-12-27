@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:index/messenger",
+  "display": {
+    "icon": {
+      "id": "minecraft:heart_of_the_sea"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.distort.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.distort.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

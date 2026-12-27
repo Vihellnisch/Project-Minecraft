@@ -2763,5 +2763,1343 @@
         "stream": true
       }
     ]
+  },
+  "pinky.glide": {
+    "subtitle": "subtitles.projectminecraft.pinky.glide",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/glide1"
+      },
+      {
+        "name": "projectminecraft:pinky/glide2"
+      }
+    ]
+  },
+  "pinky.draw": {
+    "subtitle": "subtitles.projectminecraft.pinky.draw",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/draw1"
+      },
+      {
+        "name": "projectminecraft:pinky/draw2"
+      }
+    ]
+  },
+  "pinky.thrust": {
+    "subtitle": "subtitles.projectminecraft.pinky.thrust",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/thrust1"
+      },
+      {
+        "name": "projectminecraft:pinky/thrust2"
+      }
+    ]
+  },
+  "pinky.spin": {
+    "subtitle": "subtitles.projectminecraft.pinky.spin",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/spin1"
+      },
+      {
+        "name": "projectminecraft:pinky/spin2"
+      },
+      {
+        "name": "projectminecraft:pinky/spin3"
+      }
+    ]
+  },
+  "pinky.sweep": {
+    "subtitle": "subtitles.projectminecraft.pinky.sweep",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/sweep1"
+      },
+      {
+        "name": "projectminecraft:pinky/sweep2"
+      }
+    ]
+  },
+  "pinky.plant": {
+    "subtitle": "subtitles.projectminecraft.pinky.plant",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/plant1"
+      }
+    ]
+  },
+  "pinky.eruption": {
+    "subtitle": "subtitles.projectminecraft.pinky.eruption",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/eruption1"
+      },
+      {
+        "name": "projectminecraft:pinky/eruption2"
+      }
+    ]
+  },
+  "pinky.fire_wave": {
+    "subtitle": "subtitles.projectminecraft.pinky.fire_wave",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/fire_wave1"
+      },
+      {
+        "name": "projectminecraft:pinky/fire_wave2"
+      }
+    ]
+  },
+  "pinky.seal": {
+    "subtitle": "subtitles.projectminecraft.pinky.seal",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/seal1"
+      }
+    ]
+  },
+  "pinky.deluge": {
+    "subtitle": "subtitles.projectminecraft.pinky.deluge",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/deluge1"
+      }
+    ]
+  },
+  "pinky.point": {
+    "subtitle": "subtitles.projectminecraft.pinky.point",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/point1"
+      }
+    ]
+  },
+  "pinky.form": {
+    "subtitle": "subtitles.projectminecraft.pinky.form",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/form1"
+      }
+    ]
+  },
+  "pinky.reveal": {
+    "subtitle": "subtitles.projectminecraft.pinky.reveal",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/reveal1"
+      }
+    ]
+  },
+  "pinky.smoke": {
+    "subtitle": "subtitles.projectminecraft.pinky.smoke",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/smoke1"
+      },
+      {
+        "name": "projectminecraft:pinky/smoke2"
+      }
+    ]
+  },
+  "pinky.page": {
+    "subtitle": "subtitles.projectminecraft.pinky.page",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/page1"
+      },
+      {
+        "name": "projectminecraft:pinky/page2"
+      }
+    ]
+  },
+  "pinky.notice": {
+    "subtitle": "subtitles.projectminecraft.pinky.notice",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/notice1"
+      }
+    ]
+  },
+  "pinky.slip": {
+    "subtitle": "subtitles.projectminecraft.pinky.slip",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/slip1"
+      }
+    ]
+  },
+  "pinky.bolus_eat": {
+    "subtitle": "subtitles.projectminecraft.pinky.bolus_eat",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/bolus_eat1"
+      }
+    ]
+  },
+  "pinky.bolus_tier": {
+    "subtitle": "subtitles.projectminecraft.pinky.bolus_tier",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/bolus_tier1"
+      }
+    ]
+  },
+  "pinky.bolus_harden": {
+    "subtitle": "subtitles.projectminecraft.pinky.bolus_harden",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/bolus_harden1"
+      },
+      {
+        "name": "projectminecraft:pinky/bolus_harden2"
+      }
+    ]
+  },
+  "pinky.hare_growl": {
+    "subtitle": "subtitles.projectminecraft.pinky.hare_growl",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/hare_growl1"
+      },
+      {
+        "name": "projectminecraft:pinky/hare_growl2"
+      }
+    ]
+  },
+  "pinky.hare_dash": {
+    "subtitle": "subtitles.projectminecraft.pinky.hare_dash",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/hare_dash1"
+      },
+      {
+        "name": "projectminecraft:pinky/hare_dash2"
+      }
+    ]
+  },
+  "pinky.hare_leap": {
+    "subtitle": "subtitles.projectminecraft.pinky.hare_leap",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/hare_leap1"
+      },
+      {
+        "name": "projectminecraft:pinky/hare_leap2"
+      }
+    ]
+  },
+  "pinky.hare_land": {
+    "subtitle": "subtitles.projectminecraft.pinky.hare_land",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/hare_land1"
+      },
+      {
+        "name": "projectminecraft:pinky/hare_land2"
+      }
+    ]
+  },
+  "pinky.hare_hurt": {
+    "subtitle": "subtitles.projectminecraft.pinky.hare_hurt",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/hare_hurt1"
+      },
+      {
+        "name": "projectminecraft:pinky/hare_hurt2"
+      }
+    ]
+  },
+  "pinky.step": {
+    "subtitle": "subtitles.projectminecraft.pinky.step",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/step1"
+      },
+      {
+        "name": "projectminecraft:pinky/step2"
+      }
+    ]
+  },
+  "pinky.blade": {
+    "subtitle": "subtitles.projectminecraft.pinky.blade",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/blade1"
+      },
+      {
+        "name": "projectminecraft:pinky/blade2"
+      },
+      {
+        "name": "projectminecraft:pinky/blade3"
+      },
+      {
+        "name": "projectminecraft:pinky/blade4"
+      }
+    ]
+  },
+  "pinky.parry": {
+    "subtitle": "subtitles.projectminecraft.pinky.parry",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/parry1"
+      },
+      {
+        "name": "projectminecraft:pinky/parry2"
+      }
+    ]
+  },
+  "pinky.clang": {
+    "subtitle": "subtitles.projectminecraft.pinky.clang",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/clang1"
+      },
+      {
+        "name": "projectminecraft:pinky/clang2"
+      }
+    ]
+  },
+  "pinky.hooves": {
+    "subtitle": "subtitles.projectminecraft.pinky.hooves",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/hooves1"
+      },
+      {
+        "name": "projectminecraft:pinky/hooves2"
+      }
+    ]
+  },
+  "pinky.neigh": {
+    "subtitle": "subtitles.projectminecraft.pinky.neigh",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/neigh1"
+      }
+    ]
+  },
+  "pinky.wings": {
+    "subtitle": "subtitles.projectminecraft.pinky.wings",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/wings1"
+      },
+      {
+        "name": "projectminecraft:pinky/wings2"
+      }
+    ]
+  },
+  "pinky.ember": {
+    "subtitle": "subtitles.projectminecraft.pinky.ember",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/ember1"
+      },
+      {
+        "name": "projectminecraft:pinky/ember2"
+      },
+      {
+        "name": "projectminecraft:pinky/ember3"
+      }
+    ]
+  },
+  "pinky.stomp": {
+    "subtitle": "subtitles.projectminecraft.pinky.stomp",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/stomp1"
+      }
+    ]
+  },
+  "pinky.chain": {
+    "subtitle": "subtitles.projectminecraft.pinky.chain",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/chain1"
+      },
+      {
+        "name": "projectminecraft:pinky/chain2"
+      }
+    ]
+  },
+  "pinky.lash": {
+    "subtitle": "subtitles.projectminecraft.pinky.lash",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/lash1"
+      },
+      {
+        "name": "projectminecraft:pinky/lash2"
+      },
+      {
+        "name": "projectminecraft:pinky/lash3"
+      }
+    ]
+  },
+  "pinky.bind": {
+    "subtitle": "subtitles.projectminecraft.pinky.bind",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/bind1"
+      }
+    ]
+  },
+  "pinky.burst": {
+    "subtitle": "subtitles.projectminecraft.pinky.burst",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/burst1"
+      },
+      {
+        "name": "projectminecraft:pinky/burst2"
+      }
+    ]
+  },
+  "pinky.guandao": {
+    "subtitle": "subtitles.projectminecraft.pinky.guandao",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/guandao1"
+      },
+      {
+        "name": "projectminecraft:pinky/guandao2"
+      },
+      {
+        "name": "projectminecraft:pinky/guandao3"
+      }
+    ]
+  },
+  "pinky.guandao_heavy": {
+    "subtitle": "subtitles.projectminecraft.pinky.guandao_heavy",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/guandao_heavy1"
+      },
+      {
+        "name": "projectminecraft:pinky/guandao_heavy2"
+      }
+    ]
+  },
+  "pinky.butt": {
+    "subtitle": "subtitles.projectminecraft.pinky.butt",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/butt1"
+      },
+      {
+        "name": "projectminecraft:pinky/butt2"
+      }
+    ]
+  },
+  "pinky.slam": {
+    "subtitle": "subtitles.projectminecraft.pinky.slam",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/slam1"
+      },
+      {
+        "name": "projectminecraft:pinky/slam2"
+      }
+    ]
+  },
+  "pinky.planted": {
+    "subtitle": "subtitles.projectminecraft.pinky.planted",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/planted1"
+      }
+    ]
+  },
+  "pinky.answer": {
+    "subtitle": "subtitles.projectminecraft.pinky.answer",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/answer1"
+      }
+    ]
+  },
+  "pinky.leap": {
+    "subtitle": "subtitles.projectminecraft.pinky.leap",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/leap1"
+      },
+      {
+        "name": "projectminecraft:pinky/leap2"
+      }
+    ]
+  },
+  "pinky.guard": {
+    "subtitle": "subtitles.projectminecraft.pinky.guard",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/guard1"
+      }
+    ]
+  },
+  "pinky.crit": {
+    "subtitle": "subtitles.projectminecraft.pinky.crit",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/crit1"
+      },
+      {
+        "name": "projectminecraft:pinky/crit2"
+      }
+    ]
+  },
+  "pinky.tarnished": {
+    "subtitle": "subtitles.projectminecraft.pinky.tarnished",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/tarnished1"
+      }
+    ]
+  },
+  "pinky.cutin": {
+    "subtitle": "subtitles.projectminecraft.pinky.cutin",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cutin1"
+      }
+    ]
+  },
+  "pinky.flash": {
+    "subtitle": "subtitles.projectminecraft.pinky.flash",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/flash1"
+      }
+    ]
+  },
+  "pinky.carve": {
+    "subtitle": "subtitles.projectminecraft.pinky.carve",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/carve1"
+      }
+    ]
+  },
+  "pinky.theme": {
+    "subtitle": "subtitles.projectminecraft.pinky.theme",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/theme1",
+        "stream": true
+      }
+    ]
+  },
+  "pinky.cut": {
+    "subtitle": "subtitles.projectminecraft.pinky.cut",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cut1"
+      },
+      {
+        "name": "projectminecraft:pinky/cut2"
+      },
+      {
+        "name": "projectminecraft:pinky/cut3"
+      },
+      {
+        "name": "projectminecraft:pinky/cut4"
+      }
+    ]
+  },
+  "pinky.cut_quick": {
+    "subtitle": "subtitles.projectminecraft.pinky.cut_quick",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cut_quick1"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_quick2"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_quick3"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_quick4"
+      }
+    ]
+  },
+  "pinky.cut_mao": {
+    "subtitle": "subtitles.projectminecraft.pinky.cut_mao",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cut_mao1"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_mao2"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_mao3"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_mao4"
+      }
+    ]
+  },
+  "pinky.cut_wu": {
+    "subtitle": "subtitles.projectminecraft.pinky.cut_wu",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cut_wu1"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_wu2"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_wu3"
+      }
+    ]
+  },
+  "pinky.cut_you": {
+    "subtitle": "subtitles.projectminecraft.pinky.cut_you",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cut_you1"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_you2"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_you3"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_you4"
+      }
+    ]
+  },
+  "pinky.cut_si": {
+    "subtitle": "subtitles.projectminecraft.pinky.cut_si",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cut_si1"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_si2"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_si3"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_si4"
+      }
+    ]
+  },
+  "pinky.cut_zilu": {
+    "subtitle": "subtitles.projectminecraft.pinky.cut_zilu",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/cut_zilu1"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_zilu2"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_zilu3"
+      },
+      {
+        "name": "projectminecraft:pinky/cut_zilu4"
+      }
+    ]
+  },
+  "pinky.staff_hit": {
+    "subtitle": "subtitles.projectminecraft.pinky.staff_hit",
+    "sounds": [
+      {
+        "name": "projectminecraft:pinky/staff_hit1"
+      },
+      {
+        "name": "projectminecraft:pinky/staff_hit2"
+      },
+      {
+        "name": "projectminecraft:pinky/staff_hit3"
+      },
+      {
+        "name": "projectminecraft:pinky/staff_hit4"
+      }
+    ]
+  },
+  "index.page": {
+    "subtitle": "subtitles.projectminecraft.index.page",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/page1"
+      },
+      {
+        "name": "projectminecraft:index/page2"
+      },
+      {
+        "name": "projectminecraft:index/page3"
+      }
+    ]
+  },
+  "index.slip": {
+    "subtitle": "subtitles.projectminecraft.index.slip",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/slip1"
+      },
+      {
+        "name": "projectminecraft:index/slip2"
+      }
+    ]
+  },
+  "index.notice": {
+    "subtitle": "subtitles.projectminecraft.index.notice",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/notice1"
+      }
+    ]
+  },
+  "index.stamp": {
+    "subtitle": "subtitles.projectminecraft.index.stamp",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/stamp1"
+      },
+      {
+        "name": "projectminecraft:index/stamp2"
+      },
+      {
+        "name": "projectminecraft:index/stamp3"
+      }
+    ]
+  },
+  "index.grace": {
+    "subtitle": "subtitles.projectminecraft.index.grace",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/grace1"
+      }
+    ]
+  },
+  "index.blot": {
+    "subtitle": "subtitles.projectminecraft.index.blot",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/blot1"
+      },
+      {
+        "name": "projectminecraft:index/blot2"
+      }
+    ]
+  },
+  "index.write": {
+    "subtitle": "subtitles.projectminecraft.index.write",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/write1"
+      },
+      {
+        "name": "projectminecraft:index/write2"
+      },
+      {
+        "name": "projectminecraft:index/write3"
+      },
+      {
+        "name": "projectminecraft:index/write4"
+      }
+    ]
+  },
+  "index.tear": {
+    "subtitle": "subtitles.projectminecraft.index.tear",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/tear1"
+      },
+      {
+        "name": "projectminecraft:index/tear2"
+      }
+    ]
+  },
+  "index.knock": {
+    "subtitle": "subtitles.projectminecraft.index.knock",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/knock1"
+      }
+    ]
+  },
+  "index.unnail": {
+    "subtitle": "subtitles.projectminecraft.index.unnail",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/unnail1"
+      }
+    ]
+  },
+  "index.take": {
+    "subtitle": "subtitles.projectminecraft.index.take",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/take1"
+      },
+      {
+        "name": "projectminecraft:index/take2"
+      }
+    ]
+  },
+  "index.ash": {
+    "subtitle": "subtitles.projectminecraft.index.ash",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/ash1"
+      }
+    ]
+  },
+  "index.ink": {
+    "subtitle": "subtitles.projectminecraft.index.ink",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/ink1"
+      },
+      {
+        "name": "projectminecraft:index/ink2"
+      },
+      {
+        "name": "projectminecraft:index/ink3"
+      }
+    ]
+  },
+  "index.bell": {
+    "subtitle": "subtitles.projectminecraft.index.bell",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/bell1"
+      }
+    ]
+  },
+  "index.swing": {
+    "subtitle": "subtitles.projectminecraft.index.swing",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/swing1"
+      },
+      {
+        "name": "projectminecraft:index/swing2"
+      },
+      {
+        "name": "projectminecraft:index/swing3"
+      }
+    ]
+  },
+  "index.swing_heavy": {
+    "subtitle": "subtitles.projectminecraft.index.swing_heavy",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/swing_heavy1"
+      },
+      {
+        "name": "projectminecraft:index/swing_heavy2"
+      }
+    ]
+  },
+  "index.thrust": {
+    "subtitle": "subtitles.projectminecraft.index.thrust",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/thrust1"
+      },
+      {
+        "name": "projectminecraft:index/thrust2"
+      }
+    ]
+  },
+  "index.cut": {
+    "subtitle": "subtitles.projectminecraft.index.cut",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/cut1"
+      },
+      {
+        "name": "projectminecraft:index/cut2"
+      },
+      {
+        "name": "projectminecraft:index/cut3"
+      },
+      {
+        "name": "projectminecraft:index/cut4"
+      }
+    ]
+  },
+  "index.cut_quick": {
+    "subtitle": "subtitles.projectminecraft.index.cut_quick",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/cut_quick1"
+      },
+      {
+        "name": "projectminecraft:index/cut_quick2"
+      },
+      {
+        "name": "projectminecraft:index/cut_quick3"
+      }
+    ]
+  },
+  "index.slam": {
+    "subtitle": "subtitles.projectminecraft.index.slam",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/slam1"
+      },
+      {
+        "name": "projectminecraft:index/slam2"
+      }
+    ]
+  },
+  "index.guard": {
+    "subtitle": "subtitles.projectminecraft.index.guard",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/guard1"
+      },
+      {
+        "name": "projectminecraft:index/guard2"
+      }
+    ]
+  },
+  "index.parry": {
+    "subtitle": "subtitles.projectminecraft.index.parry",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/parry1"
+      },
+      {
+        "name": "projectminecraft:index/parry2"
+      }
+    ]
+  },
+  "index.dash": {
+    "subtitle": "subtitles.projectminecraft.index.dash",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/dash1"
+      },
+      {
+        "name": "projectminecraft:index/dash2"
+      }
+    ]
+  },
+  "index.letters": {
+    "subtitle": "subtitles.projectminecraft.index.letters",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/letters1"
+      },
+      {
+        "name": "projectminecraft:index/letters2"
+      }
+    ]
+  },
+  "index.shield": {
+    "subtitle": "subtitles.projectminecraft.index.shield",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/shield1"
+      },
+      {
+        "name": "projectminecraft:index/shield2"
+      },
+      {
+        "name": "projectminecraft:index/shield3"
+      }
+    ]
+  },
+  "index.brand": {
+    "subtitle": "subtitles.projectminecraft.index.brand",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/brand1"
+      }
+    ]
+  },
+  "index.brand_burst": {
+    "subtitle": "subtitles.projectminecraft.index.brand_burst",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/brand_burst1"
+      },
+      {
+        "name": "projectminecraft:index/brand_burst2"
+      }
+    ]
+  },
+  "index.chain": {
+    "subtitle": "subtitles.projectminecraft.index.chain",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/chain1"
+      },
+      {
+        "name": "projectminecraft:index/chain2"
+      },
+      {
+        "name": "projectminecraft:index/chain3"
+      }
+    ]
+  },
+  "index.chain_snap": {
+    "subtitle": "subtitles.projectminecraft.index.chain_snap",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/chain_snap1"
+      },
+      {
+        "name": "projectminecraft:index/chain_snap2"
+      },
+      {
+        "name": "projectminecraft:index/chain_snap3"
+      }
+    ]
+  },
+  "index.lock": {
+    "subtitle": "subtitles.projectminecraft.index.lock",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/lock1"
+      },
+      {
+        "name": "projectminecraft:index/lock2"
+      }
+    ]
+  },
+  "index.unlock": {
+    "subtitle": "subtitles.projectminecraft.index.unlock",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/unlock1"
+      }
+    ]
+  },
+  "index.blade_call": {
+    "subtitle": "subtitles.projectminecraft.index.blade_call",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/blade_call1"
+      }
+    ]
+  },
+  "index.blade_fall": {
+    "subtitle": "subtitles.projectminecraft.index.blade_fall",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/blade_fall1"
+      },
+      {
+        "name": "projectminecraft:index/blade_fall2"
+      }
+    ]
+  },
+  "index.blade_end": {
+    "subtitle": "subtitles.projectminecraft.index.blade_end",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/blade_end1"
+      }
+    ]
+  },
+  "index.club": {
+    "subtitle": "subtitles.projectminecraft.index.club",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/club1"
+      },
+      {
+        "name": "projectminecraft:index/club2"
+      },
+      {
+        "name": "projectminecraft:index/club3"
+      }
+    ]
+  },
+  "index.esther_swing": {
+    "subtitle": "subtitles.projectminecraft.index.esther_swing",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/esther_swing1"
+      },
+      {
+        "name": "projectminecraft:index/esther_swing2"
+      },
+      {
+        "name": "projectminecraft:index/esther_swing3"
+      },
+      {
+        "name": "projectminecraft:index/esther_swing4"
+      }
+    ]
+  },
+  "index.esther_hit": {
+    "subtitle": "subtitles.projectminecraft.index.esther_hit",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/esther_hit1"
+      },
+      {
+        "name": "projectminecraft:index/esther_hit2"
+      },
+      {
+        "name": "projectminecraft:index/esther_hit3"
+      },
+      {
+        "name": "projectminecraft:index/esther_hit4"
+      }
+    ]
+  },
+  "index.hubert_swing": {
+    "subtitle": "subtitles.projectminecraft.index.hubert_swing",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/hubert_swing1"
+      },
+      {
+        "name": "projectminecraft:index/hubert_swing2"
+      },
+      {
+        "name": "projectminecraft:index/hubert_swing3"
+      }
+    ]
+  },
+  "index.hubert_hit": {
+    "subtitle": "subtitles.projectminecraft.index.hubert_hit",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/hubert_hit1"
+      },
+      {
+        "name": "projectminecraft:index/hubert_hit2"
+      },
+      {
+        "name": "projectminecraft:index/hubert_hit3"
+      },
+      {
+        "name": "projectminecraft:index/hubert_hit4"
+      }
+    ]
+  },
+  "index.gloria_swing": {
+    "subtitle": "subtitles.projectminecraft.index.gloria_swing",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/gloria_swing1"
+      },
+      {
+        "name": "projectminecraft:index/gloria_swing2"
+      },
+      {
+        "name": "projectminecraft:index/gloria_swing3"
+      }
+    ]
+  },
+  "index.gloria_hit": {
+    "subtitle": "subtitles.projectminecraft.index.gloria_hit",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/gloria_hit1"
+      },
+      {
+        "name": "projectminecraft:index/gloria_hit2"
+      },
+      {
+        "name": "projectminecraft:index/gloria_hit3"
+      },
+      {
+        "name": "projectminecraft:index/gloria_hit4"
+      }
+    ]
+  },
+  "index.release": {
+    "subtitle": "subtitles.projectminecraft.index.release",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/release1"
+      }
+    ]
+  },
+  "index.unravel": {
+    "subtitle": "subtitles.projectminecraft.index.unravel",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/unravel1"
+      }
+    ]
+  },
+  "index.born": {
+    "subtitle": "subtitles.projectminecraft.index.born",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/born1"
+      }
+    ]
+  },
+  "index.order": {
+    "subtitle": "subtitles.projectminecraft.index.order",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/order1"
+      },
+      {
+        "name": "projectminecraft:index/order2"
+      }
+    ]
+  },
+  "index.repair": {
+    "subtitle": "subtitles.projectminecraft.index.repair",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/repair1"
+      }
+    ]
+  },
+  "index.hands": {
+    "subtitle": "subtitles.projectminecraft.index.hands",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/hands1"
+      },
+      {
+        "name": "projectminecraft:index/hands2"
+      }
+    ]
+  },
+  "index.fist": {
+    "subtitle": "subtitles.projectminecraft.index.fist",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/fist1"
+      },
+      {
+        "name": "projectminecraft:index/fist2"
+      },
+      {
+        "name": "projectminecraft:index/fist3"
+      }
+    ]
+  },
+  "index.claw": {
+    "subtitle": "subtitles.projectminecraft.index.claw",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/claw1"
+      },
+      {
+        "name": "projectminecraft:index/claw2"
+      },
+      {
+        "name": "projectminecraft:index/claw3"
+      },
+      {
+        "name": "projectminecraft:index/claw4"
+      }
+    ]
+  },
+  "index.palm": {
+    "subtitle": "subtitles.projectminecraft.index.palm",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/palm1"
+      },
+      {
+        "name": "projectminecraft:index/palm2"
+      }
+    ]
+  },
+  "index.hand_hurt": {
+    "subtitle": "subtitles.projectminecraft.index.hand_hurt",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/hand_hurt1"
+      },
+      {
+        "name": "projectminecraft:index/hand_hurt2"
+      },
+      {
+        "name": "projectminecraft:index/hand_hurt3"
+      }
+    ]
+  },
+  "index.hand_fall": {
+    "subtitle": "subtitles.projectminecraft.index.hand_fall",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/hand_fall1"
+      }
+    ]
+  },
+  "index.padlock": {
+    "subtitle": "subtitles.projectminecraft.index.padlock",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/padlock1"
+      }
+    ]
+  },
+  "index.padlock_open": {
+    "subtitle": "subtitles.projectminecraft.index.padlock_open",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/padlock_open1"
+      }
+    ]
+  },
+  "index.endure": {
+    "subtitle": "subtitles.projectminecraft.index.endure",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/endure1"
+      }
+    ]
+  },
+  "index.stairs": {
+    "subtitle": "subtitles.projectminecraft.index.stairs",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/stairs1"
+      }
+    ]
+  },
+  "index.arrive": {
+    "subtitle": "subtitles.projectminecraft.index.arrive",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/arrive1"
+      }
+    ]
+  },
+  "index.pendulum": {
+    "subtitle": "subtitles.projectminecraft.index.pendulum",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/pendulum1"
+      },
+      {
+        "name": "projectminecraft:index/pendulum2"
+      }
+    ]
+  },
+  "index.loom": {
+    "subtitle": "subtitles.projectminecraft.index.loom",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/loom1",
+        "stream": true
+      }
+    ]
+  },
+  "index.theme": {
+    "subtitle": "subtitles.projectminecraft.index.theme",
+    "sounds": [
+      {
+        "name": "projectminecraft:index/theme1",
+        "stream": true
+      }
+    ]
   }
 }

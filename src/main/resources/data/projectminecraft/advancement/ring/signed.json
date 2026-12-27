@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/blood",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:blood_canvas"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.signed.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.signed.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "projectminecraft:middle/five",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:middle_thread"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.ricardo.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.ricardo.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

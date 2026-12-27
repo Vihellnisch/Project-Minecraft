@@ -226,6 +226,7 @@ public final class MiddleKit {
             else {
                 setTattoo(p, tattoo(p) - EXTERM_AT);
                 start(p, s, S_EXTERM);
+                com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "middle/exterm");
             }
         } else if (now < s.ready[CD_COUPONS]) deny(p, s.ready[CD_COUPONS] - now);
         else start(p, s, S_COUPONS);
@@ -884,6 +885,12 @@ public final class MiddleKit {
     public static void tourReady(ServerPlayer p) {
         java.util.Arrays.fill(state(p).ready, 0);
         sync(p);
+    }
+
+    /** (Commands: Vengeance Tattoo and Book stacks; -1 as they are.) */
+    public static void stacks(ServerPlayer p, int tattoo, int book) {
+        CompoundTag t = Identity.data(p);
+        tourSetup(p, tier(p), tattoo < 0 ? t.getInt("m_tattoo") : tattoo, book < 0 ? t.getInt("m_book") : book);
     }
 
     public static void tourSetup(ServerPlayer p, int tier, int tattoo, int book) {

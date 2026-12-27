@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "projectminecraft:index_blindfold"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.root.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.root.description"
+    },
+    "background": "projectminecraft:textures/gui/advancements/index.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    },
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "projectminecraft:index_blindfold"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done",
+      "has"
+    ]
+  ]
+}

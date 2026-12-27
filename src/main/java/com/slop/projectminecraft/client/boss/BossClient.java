@@ -21,8 +21,8 @@ public final class BossClient {
     private BossClient() {}
 
     /** Who can talk: entity id path (lang keys projectminecraft.boss.<id>.*) and subtitle colour. FxPayload BOSS_SAY pos2.x picks one. */
-    private static final String[] SPEAKERS = {"roland", "angelica", "claw", "vergilius", "ricardo", "lei_heng", "rufo"};
-    private static final int[] SPEAKER_COLORS = {0xB8B8B8, 0xF4F4FF, 0x6A9CFF, 0xD83030, 0xFF5AB8, 0xE0AE3E, 0x8FB4FF};
+    private static final String[] SPEAKERS = {"roland", "angelica", "claw", "vergilius", "ricardo", "lei_heng", "rufo", "jia_qiu", "zilu", "yan", "moirai"};
+    private static final int[] SPEAKER_COLORS = {0xB8B8B8, 0xF4F4FF, 0x6A9CFF, 0xD83030, 0xFF5AB8, 0xE0AE3E, 0x8FB4FF, 0xD8322E, 0xE8C24A, 0x7FA8E8, 0xF0D890};
     private static final float CHARS_PER_TICK = 1.6f;
 
     private static String line = "";
@@ -31,6 +31,14 @@ public final class BossClient {
     // ------------------------------------------------------------------ packets
 
     public static void say(int id, Vec3 pos, int who) {
+        say(id, pos, who, 0);
+    }
+
+    /**
+     * A line; {@code about} (an entity id, 0 for none) is whom it's said to: lines may name them (%1$s, else the one reading) and the
+     * game's version (%2$s).
+     */
+    public static void say(int id, Vec3 pos, int who, int about) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.position().distanceTo(pos) > 48) return;
         int s = Math.floorMod(who, SPEAKERS.length);
@@ -43,7 +51,9 @@ public final class BossClient {
             return;
         }
         speaker = s;
-        line = Component.translatable("projectminecraft.boss." + SPEAKERS[s] + ".line." + id).getString();
+        net.minecraft.world.entity.Entity to = about > 0 && mc.level != null ? mc.level.getEntity(about) : null;
+        line = Component.translatable("projectminecraft.boss." + SPEAKERS[s] + ".line." + id, (to != null ? to : mc.player).getName(),
+                net.minecraft.SharedConstants.getCurrentVersion().getName()).getString();
         lineAge = 0;
         lineLife = (int) (line.length() / CHARS_PER_TICK) + 45;
     }

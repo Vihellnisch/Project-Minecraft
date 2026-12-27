@@ -1,0 +1,23 @@
+{
+  "parent": "projectminecraft:index/pattern",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.three.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.three.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

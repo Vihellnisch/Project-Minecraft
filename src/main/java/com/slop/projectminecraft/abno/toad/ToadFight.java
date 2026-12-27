@@ -177,8 +177,21 @@ public final class ToadFight {
 
     // ------------------------------------------------------------------ the loop
 
+    /** Ticks it's been held still (Stasis): its fight stands still with it. */
+    private long held;
+
+    long now(ServerLevel level) {
+        return level.getGameTime() - held;
+    }
+
     void tick(ServerLevel level) {
-        long now = level.getGameTime();
+        if (com.slop.projectminecraft.apocalypse.Stasis.held(t)) {
+            held++;
+            t.still();
+            if (t.tickCount % 10 == 0) bars(level);
+            return;
+        }
+        long now = now(level);
         if (state == SLEEP && t.anim() != BlubberingToad.SLEEP && (t.tickCount == 1 || t.tickCount % 20 == 0)) t.setAnim(BlubberingToad.SLEEP);
         if (t.tickCount % 10 == 0) bars(level);
         List<LivingEntity> here = fighters(level, LEASH);
@@ -696,7 +709,7 @@ public final class ToadFight {
 
     /** Tours and tests: the cry check now (once its eyes are gone). */
     public void forceWail(ServerLevel level) {
-        if (eyesUp() == 0 && state != SLEEP) wail(level, level.getGameTime());
+        if (eyesUp() == 0 && state != SLEEP) wail(level, now(level));
     }
 
     void cryFails(ServerLevel level, long now) {
@@ -714,7 +727,7 @@ public final class ToadFight {
 
     /** A blow on it ({@code eye}: which eye took it, 0 the body); returns what its body takes. */
     float onHurt(ServerLevel level, float amount, Entity by, int eye) {
-        long now = level.getGameTime();
+        long now = now(level);
         if (state == SLEEP || state == OFFER) {
             if (by instanceof LivingEntity le && isFighter(le)) {
                 sitting.clear();
@@ -760,7 +773,7 @@ public final class ToadFight {
             for (ServerPlayer p : want) if (!b.getPlayers().contains(p)) b.addPlayer(p);
         }
         bar.setProgress(Mth.clamp(t.getHealth() / t.getMaxHealth(), 0, 1));
-        long now = level.getGameTime();
+        long now = now(level);
         String tag = state == STAGGERED ? " (staggered)" : now < fragileUntil ? " (fragile)" : now < guardUntil ? " (guarded)" : "";
         bar.setName(Component.literal("Blubbering Toad" + tag));
         float l = t.eyeBroken(BlubberingToad.EYE_L) ? 0 : Math.max(0, eyeHp[1]), r = t.eyeBroken(BlubberingToad.EYE_R) ? 0 : Math.max(0, eyeHp[2]);

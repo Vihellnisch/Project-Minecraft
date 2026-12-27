@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:ring/teacher",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:rufo_claw"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.burst.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.burst.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

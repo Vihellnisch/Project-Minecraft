@@ -1,0 +1,23 @@
+{
+  "parent": "projectminecraft:thumb/five",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:thumb_badge_capo"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.finish.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.finish.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -40,6 +40,22 @@ public final class ModTabs {
                 for (var b : com.slop.projectminecraft.ring.Ring.blocks()) out.accept(b.get());
                 out.accept(com.slop.projectminecraft.ring.Ring.RUFO_SPAWN_EGG.get());
                 out.accept(com.slop.projectminecraft.ring.Ring.STUDENT_SPAWN_EGG.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.MAO_ORDERS.get());
+                out.accept(com.slop.projectminecraft.index.Index.BLINDFOLD.get());
+                out.accept(com.slop.projectminecraft.index.Index.FORGERS_STAMP.get());
+                out.accept(com.slop.projectminecraft.index.Index.UNSENT_PRESCRIPT.get());
+                out.accept(com.slop.projectminecraft.index.Index.INDEX_CARD.get());
+                out.accept(com.slop.projectminecraft.index.Index.INDEX_THREAD.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.MAO_HARE_SPAWN_EGG.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.SCHOLAR_SPAWN_EGG.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.JIA_QIU_SPAWN_EGG.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.ZILU_SPAWN_EGG.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.UNANSWERED_QUESTION.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.TIANGANG_STAFF.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.JIN_GANG_BOLUS.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.JIN_GANG_CASE.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.PINKY_CARD.get());
+                out.accept(com.slop.projectminecraft.pinky.Pinky.PINKY_THREAD.get());
             })
             .build());
 

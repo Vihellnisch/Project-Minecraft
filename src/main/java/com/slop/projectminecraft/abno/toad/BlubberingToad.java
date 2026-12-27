@@ -124,6 +124,20 @@ public class BlubberingToad extends PathfinderMob {
         if (DATA_ANIM.equals(key)) animStart = tickCount;
     }
 
+    /** Each tick it's held still (Stasis): its animation stands too, here and for whoever sees it. */
+    public void still() {
+        animStart++;
+        level().broadcastEntityEvent(this, STILL);
+    }
+
+    private static final byte STILL = 77;
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == STILL) animStart++;
+        else super.handleEntityEvent(id);
+    }
+
     public float animTime(float partialTick) {
         return (tickCount - animStart + partialTick) / 20f;
     }

@@ -256,6 +256,7 @@ public final class ThumbKit {
                 start(p, s, S_FLURRY);
                 s.target = on;
                 s.flurry = ThumbFlurry.begin(p, on);
+                com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "thumb/flurry");
             }
         } else if (now < s.ready[CD_TANGLE]) deny(p, s.ready[CD_TANGLE] - now);
         else if (!reloadFirst(p, s)) {
@@ -677,6 +678,7 @@ public final class ThumbKit {
             sound(p, ModSounds.THUMB_HINGE_CLOSE.get(), 1.3f, 1f);
             if (savage) {
                 fight(p, s);
+                com.slop.projectminecraft.finger.FingerAdvancements.grant(p, "thumb/savage");
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 0, false, true));       // Tiantui Star
                 sl.sendParticles(EMBER, p.getX(), p.getY() + 1.4, p.getZ(), 30, 0.5, 0.7, 0.5, 0);
                 p.displayClientMessage(Component.translatable("message.projectminecraft.thumb_kit.savage").withStyle(ChatFormatting.RED), true);

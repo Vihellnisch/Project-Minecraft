@@ -48,8 +48,8 @@ public final class Identity {
             () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
 
     /** The Identities there are (bit numbers). Wild Hunt Heathcliff first, then the Middle's Big Brother (1.5). */
-    public static final int WILD_HUNT = 0, MIDDLE = 1, THUMB = 2, RING = 3, COUNT = 4;
-    public static final String[] IDS = {"wild_hunt", "middle", "thumb", "ring"};
+    public static final int WILD_HUNT = 0, MIDDLE = 1, THUMB = 2, RING = 3, PINKY = 4, INDEX = 5, COUNT = 6;
+    public static final String[] IDS = {"wild_hunt", "middle", "thumb", "ring", "pinky", "index"};
     /** What an ID is made of: its card, its Thread (extract and uptie), its bound weapon. */
     public record Kind(Supplier<? extends Item> card, Supplier<? extends Item> thread, Supplier<? extends Item> weapon) {}
     private static Kind[] kinds;
@@ -58,7 +58,9 @@ public final class Identity {
         if (kinds == null) kinds = new Kind[]{new Kind(ModItems.WILD_HUNT_CARD, ModItems.WILD_HUNT_THREAD, ModItems.WILD_HUNT_GREATSWORD),
                 new Kind(ModItems.MIDDLE_CARD, ModItems.MIDDLE_THREAD, ModItems.MIDDLE_KNUCKLES),
                 new Kind(ModItems.THUMB_CARD, ModItems.THUMB_THREAD, ModItems.TIANTUI_BLADE),
-                new Kind(com.slop.projectminecraft.ring.Ring.RING_CARD, com.slop.projectminecraft.ring.Ring.RING_THREAD, com.slop.projectminecraft.ring.Ring.RUFO_CLAW)};
+                new Kind(com.slop.projectminecraft.ring.Ring.RING_CARD, com.slop.projectminecraft.ring.Ring.RING_THREAD, com.slop.projectminecraft.ring.Ring.RUFO_CLAW),
+                new Kind(com.slop.projectminecraft.pinky.Pinky.PINKY_CARD, com.slop.projectminecraft.pinky.Pinky.PINKY_THREAD, com.slop.projectminecraft.pinky.Pinky.LORD_GUANDAO),
+                new Kind(com.slop.projectminecraft.index.Index.INDEX_CARD, com.slop.projectminecraft.index.Index.INDEX_THREAD, com.slop.projectminecraft.index.Index.LOCKED_GREATSWORD)};
         return kinds[id];
     }
     /** Changing who you are: how often (ticks). */
@@ -202,6 +204,8 @@ public final class Identity {
             MiddleKit.sync(sp);
             ThumbKit.sync(sp);
             RingKit.sync(sp);
+            PinkyKit.sync(sp);
+            IndexKit.sync(sp);
         }
     }
 
@@ -213,6 +217,8 @@ public final class Identity {
             MiddleKit.sync(sp);
             ThumbKit.sync(sp);
             RingKit.sync(sp);
+            PinkyKit.sync(sp);
+            IndexKit.sync(sp);
         }
     }
 
@@ -223,6 +229,8 @@ public final class Identity {
             MiddleKit.reset(sp);
             ThumbKit.reset(sp);
             RingKit.reset(sp);
+            PinkyKit.reset(sp);
+            IndexKit.reset(sp);
             sync(sp);
         }
     }
@@ -236,6 +244,9 @@ public final class Identity {
             Network.sendTo(viewer, MiddleKit.lookOf(seen));
             Network.sendTo(viewer, ThumbKit.lookOf(seen));
             Network.sendTo(viewer, RingKit.lookOf(seen));
+            Network.sendTo(viewer, PinkyKit.lookOf(seen));
+            Network.sendTo(viewer, IndexKit.lookOf(seen));
+            Network.sendTo(viewer, DistortForm.look(seen));
         }
     }
 
@@ -285,6 +296,7 @@ public final class Identity {
         if ((extracted(p) & (1 << id)) == 0) set(p, "extracted", extracted(p) | (1 << id));
         p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2f, 0.8f);
         p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.6f, 1.6f);
+        com.slop.projectminecraft.finger.FingerAdvancements.synced(p);
         p.displayClientMessage(Component.translatable("message.projectminecraft.identity.synced", name(id, p))
                 .withStyle(ChatFormatting.AQUA), false);
         return true;
@@ -315,6 +327,8 @@ public final class Identity {
         MiddleKit.reset(p);
         ThumbKit.reset(p);
         RingKit.reset(p);
+        PinkyKit.reset(p);
+        IndexKit.reset(p);
         // becoming the ID: your own things put away (the PDA stays on you, and the Middle's Big Brother keeps his Book); yourself
         // again: they're back
         if (now < 0 && id >= 0) stash(p, id);
@@ -339,6 +353,8 @@ public final class Identity {
         MiddleKit.sync(p);
         ThumbKit.sync(p);
         RingKit.sync(p);
+        PinkyKit.sync(p);
+        IndexKit.sync(p);
         // the glass shattering as the Identity overrides them, and the headache after
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.blockPosition(), com.slop.projectminecraft.registry.ModSounds.ID_SHATTER.get(), SoundSource.PLAYERS, 1.4f, 1.0f);
@@ -441,6 +457,14 @@ public final class Identity {
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || active(p) < 0) return;
+        if (active(p) == PINKY && PinkyKit.tarnished(p, event.getSource())) {     // (Tarnished Blood: not yet)
+            event.setCanceled(true);
+            return;
+        }
+        if (active(p) == INDEX && DistortForm.denies(p, event.getSource())) {     // (nine of Grace: something else instead)
+            event.setCanceled(true);
+            return;
+        }
         boolean unstoppable = event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY);
         kickOut(p);
         if (unstoppable) return;
@@ -462,12 +486,15 @@ public final class Identity {
 
     /** Out of the ID at once (no PDA or cooldown asked): the glass breaks, your things are back. */
     static void kickOut(ServerPlayer p) {
+        if (active(p) == INDEX) IndexSlips.broken(p);
         hide(p, false);
         takeWeapon(p);
         WildHuntKit.reset(p);
         MiddleKit.reset(p);
         ThumbKit.reset(p);
         RingKit.reset(p);
+        PinkyKit.reset(p);
+        IndexKit.reset(p);
         unstash(p);
         CompoundTag t = data(p).copy();
         t.putInt("active", -1);
@@ -480,6 +507,8 @@ public final class Identity {
         MiddleKit.sync(p);
         ThumbKit.sync(p);
         RingKit.sync(p);
+        PinkyKit.sync(p);
+        IndexKit.sync(p);
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.blockPosition(), com.slop.projectminecraft.registry.ModSounds.ID_SHATTER.get(), SoundSource.PLAYERS, 1.6f, 1.0f);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.1, p.getZ(), 50, 0.5, 0.8, 0.5, 0.25);
@@ -520,6 +549,14 @@ public final class Identity {
             for (var list : java.util.List.of(inv.items, inv.offhand))
                 for (int i = 0; i < list.size() && book.isEmpty(); i++)
                     if (list.get(i).is(com.slop.projectminecraft.ring.Ring.THE_RING.get())) {
+                        book = list.get(i).copy();
+                        list.set(i, ItemStack.EMPTY);
+                        bookFrom = list == inv.items ? i : 150 + i;
+                    }
+        if (id == PINKY)    // (the Jin Gang Bolus's case: what it has earned goes on counting)
+            for (var list : java.util.List.of(inv.items, inv.offhand))
+                for (int i = 0; i < list.size() && book.isEmpty(); i++)
+                    if (list.get(i).is(com.slop.projectminecraft.pinky.Pinky.JIN_GANG_CASE.get())) {
                         book = list.get(i).copy();
                         list.set(i, ItemStack.EMPTY);
                         bookFrom = list == inv.items ? i : 150 + i;
@@ -576,7 +613,7 @@ public final class Identity {
     /** The Big Brother's Book, a Thumb badge, The Ring: what stash keeps on you for the ID. */
     static boolean ownBook(ItemStack s) {
         return s.is(ModItems.BOOK_OF_VENGEANCE.get()) || s.getItem() instanceof com.slop.projectminecraft.thumb.ThumbBadge
-                || s.is(com.slop.projectminecraft.ring.Ring.THE_RING.get());
+                || s.is(com.slop.projectminecraft.ring.Ring.THE_RING.get()) || s.is(com.slop.projectminecraft.pinky.Pinky.JIN_GANG_CASE.get());
     }
 
     /**
@@ -620,10 +657,23 @@ public final class Identity {
         if (kept(event.getItemSwappedToMainHand()) || kept(event.getItemSwappedToOffHand())) event.setCanceled(true);
     }
 
-    /** What an ID lets you keep: anything you eat, and potions you drink or throw. (They come back with the rest: unstash keeps
+    /** Whether {@code p} had {@code item} on (as armor) when they became the ID they are now. */
+    public static boolean under(ServerPlayer p, net.minecraft.world.item.Item item) {
+        CompoundTag t = data(p);
+        if (!t.contains("stash")) return false;
+        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();
+        for (net.minecraft.nbt.Tag x : t.getList("stash", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            int slot = ((CompoundTag) x).getByte("Slot") & 255;
+            if (slot >= 100 && slot < 104 && ((CompoundTag) x).getString("id").equals(id)) return true;
+        }
+        for (net.minecraft.nbt.Tag x : t.getList("stashExtra", net.minecraft.nbt.Tag.TAG_COMPOUND)) if (((CompoundTag) x).getCompound("item").getString("id").equals(id)) return true;
+        return false;
+    }
+
+    /** What an ID lets you keep: the Index's slips (they're still to be read, and stamped), anything you eat, and potions you drink or throw. (They come back with the rest: unstash keeps
      *  whatever you carry as the ID.) */
     static boolean healing(ItemStack s) {
-        return !s.isEmpty() && (s.has(net.minecraft.core.component.DataComponents.FOOD) || s.is(net.minecraft.world.item.Items.POTION)
+        return !s.isEmpty() && (s.is(com.slop.projectminecraft.index.Index.SLIP.get()) || s.has(net.minecraft.core.component.DataComponents.FOOD) || s.is(net.minecraft.world.item.Items.POTION)
                 || s.is(net.minecraft.world.item.Items.SPLASH_POTION) || s.is(net.minecraft.world.item.Items.LINGERING_POTION));
     }
 
@@ -811,6 +861,8 @@ public final class Identity {
         MiddleKit.sync(p);
         ThumbKit.sync(p);
         RingKit.sync(p);
+        PinkyKit.sync(p);
+        IndexKit.sync(p);
         sync(p);
         sendTerminal(p, false);
     }
@@ -826,18 +878,24 @@ public final class Identity {
                 if (active(p) == MIDDLE) MiddleKit.swing(p);
                 else if (active(p) == THUMB) ThumbKit.swing(p);
                 else if (active(p) == RING) RingKit.swing(p);
+                else if (active(p) == PINKY) PinkyKit.swing(p);
+                else if (active(p) == INDEX) IndexKit.swing(p);
                 else WildHuntKit.swing(p);
             }
             case A_MOUNT -> {
                 if (active(p) == MIDDLE) MiddleKit.guard(p);
                 else if (active(p) == THUMB) ThumbKit.guard(p);
                 else if (active(p) == RING) RingKit.guard(p);
+                else if (active(p) == PINKY) PinkyKit.guard(p);
+                else if (active(p) == INDEX) IndexKit.guard(p, a == 1);
                 else WildHuntKit.mount(p);
             }
             case A_USE -> {
                 if (active(p) == MIDDLE) MiddleKit.use(p, a == 1);
                 else if (active(p) == THUMB) ThumbKit.use(p, a == 1);
                 else if (active(p) == RING) RingKit.use(p, a == 1);
+                else if (active(p) == PINKY) PinkyKit.use(p, a == 1);
+                else if (active(p) == INDEX) IndexKit.use(p, a == 1);
                 else WildHuntKit.useSword(p, a == 1);
             }
             case A_UPTIE -> uptie(p, a);

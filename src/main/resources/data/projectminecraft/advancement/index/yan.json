@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:index/loom",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:index_card"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.yan.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.yan.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

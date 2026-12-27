@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:index/noticed",
+  "display": {
+    "icon": {
+      "id": "minecraft:candle"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.atoned.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.atoned.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

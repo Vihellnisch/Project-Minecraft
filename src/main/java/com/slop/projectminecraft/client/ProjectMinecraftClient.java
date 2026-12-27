@@ -41,6 +41,8 @@ public class ProjectMinecraftClient {
         modBus.addListener(ProjectMinecraftClient::onAdditionalModels);
         modBus.addListener(ProjectMinecraftClient::onRenderers);
         com.slop.projectminecraft.client.ring.RingClient.register(modBus);
+        com.slop.projectminecraft.client.pinky.PinkyClient.register(modBus);
+        com.slop.projectminecraft.client.index.IndexClient.register(modBus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.slop.projectminecraft.client.thumb.ThumbGearClient::onRenderPlayer);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent e) -> {
             e.registerSpriteSet(com.slop.projectminecraft.registry.ModParticles.ENKEPHALIN_BUBBLE.get(), com.slop.projectminecraft.client.abno.EnkephalinBubble.Provider::new);
@@ -127,6 +129,7 @@ public class ProjectMinecraftClient {
                     return r;
                 }
             }, com.slop.projectminecraft.registry.ModItems.MAGIC_BULLET.get());
+            e.registerItem(new com.slop.projectminecraft.client.pinky.StaffHold(), com.slop.projectminecraft.pinky.Pinky.TIANGANG_STAFF.get());
             e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
                 com.slop.projectminecraft.client.abno.MagicBulletCoatModel coat, slim;
 
@@ -259,6 +262,22 @@ public class ProjectMinecraftClient {
                     return r;
                 }
             }, com.slop.projectminecraft.registry.ModItems.TIANTUI_BLADE.get());
+            // The Lord of Hongyuan's guandao: its own model in first person, moved by his kit; in third the gear layer has it in the fist
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+                net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
+
+                @Override
+                public boolean applyForgeHandTransform(com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.player.LocalPlayer player, net.minecraft.world.entity.HumanoidArm arm,
+                        net.minecraft.world.item.ItemStack stack, float partial, float equip, float swing) {
+                    return com.slop.projectminecraft.client.identity.PinkyKitClient.firstPerson(pose, player, arm, partial, equip);
+                }
+
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (r == null) r = new com.slop.projectminecraft.client.identity.PinkyKitClient.GuandaoItem();
+                    return r;
+                }
+            }, com.slop.projectminecraft.pinky.Pinky.LORD_GUANDAO.get());
             // The Thumb's gear: the Soldato's Rifle (3D in hand, held at the hip; the icon in the GUI) and the suit
             e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
                 net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
@@ -461,6 +480,10 @@ public class ProjectMinecraftClient {
                     pr.addLayer(new com.slop.projectminecraft.client.identity.RingKitClient.GearLayer(pr,
                             new com.slop.projectminecraft.client.wildhunt.PartsModel("rufo", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.ring.RingRenderers.RUFO_PARTS)),
                             new net.minecraft.client.model.PlayerModel<>(event.getEntityModels().bakeLayer(slim ? com.slop.projectminecraft.client.identity.RingKitClient.SUIT_SLIM : com.slop.projectminecraft.client.identity.RingKitClient.SUIT_WIDE), slim), slim));
+                    pr.addLayer(new com.slop.projectminecraft.client.identity.PinkyKitClient.GearLayer(pr,
+                            new com.slop.projectminecraft.client.wildhunt.PartsModel("pinky_suit", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.identity.PinkyKitClient.PARTS)),
+                            new com.slop.projectminecraft.client.wildhunt.PartsModel("pinky_guandao", event.getEntityModels().bakeLayer(com.slop.projectminecraft.client.identity.PinkyKitClient.GUANDAO)),
+                            new net.minecraft.client.model.PlayerModel<>(event.getEntityModels().bakeLayer(slim ? com.slop.projectminecraft.client.identity.PinkyKitClient.SUIT_SLIM : com.slop.projectminecraft.client.identity.PinkyKitClient.SUIT_WIDE), slim), slim));
                 }
                 pr.addLayer(new com.slop.projectminecraft.client.boss.ClawHands.Layer(pr));
                 pr.addLayer(new com.slop.projectminecraft.client.abno.RifleAnim.Layer(pr));
@@ -511,6 +534,10 @@ public class ProjectMinecraftClient {
         event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.SLIM, () -> com.slop.projectminecraft.client.identity.IdentityGearLayer.create(true));
         event.registerLayerDefinition(com.slop.projectminecraft.client.identity.RingKitClient.SUIT_WIDE, () -> com.slop.projectminecraft.client.identity.RingKitClient.suitLayer(false));
         event.registerLayerDefinition(com.slop.projectminecraft.client.identity.RingKitClient.SUIT_SLIM, () -> com.slop.projectminecraft.client.identity.RingKitClient.suitLayer(true));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.PinkyKitClient.SUIT_WIDE, () -> com.slop.projectminecraft.client.identity.RingKitClient.suitLayer(false));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.PinkyKitClient.SUIT_SLIM, () -> com.slop.projectminecraft.client.identity.RingKitClient.suitLayer(true));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.PinkyKitClient.PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("pinky_suit"));
+        event.registerLayerDefinition(com.slop.projectminecraft.client.identity.PinkyKitClient.GUANDAO, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("pinky_guandao"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.identity.IdentityGearLayer.PARTS, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("wild_hunt_gear"));
         event.registerLayerDefinition(com.slop.projectminecraft.client.wildhunt.HeathcliffRenderer.PARTS_LAYER, () -> com.slop.projectminecraft.client.wildhunt.PartsModel.create("heathcliff"));
         for (int i = 0; i < 4; i++) {
@@ -627,12 +654,14 @@ public class ProjectMinecraftClient {
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("middle_grudge"), com.slop.projectminecraft.client.middle.GrudgeHud::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("thumb_rounds"), com.slop.projectminecraft.client.thumb.ThumbHud::render);
         event.registerAboveAll(ProjectMinecraft.id("thumb_flurry"), com.slop.projectminecraft.client.identity.ThumbFlurryClient::render);
+        event.registerAboveAll(ProjectMinecraft.id("carve_scene"), com.slop.projectminecraft.client.identity.CarveClient::render);
         event.registerAboveAll(ProjectMinecraft.id("ring_burst"), com.slop.projectminecraft.client.identity.RingBurstClient::render);
         event.registerAboveAll(ProjectMinecraft.id("mirror_vision"), com.slop.projectminecraft.client.identity.MirrorVision::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("wild_hunt_kit"), com.slop.projectminecraft.client.identity.KitClient::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("middle_kit"), com.slop.projectminecraft.client.identity.MiddleKitClient::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("thumb_kit"), com.slop.projectminecraft.client.identity.ThumbKitClient::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("ring_kit"), com.slop.projectminecraft.client.identity.RingKitClient::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("pinky_kit"), com.slop.projectminecraft.client.identity.PinkyKitClient::render);
     }
 
     /** Cutscene letterbox, name cards and screen flashes. */

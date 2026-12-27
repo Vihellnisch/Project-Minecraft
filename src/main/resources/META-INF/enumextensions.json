@@ -26,6 +26,15 @@
         "class": "com/slop/projectminecraft/client/thumb/ThumbGearClient",
         "field": "POSE"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "PROJECTMINECRAFT_TIANGANG_STAFF",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/slop/projectminecraft/client/pinky/StaffHold",
+        "field": "POSE"
+      }
     }
   ]
 }

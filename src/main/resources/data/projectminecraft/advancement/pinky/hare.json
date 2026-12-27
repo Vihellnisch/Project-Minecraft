@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:pinky/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:rabbit_foot"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.hare.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.hare.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

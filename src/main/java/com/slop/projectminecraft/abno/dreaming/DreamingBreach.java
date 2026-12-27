@@ -420,6 +420,11 @@ public class DreamingBreach implements ConsoleEvent {
             end(false);
             return false;
         }
+        if (com.slop.projectminecraft.apocalypse.Stasis.held(shark)) {     // held still: so's the breach
+            shark.still();
+            bar.setProgress(Mth.clamp(shark.getHealth() / shark.getMaxHealth(), 0, 1));
+            return true;
+        }
         t++;
         bar.setProgress(Mth.clamp(shark.getHealth() / shark.getMaxHealth(), 0, 1));
         if (level.getGameTime() % 20 == 0) {

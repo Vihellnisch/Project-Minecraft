@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:pinky/hare",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:mao_orders"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.orders.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.orders.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

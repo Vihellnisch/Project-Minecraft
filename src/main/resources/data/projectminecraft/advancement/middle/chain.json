@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:middle/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_nugget"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.chain.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.chain.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

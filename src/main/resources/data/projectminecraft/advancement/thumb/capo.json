@@ -1,0 +1,21 @@
+{
+  "parent": "projectminecraft:thumb/five",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:lcb_pda"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.capo.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.capo.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

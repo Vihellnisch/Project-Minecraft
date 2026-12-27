@@ -74,6 +74,11 @@ public final class Network {
         r.playToClient(MiddleGrudgePayload.TYPE, MiddleGrudgePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.middle.GrudgeHud.receive(p)));
         r.playToClient(MiddleLookPayload.TYPE, MiddleLookPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.middle.MiddleClient.receive(p)));
         r.playToClient(RingKitPayload.TYPE, RingKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.RingKitClient.receive(p)));
+        r.playToClient(CarvePayload.TYPE, CarvePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.CarveClient.start(p)));
+        r.playToClient(PinkyKitPayload.TYPE, PinkyKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.PinkyKitClient.receive(p)));
+        r.playToClient(IndexSlipPayload.TYPE, IndexSlipPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.SlipHud.receive(p)));
+        r.playToClient(DistortPayload.TYPE, DistortPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.DistortClient.receive(p)));
+        r.playToClient(IndexKitPayload.TYPE, IndexKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.IndexKitClient.receive(p)));
         r.playToClient(ThumbKitPayload.TYPE, ThumbKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.ThumbKitClient.receive(p)));
         r.playToClient(MiddleKitPayload.TYPE, MiddleKitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.MiddleKitClient.receive(p)));
         r.playToClient(KitPayload.TYPE, KitPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.slop.projectminecraft.client.identity.KitClient.receive(p)));

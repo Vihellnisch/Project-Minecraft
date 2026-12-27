@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "projectminecraft:blood_brush"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.root.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.root.description"
+    },
+    "background": "projectminecraft:textures/gui/advancements/ring.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    },
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "projectminecraft:blood_brush"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done",
+      "has"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "projectminecraft:ring/docent",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:the_ring",
+      "components": {
+        "minecraft:custom_data": {
+          "coils": 3
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.maestro.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.maestro.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

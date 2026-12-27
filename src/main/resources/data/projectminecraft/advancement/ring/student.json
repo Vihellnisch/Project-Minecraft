@@ -1,0 +1,25 @@
+{
+  "parent": "projectminecraft:ring/pass",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:the_ring",
+      "components": {
+        "minecraft:custom_data": {
+          "coils": 1
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.student.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.student.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

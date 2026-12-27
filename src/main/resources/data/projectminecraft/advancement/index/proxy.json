@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:index/noticed",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.proxy.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.proxy.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

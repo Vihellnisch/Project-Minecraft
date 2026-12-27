@@ -1,0 +1,26 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "projectminecraft:item/index_slip"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "projectminecraft:state": 0.33
+   },
+   "model": "projectminecraft:item/index_slip_stamped"
+  },
+  {
+   "predicate": {
+    "projectminecraft:state": 0.66
+   },
+   "model": "projectminecraft:item/index_slip_run"
+  },
+  {
+   "predicate": {
+    "projectminecraft:state": 1
+   },
+   "model": "projectminecraft:item/index_slip_notice"
+  }
+ ]
+}

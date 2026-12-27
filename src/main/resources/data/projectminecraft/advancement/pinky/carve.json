@@ -1,0 +1,24 @@
+{
+  "parent": "projectminecraft:pinky/lord",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:lord_guandao"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.carve.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.carve.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

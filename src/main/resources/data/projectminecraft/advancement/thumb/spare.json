@@ -1,0 +1,23 @@
+{
+  "parent": "projectminecraft:thumb/five",
+  "display": {
+    "icon": {
+      "id": "minecraft:poppy"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.thumb.spare.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.thumb.spare.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

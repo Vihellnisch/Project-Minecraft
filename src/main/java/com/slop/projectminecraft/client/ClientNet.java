@@ -8,7 +8,7 @@ public final class ClientNet {
     private ClientNet() {}
 
     public static void fx(FxPayload p) {
-        if (p.fx() == FxPayload.BOSS_SAY) com.slop.projectminecraft.client.boss.BossClient.say(p.data(), p.pos(), (int) p.pos2().x);
+        if (p.fx() == FxPayload.BOSS_SAY) com.slop.projectminecraft.client.boss.BossClient.say(p.data(), p.pos(), (int) p.pos2().x, (int) p.pos2().y);
         if (p.fx() == FxPayload.SHAKE) com.slop.projectminecraft.client.CameraShake.add((float) p.pos2().x);
         if (p.fx() == FxPayload.MIDDLE_CRASH) com.slop.projectminecraft.client.middle.MiddleClient.crash(p.pos());
         if (p.fx() == FxPayload.MIDDLE_FLASH) com.slop.projectminecraft.client.middle.MiddleClient.flash(p.pos());
@@ -19,6 +19,10 @@ public final class ClientNet {
         if (p.fx() == FxPayload.THUMB_ROUNDS) com.slop.projectminecraft.client.thumb.ThumbHud.set(p.data());
         if (p.fx() == FxPayload.RING_BURST) com.slop.projectminecraft.client.identity.RingBurstClient.start(p.data(), p.pos(), p.pos2());
         if (p.fx() == FxPayload.THUMB_FLURRY) com.slop.projectminecraft.client.identity.ThumbFlurryClient.start(p.data(), p.pos(), p.pos2());
+        if (p.fx() == FxPayload.LORD_FX) com.slop.projectminecraft.client.pinky.LordFx.add(p.pos(), p.pos2(), p.data());
+        if (p.fx() == FxPayload.INDEX_FX && (p.data() & 15) < com.slop.projectminecraft.index.Blades.FX_BLADE) com.slop.projectminecraft.client.index.ProxyFx.add(p.pos(), p.pos2(), p.data());
+        else if (p.fx() == FxPayload.INDEX_FX) com.slop.projectminecraft.client.index.YanFx.add(p.pos(), p.pos2(), p.data());
+        if (p.fx() == FxPayload.YAN_SCENE) com.slop.projectminecraft.client.index.YanScenes.play(p.data(), p.pos(), p.pos2());
         if (p.fx() == FxPayload.DASH) com.slop.projectminecraft.client.abno.DashClient.start(p.pos2(), p.data());
     }
 

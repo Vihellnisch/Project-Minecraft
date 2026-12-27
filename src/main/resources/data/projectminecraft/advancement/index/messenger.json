@@ -1,0 +1,21 @@
+{
+  "parent": "projectminecraft:index/yan",
+  "display": {
+    "icon": {
+      "id": "projectminecraft:lcb_pda"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.messenger.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.messenger.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:middle/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.middle.written.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.middle.written.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "loader": "neoforge:separate_transforms",
+ "base": {
+  "parent": "projectminecraft:item/locked_greatsword_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "projectminecraft:item/locked_greatsword"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "projectminecraft:item/locked_greatsword"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "projectminecraft:item/locked_greatsword"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "projectminecraft:open": 1
+   },
+   "model": "projectminecraft:item/locked_greatsword_open"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:pinky/orders",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.gossip.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.gossip.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

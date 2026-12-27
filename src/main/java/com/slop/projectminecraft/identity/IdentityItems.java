@@ -20,6 +20,13 @@ import net.minecraft.world.level.Level;
 public final class IdentityItems {
     private IdentityItems() {}
 
+    /** As many lines as there are of it. */
+    static void lines(List<Component> out, String key) {
+        int n = 0;
+        while (net.minecraft.locale.Language.getInstance().has(key + "." + n)) n++;
+        lines(out, key, n);
+    }
+
     static void lines(List<Component> out, String key, int n) {
         for (int i = 0; i < n; i++) out.add(Component.translatable(key + "." + i).withStyle(i == 0 ? ChatFormatting.GRAY : ChatFormatting.DARK_GRAY));
     }
@@ -108,7 +115,7 @@ public final class IdentityItems {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> out, TooltipFlag flag) {
-            lines(out, "item.projectminecraft." + Identity.IDS[id] + "_card.desc", 2);
+            lines(out, "item.projectminecraft." + Identity.IDS[id] + "_card.desc");
         }
     }
 
@@ -138,6 +145,8 @@ public final class IdentityItems {
             if (!level.isClientSide && id == Identity.MIDDLE) MiddleKit.use((ServerPlayer) player, player.isShiftKeyDown());
             else if (!level.isClientSide && id == Identity.THUMB) ThumbKit.use((ServerPlayer) player, player.isShiftKeyDown());
             else if (!level.isClientSide && id == Identity.RING) RingKit.use((ServerPlayer) player, player.isShiftKeyDown());
+            else if (!level.isClientSide && id == Identity.PINKY) PinkyKit.use((ServerPlayer) player, player.isShiftKeyDown());
+            else if (!level.isClientSide && id == Identity.INDEX) IndexKit.use((ServerPlayer) player, player.isShiftKeyDown());
             else if (!level.isClientSide) WildHuntKit.useSword((ServerPlayer) player, player.isShiftKeyDown());
             return InteractionResultHolder.consume(s);
         }
@@ -149,7 +158,7 @@ public final class IdentityItems {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> out, TooltipFlag flag) {
-            lines(out, getDescriptionId() + ".desc", 2);
+            lines(out, getDescriptionId() + ".desc");
         }
     }
 }

@@ -1,0 +1,20 @@
+{
+  "parent": "projectminecraft:pinky/teacher",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_carpet"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.pinky.challenge.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.pinky.challenge.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:index/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.index.favour.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.index.favour.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

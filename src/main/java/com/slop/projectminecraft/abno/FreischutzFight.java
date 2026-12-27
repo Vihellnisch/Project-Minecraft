@@ -81,6 +81,13 @@ public final class FreischutzFight {
 
     long attackStart;
 
+    /** Ticks he's been held still (Stasis): his fight stands still with him. */
+    private long held;
+
+    long now() {
+        return level.getGameTime() - held;
+    }
+
     public int segments() {
         return segments;
     }
@@ -95,11 +102,11 @@ public final class FreischutzFight {
     }
 
     public long windowLeft() {
-        return phaseUntil - level.getGameTime();
+        return phaseUntil - now();
     }
 
     public long attackAge() {
-        return level.getGameTime() - attackStart;
+        return now() - attackStart;
     }
 
     FreischutzFight(WorkConsoleBlockEntity c, ServerLevel level) {
@@ -146,7 +153,7 @@ public final class FreischutzFight {
         roamed = true;
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, to.x, to.y + 1, to.z, 40, 0.4, 0.9, 0.4, 0.02);
         level.playSound(null, to.x, to.y, to.z, ModSounds.MAGIC_CIRCLE.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
-        arrivedAt = level.getGameTime();
+        arrivedAt = now();
         tell("He's gone. Find him.", ChatFormatting.AQUA);
     }
 
@@ -208,7 +215,7 @@ public final class FreischutzFight {
         level.playSound(null, c.home, ModSounds.MAGIC_CIRCLE.get(), SoundSource.HOSTILE, 2.5f, 0.6f);
         // his name card first; the first bullet after it
         phase = INTRO;
-        phaseUntil = level.getGameTime() + 80;
+        phaseUntil = now() + 80;
         doors(false);
         lights(true);
     }
@@ -231,7 +238,7 @@ public final class FreischutzFight {
 
     /** False when it's over. */
     boolean tick() {
-        long t = level.getGameTime();
+        long t = now();
         updateFighters();
         if (segments <= 0) return false;
         if (fighters.isEmpty()) {
@@ -242,6 +249,10 @@ public final class FreischutzFight {
         } else quiet = 0;
         Freischutz f = boss();
         if (f == null) return true; // he stands again in a moment (the unit's tick)
+        if (com.slop.projectminecraft.apocalypse.Stasis.held(f)) {
+            held++;
+            return true;
+        }
         tickDespair();
         if (segments <= 0) return false;
         // the shots
@@ -337,7 +348,7 @@ public final class FreischutzFight {
         Freischutz f = boss();
         if (f != null) f.setBodyPose(Freischutz.POSE_STAGGER);
         phase = STAGGERED;
-        phaseUntil = level.getGameTime() + 60;
+        phaseUntil = now() + 60;
         doors(true);
         tell(why + " " + segments + " left.", ChatFormatting.AQUA);
         if (segments == 3) {
@@ -383,9 +394,9 @@ public final class FreischutzFight {
         t.putInt("Bullet", bullet);
         t.putInt("Phase", phase);
         t.putFloat("Stagger", stagger);
-        t.putLong("PhaseUntil", phaseUntil);
-        t.putLong("Despair", pendingDespair);
-        t.putLong("AttackStart", attackStart);
+        t.putLong("PhaseUntil", phaseUntil + held);
+        t.putLong("Despair", pendingDespair < 0 ? -1 : pendingDespair + held);
+        t.putLong("AttackStart", attackStart + held);
         t.putBoolean("Roamed", roamed);
         if (bossId != null) t.putUUID("Boss", bossId);
         return t;
@@ -453,7 +464,7 @@ public final class FreischutzFight {
 
     void beginAttack() {
         phase = ATTACK;
-        long t = level.getGameTime();
+        long t = now();
         attackStart = t;
         phaseUntil = t + 20;
         // the cell door holds only while he's still in there
@@ -547,7 +558,7 @@ public final class FreischutzFight {
         Shot s = new Shot();
         s.a = a;
         s.b = b;
-        s.fireAt = level.getGameTime() + warm;
+        s.fireAt = now() + warm;
         s.damage = dmg;
         s.burn = burn;
         s.kind = kind;
@@ -609,7 +620,7 @@ public final class FreischutzFight {
 
     /** Called every tick before the rest: Despair lands on him. */
     void tickDespair() {
-        if (pendingDespair < 0 || level.getGameTime() < pendingDespair) return;
+        if (pendingDespair < 0 || now() < pendingDespair) return;
         pendingDespair = -1;
         Freischutz f = boss();
         if (f != null) {

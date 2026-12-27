@@ -96,6 +96,11 @@ public final class PartsModel {
         return parts.get(name);
     }
 
+    /** Every part by name. */
+    public Map<String, ModelPart> all() {
+        return parts;
+    }
+
     public boolean has(String name) {
         return parts.containsKey(name);
     }

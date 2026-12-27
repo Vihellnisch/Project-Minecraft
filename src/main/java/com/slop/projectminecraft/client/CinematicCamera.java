@@ -72,6 +72,11 @@ public final class CinematicCamera {
         director = null;
     }
 
+    @Nullable
+    public static Director running() {
+        return director;
+    }
+
     public static boolean active() {
         return director != null;
     }

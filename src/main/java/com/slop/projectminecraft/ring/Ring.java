@@ -86,7 +86,9 @@ public final class Ring {
                 int units = paints.stream().mapToInt(Blood.Paint::units).sum();
                 tip.add(Component.translatable("item.projectminecraft.blood_brush.blood", paints.size(), units).withStyle(ChatFormatting.RED));
             }
-            tip.add(Component.translatable("item.projectminecraft.blood_brush.how").withStyle(ChatFormatting.DARK_GRAY));
+            com.slop.projectminecraft.finger.Fingers.how(tip, "blood_brush.paint");
+            com.slop.projectminecraft.finger.Fingers.how(tip, "blood_brush.how");
+            com.slop.projectminecraft.finger.Fingers.note(tip, "blood_brush.marks");
             tip.add(Component.translatable("item.projectminecraft.blood_brush.desc").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         }
     });
@@ -99,8 +101,10 @@ public final class Ring {
             CustomData cd = stack.get(DataComponents.CUSTOM_DATA);
             if (cd != null && cd.copyTag().getBoolean("cracked"))
                 tip.add(Component.translatable("item.projectminecraft.the_ring.cracked").withStyle(ChatFormatting.DARK_RED));
-            tip.add(Component.translatable("item.projectminecraft.the_ring.desc").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-            tip.add(Component.translatable("item.projectminecraft.the_ring.door").withStyle(ChatFormatting.DARK_GRAY));
+            com.slop.projectminecraft.finger.Fingers.how(tip, "the_ring.door");
+            com.slop.projectminecraft.finger.Fingers.how(tip, "the_ring.worn");
+            com.slop.projectminecraft.finger.Fingers.worth(tip, "the_ring.worth", String.valueOf(Membership.BRUSH_PER_COIL * coils(stack)));
+            com.slop.projectminecraft.finger.Fingers.lore(tip, "the_ring.desc");
         }
 
         @Override
@@ -162,7 +166,7 @@ public final class Ring {
         }
     });
     /** A Ring Thread: the Students' (rarely) and Rufo's; for the Ring Identity. */
-    public static final DeferredItem<Item> RING_THREAD = ModItems.ITEMS.register("ring_thread", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> RING_THREAD = ModItems.ITEMS.register("ring_thread", () -> new com.slop.projectminecraft.finger.Fingers.FingerThread("ring_thread"));
     /** The Ring Fauvist Docent Identity: its card (Rufo leaves it), and Rufo's Claw, the bear arm itself as the ID's bound weapon. */
     public static final DeferredItem<Item> RING_CARD = ModItems.ITEMS.register("ring_card",
             () -> new com.slop.projectminecraft.identity.IdentityItems.Card(com.slop.projectminecraft.identity.Identity.RING));

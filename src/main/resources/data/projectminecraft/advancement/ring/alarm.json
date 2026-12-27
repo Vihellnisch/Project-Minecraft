@@ -1,0 +1,19 @@
+{
+  "parent": "projectminecraft:ring/corridor",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.projectminecraft.ring.alarm.title"
+    },
+    "description": {
+      "translate": "advancements.projectminecraft.ring.alarm.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
