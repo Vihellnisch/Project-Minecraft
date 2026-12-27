@@ -170,10 +170,7 @@ public final class MiddlePowers {
         Entity by = event.getExplosion().getIndirectSourceEntity();
         if (by == null) by = event.getExplosion().getDirectSourceEntity();
         if (by == null) return;
-        for (BlockPos b : event.getAffectedBlocks()) {
-            nearHomes(event.getLevel(), b, by, 2);
-            break;
-        }
+        if (!event.getAffectedBlocks().isEmpty()) nearHomes(event.getLevel(), BlockPos.containing(event.getExplosion().center()), by, 2);
     }
 
     /** What's in a chest (or any container but your own inventory) when you open it... */

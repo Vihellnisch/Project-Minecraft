@@ -36,6 +36,12 @@ public final class MiddleSpawns {
     /** When he may come for each player again (game time), if they got away. */
     static final Map<UUID, Long> NEXT = new HashMap<>();
 
+    /** (Another world's clock is another clock.) */
+    public static void clearStatics() {
+        HUNTING.clear();
+        NEXT.clear();
+    }
+
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         ServerLevel level = event.getServer().overworld();

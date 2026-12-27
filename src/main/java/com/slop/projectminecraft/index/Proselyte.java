@@ -212,7 +212,8 @@ public class Proselyte extends IndexMob {
         List<Integer> has = new ArrayList<>();
         for (int i = 0; i < 36; i++) {
             ItemStack s = p.getInventory().getItem(i);
-            if (!s.isEmpty() && !s.is(Index.SLIP.get()) && !s.is(Index.BLINDFOLD.get())) has.add(i);
+            if (!s.isEmpty() && !s.is(Index.SLIP.get()) && !s.is(Index.BLINDFOLD.get()) && !s.is(com.slop.projectminecraft.registry.ModItems.LCB_PDA.get())
+                    && !com.slop.projectminecraft.identity.Identity.bound(s)) has.add(i);
         }
         if (has.isEmpty()) return;
         ItemStack s = p.getInventory().removeItemNoUpdate(has.get(random.nextInt(has.size())));
@@ -259,6 +260,11 @@ public class Proselyte extends IndexMob {
             return;
         }
         ServerPlayer d = debtor == null ? null : sl.getServer().getPlayerList().getPlayer(debtor);
+        if (d == null && debtor != null && !taken.isEmpty()) {                                // (they're not here: it keeps their things till they are)
+            setTarget(null);
+            getNavigation().stop();
+            return;
+        }
         if (away >= 0) {
             if (d == null || ++away > 200 || distanceTo(d) > 40) {
                 vanish(d);
@@ -321,6 +327,15 @@ public class Proselyte extends IndexMob {
             setState(STRIKE);
             playSound(ModSounds.INDEX_CLUB.get(), 0.9f, 0.95f + random.nextFloat() * 0.1f);
         }
+    }
+
+    /** They're leaving: whatever's been taken off them goes with them, for the next one to have. */
+    static void leaving(ServerPlayer p) {
+        for (ServerLevel l : p.server.getAllLevels())
+            for (var e : l.getAllEntities()) if (e instanceof Proselyte c && !c.taken.isEmpty() && p.getUUID().equals(c.debtor)) {
+                for (ItemStack s : c.taken) Karma.taken(p, s);
+                c.taken.clear();
+            }
     }
 
     /** Gone, with whatever it had (the next one to come has it). */

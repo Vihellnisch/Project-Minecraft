@@ -113,6 +113,8 @@ public final class IndexTour {
         STOPS.add(new Stop("index_id_boss", com.slop.projectminecraft.index.TogetherScenes.BOSS));
         STOPS.add(new Stop("index_id_places", com.slop.projectminecraft.index.TogetherScenes.PLACES));
         STOPS.add(new Stop("index_id_silt", com.slop.projectminecraft.index.TogetherScenes.SILT));
+        STOPS.add(new Stop("index_review", com.slop.projectminecraft.index.ReviewScenes.LEN));
+        STOPS.add(new Stop("index_review2", com.slop.projectminecraft.index.ReviewScenes.LEN2));
         STOPS.add(new Stop("index_texts", com.slop.projectminecraft.index.TextScenes.LENGTH));
         STOPS.add(new Stop("index_yan_fight", LoomScenes.FIGHT));
         String only = System.getProperty("projectminecraft.tour.only", "");
@@ -236,6 +238,8 @@ public final class IndexTour {
         if (s.name.equals("index_id_places")) com.slop.projectminecraft.index.TogetherScenes.places(mc, server, w, n -> grab(mc, shot + "_" + n));
         if (s.name.equals("index_id_boss") && com.slop.projectminecraft.index.TogetherScenes.bossDone()) skip(s, w);
         if (s.name.equals("index_id_silt")) com.slop.projectminecraft.index.TogetherScenes.silt(mc, server, w, n -> grab(mc, shot + "_" + n));
+        if (s.name.equals("index_review")) com.slop.projectminecraft.index.ReviewScenes.review(mc, server, w);
+        if (s.name.equals("index_review2")) com.slop.projectminecraft.index.ReviewScenes.rest(mc, server, w);
         if (s.name.equals("index_id_lock")) MessengerScenes.lock(mc, server, w, n -> grab(mc, shot + "_" + n));
         if (s.name.equals("index_texts")) {
             com.slop.projectminecraft.index.TextScenes.run(mc, server, w, n -> grab(mc, shot + "_" + n));

@@ -43,9 +43,8 @@ public final class RingMusic {
                 for (Rufo r : mc.level.getEntitiesOfClass(Rufo.class, mc.player.getBoundingBox().inflate(RANGE)))
                     if (r.isAlive() && r.isFighting() && r.anim() != Rufo.DEATH) fighting = true;
         }
-        if (fighting && loop == null && mc.options.getSoundSourceVolume(SoundSource.MUSIC) > 0) {
-            loop = new Loop();
-            mc.getSoundManager().play(loop);
+        if (fighting && loop == null && com.slop.projectminecraft.client.FingerMusic.free() && mc.options.getSoundSourceVolume(SoundSource.MUSIC) > 0) {
+            loop = com.slop.projectminecraft.client.FingerMusic.play(new Loop());
         }
         if (loop != null) mc.getMusicManager().stopPlaying();      // nothing over the top of it
     }

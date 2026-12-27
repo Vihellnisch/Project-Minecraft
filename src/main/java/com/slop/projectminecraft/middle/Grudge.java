@@ -223,10 +223,12 @@ public final class Grudge {
     public static boolean sprayTag(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         BlockPos home = p.getRespawnPosition() != null && p.getRespawnDimension() == level.dimension() ? p.getRespawnPosition() : p.blockPosition();
+        if (!level.hasChunksAt(home.offset(-6, 0, -6), home.offset(6, 0, 6))) home = p.blockPosition();        // (too far off to be there)
         List<BlockPos> spots = new ArrayList<>();
         for (BlockPos b : BlockPos.betweenClosed(home.offset(-6, -1, -6), home.offset(6, 2, 6))) spots.add(b.immutable());
         Collections.shuffle(spots, new java.util.Random(level.random.nextLong()));
-        spots.sort(java.util.Comparator.comparingInt(b -> (int) Math.sqrt(b.distSqr(home))));   // near first, shuffled within each ring
+        final BlockPos mid = home;
+        spots.sort(java.util.Comparator.comparingInt(b -> (int) Math.sqrt(b.distSqr(mid))));   // near first, shuffled within each ring
         BlockState tag = MiddleBlocks.TAG.get().defaultBlockState();
         for (BlockPos at : spots) {
             if (at.distSqr(home) < 4 || !level.getBlockState(at).isAir()) continue;

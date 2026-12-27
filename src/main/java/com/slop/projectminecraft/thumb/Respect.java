@@ -132,6 +132,7 @@ public final class Respect {
         for (int r = b.length; r >= 1; r--) {
             Item it = b[r - 1];
             if (p.getInventory().hasAnyMatching(s -> s.is(it))) return r;
+            if (p instanceof ServerPlayer sp && com.slop.projectminecraft.identity.Identity.putAway(sp, it)) return r;       // (under an Identity: still theirs)
             if (com.slop.projectminecraft.arsenal.Gloves.CURIOS && com.slop.projectminecraft.compat.CuriosCompat.wearing(p, it)) return r;
         }
         return 0;

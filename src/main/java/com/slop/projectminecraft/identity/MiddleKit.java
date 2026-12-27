@@ -855,7 +855,7 @@ public final class MiddleKit {
         }
     }
 
-    static final String ROCK_TAG = "projectminecraft_kit_rock";
+    public static final String ROCK_TAG = "projectminecraft_kit_rock";
 
     /** A move's rocks saved with the world mid-move (a crash, the server stopping) don't come back. */
     @SubscribeEvent

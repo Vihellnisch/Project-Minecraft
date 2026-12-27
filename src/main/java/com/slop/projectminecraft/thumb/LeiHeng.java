@@ -322,8 +322,16 @@ public class LeiHeng extends Monster {
         if (h != null && h.isDeadOrDying() && act != Act.LEAVE) {
             say(sl, LINE_GLOAT);
             tell(h, LINE_GLOAT);
-            leave(sl, false);
-            return null;
+            ServerPlayer next = null;
+            for (UUID u : dealt.keySet())
+                if (sl.getServer().getPlayerList().getPlayer(u) instanceof ServerPlayer p && p != h && fair(p) && (next == null || dealt.get(u) > dealt.get(next.getUUID()))) next = p;
+            if (next == null) {
+                leave(sl, false);
+                return null;
+            }
+            hunting = next.getUUID();                 // (someone else is still at him)
+            setTarget(next);
+            return next;
         }
         LivingEntity t = getTarget();
         if (fair(t)) return t;
@@ -1410,6 +1418,7 @@ public class LeiHeng extends Monster {
         if (act == Act.SPARED || act == Act.LEAVE) t.putBoolean("Leaving", true);
         if (act == Act.YIELD) t.putBoolean("Yield", true);
         if (winner != null) t.putUUID("Winner", winner);
+        com.slop.projectminecraft.identity.Identity.saveDealt(t, dealt);
     }
 
     @Override
@@ -1425,6 +1434,7 @@ public class LeiHeng extends Monster {
         setInvulnerable(false);
         setNoGravity(false);
         winner = t.hasUUID("Winner") ? t.getUUID("Winner") : null;
+        com.slop.projectminecraft.identity.Identity.loadDealt(t, dealt);
         if (t.getBoolean("Leaving")) {
             // (spared or on his way: he goes, he doesn't get up again)
             act = Act.LEAVE;

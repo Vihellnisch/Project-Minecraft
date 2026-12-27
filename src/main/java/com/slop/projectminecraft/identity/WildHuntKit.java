@@ -313,6 +313,8 @@ public final class WildHuntKit {
     static boolean foe(ServerPlayer p, LivingEntity e) {
         if (e == p || !e.isAlive() || e instanceof Player || e instanceof Dullahan || e instanceof HeathcliffNpc) return false;
         if (e instanceof OwnableEntity o && p.getUUID().equals(o.getOwnerUUID())) return false;
+        // (their own Soldati, while there's no quarrel)
+        if (e instanceof com.slop.projectminecraft.thumb.ThumbSoldato d && com.slop.projectminecraft.thumb.Respect.rank(p) > 0 && !d.hostileTo(p) && d.getTarget() != p) return false;
         return !e.getTags().contains(ALLY);
     }
 

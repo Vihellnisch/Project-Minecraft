@@ -50,6 +50,8 @@ public final class ThumbFlurryClient {
         final ThumbFlurry s;
         final float height;
         int age;
+        /** The server's done with it: you're where it set you down (the camera may still be on its way back). */
+        boolean over;
         double last = -1;
         /** (Where the blade's flame trail last left off.) */
         @Nullable Vec3 lastTip, lastMid;
@@ -86,6 +88,7 @@ public final class ThumbFlurryClient {
     static void ended(int caster) {
         Run r = RUNS.get(caster);
         if (r == null) return;
+        r.over = true;
         if (r.age < REAL_TOTAL - 20) {
             RUNS.remove(caster);
             Minecraft mc = Minecraft.getInstance();
@@ -106,6 +109,7 @@ public final class ThumbFlurryClient {
     static void check(Minecraft mc) {
         if (mc.level == lastLevel) return;
         lastLevel = mc.level;
+        if (mc.player != null && RUNS.containsKey(mc.player.getId())) CinematicCamera.stop();
         RUNS.clear();
     }
 
@@ -281,7 +285,7 @@ public final class ThumbFlurryClient {
     public static void onPlayerTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         Run r = RUNS.get(p.getId());
-        if (r == null || r.age > REAL_TOTAL) return;
+        if (r == null || r.over || r.age > REAL_TOTAL) return;
         double t = scriptTime(r.age + 1);
         Vec3 to = r.s.player(t);
         p.setPos(to.x, to.y, to.z);

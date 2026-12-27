@@ -171,7 +171,29 @@ public final class Pinky {
         }
     });
 
-    /** He comes to them out of the smoke, a dozen blocks off, and the Question starts again. Null if he's already about. */
+    /** Somewhere for him to stand that they can see: a dozen blocks ahead, or nearer, or to a side. Null if there's nowhere. */
+    @javax.annotation.Nullable
+    private static Vec3 spot(ServerLevel sl, ServerPlayer p, JiaQiu q, Vec3 f) {
+        for (int far = 12; far >= 4; far -= 2)
+            for (int turn = 0; turn <= 180; turn += 30)
+                for (int side = -1; side <= 1; side += 2) {
+                    Vec3 c = p.position().add(f.yRot((float) Math.toRadians(turn * side)).scale(far));
+                    if (!sl.isLoaded(BlockPos.containing(c))) continue;
+                    for (int dy = 5; dy >= -6; dy--) {
+                        BlockPos b = BlockPos.containing(c.x, p.getY() + dy, c.z);
+                        var under = sl.getBlockState(b.below()).getCollisionShape(sl, b.below());
+                        if (under.isEmpty()) continue;
+                        Vec3 at = new Vec3(c.x, b.getY() - 1 + under.max(net.minecraft.core.Direction.Axis.Y), c.z);
+                        var box = q.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(at);
+                        if (!sl.noCollision(q, box) || sl.containsAnyLiquid(box)) continue;
+                        if (sl.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(), at.add(0, 1.6, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                                net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) return at;
+                    }
+                }
+        return null;
+    }
+
+    /** He comes to them out of the smoke, a dozen blocks off, and the Question starts again. Null if he's already about, or there's no room for him. */
     public static JiaQiu call(ServerLevel sl, ServerPlayer p) {
         if (!sl.getEntitiesOfClass(JiaQiu.class, p.getBoundingBox().inflate(64)).isEmpty()) {
             p.displayClientMessage(Component.translatable("msg.projectminecraft.pinky.already").withStyle(ChatFormatting.RED), true);
@@ -182,9 +204,12 @@ public final class Pinky {
         Vec3 f = p.getLookAngle().multiply(1, 0, 1);
         if (f.lengthSqr() < 1e-4) f = new Vec3(0, 0, 1);
         f = f.normalize();
-        Vec3 at = p.position().add(f.scale(12));
-        BlockPos top = sl.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(at));
-        q.moveTo(at.x, Math.abs(top.getY() - p.getY()) < 6 ? top.getY() : p.getY(), at.z, JiaQiu.yawOf(f.scale(-1)), 0);
+        Vec3 at = spot(sl, p, q, f);
+        if (at == null) {
+            p.displayClientMessage(Component.translatable("msg.projectminecraft.pinky.no_room").withStyle(ChatFormatting.RED), true);
+            return null;
+        }
+        q.moveTo(at.x, at.y, at.z, JiaQiu.yawOf(p.position().subtract(at)), 0);
         q.hunt = true;
         sl.addFreshEntity(q);
         sl.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, q.getX(), q.getY() + 1, q.getZ(), 30, 0.4, 0.9, 0.4, 0.03);

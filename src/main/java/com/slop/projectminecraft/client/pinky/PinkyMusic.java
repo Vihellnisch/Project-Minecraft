@@ -43,9 +43,8 @@ public final class PinkyMusic {
                 for (JiaQiu q : mc.level.getEntitiesOfClass(JiaQiu.class, mc.player.getBoundingBox().inflate(RANGE)))
                     if (q.isAlive() && q.isFighting() && q.anim() != JiaQiu.YIELD) fighting = true;
         }
-        if (fighting && loop == null && mc.options.getSoundSourceVolume(SoundSource.MUSIC) > 0) {
-            loop = new Loop();
-            mc.getSoundManager().play(loop);
+        if (fighting && loop == null && com.slop.projectminecraft.client.FingerMusic.free() && mc.options.getSoundSourceVolume(SoundSource.MUSIC) > 0) {
+            loop = com.slop.projectminecraft.client.FingerMusic.play(new Loop());
         }
         if (loop != null) mc.getMusicManager().stopPlaying();      // nothing over the top of it
     }

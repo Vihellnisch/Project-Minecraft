@@ -53,6 +53,8 @@ public final class CarveClient {
         final CarveScene s;
         final float height;
         int age;
+        /** The server's done with it: you're where it set you down (the camera may still be on its way back). */
+        boolean over;
         double last = -1;
 
         Run(CarvePayload p, CarveScene s, float height) {
@@ -87,7 +89,9 @@ public final class CarveClient {
     /** The server's done with it: if that's early, the camera's given back now. */
     static void ended(int caster) {
         Run r = RUNS.get(caster);
-        if (r == null || r.age >= r.s.script.real() - 20) return;
+        if (r == null) return;
+        r.over = true;
+        if (r.age >= r.s.script.real() - 20) return;
         RUNS.remove(caster);
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && mc.player.getId() == caster) CinematicCamera.stop();
@@ -114,6 +118,7 @@ public final class CarveClient {
     static void check(Minecraft mc) {
         if (mc.level == lastLevel) return;
         lastLevel = mc.level;
+        if (mc.player != null && RUNS.containsKey(mc.player.getId())) CinematicCamera.stop();
         RUNS.clear();
     }
 
@@ -154,7 +159,7 @@ public final class CarveClient {
     public static void onPlayerTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         Run r = RUNS.get(p.getId());
-        if (r == null || r.age >= r.s.script.real()) return;
+        if (r == null || r.over || r.age >= r.s.script.real()) return;
         double t = r.st(2);
         p.setPos(r.s.lord(t));
         p.setDeltaMovement(Vec3.ZERO);

@@ -11,6 +11,7 @@ public final class ServerReset {
 
     public static void onStopped(ServerStoppedEvent e) {
         WorkConsoleBlockEntity.WORKING.clear();
+        com.slop.projectminecraft.middle.MiddleSpawns.clearStatics();
         com.slop.projectminecraft.thumb.ThumbSpawns.clearStatics();
         com.slop.projectminecraft.ring.RufoHunt.reset();
         com.slop.projectminecraft.index.PrescriptTracker.clearStatics();

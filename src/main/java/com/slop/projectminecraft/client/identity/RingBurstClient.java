@@ -49,6 +49,8 @@ public final class RingBurstClient {
         final RingBurst s;
         final float height;
         int age;
+        /** The server's done with it: you're where it set you down (the camera may still be on its way back). */
+        boolean over;
         double last = -1;
 
         Run(int caster, RingBurst s, float height) {
@@ -85,6 +87,7 @@ public final class RingBurstClient {
     static void ended(int caster) {
         Run r = RUNS.get(caster);
         if (r == null) return;
+        r.over = true;
         if (r.age < REAL_TOTAL - 20) {
             RUNS.remove(caster);
             Minecraft mc = Minecraft.getInstance();
@@ -213,7 +216,7 @@ public final class RingBurstClient {
     public static void onPlayerTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         Run r = RUNS.get(p.getId());
-        if (r == null || r.age > REAL_TOTAL) return;
+        if (r == null || r.over || r.age > REAL_TOTAL) return;
         double t = scriptTime(r.age + 1);
         Vec3 to = r.s.player(t);
         p.setPos(to.x, to.y, to.z);

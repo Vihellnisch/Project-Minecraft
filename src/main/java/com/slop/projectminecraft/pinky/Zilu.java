@@ -290,6 +290,12 @@ public class Zilu extends PathfinderMob {
         return ok;
     }
 
+    /** (Only there for one move: gone with a save.) */
+    @Override
+    public boolean shouldBeSaved() {
+        return life < 0 && super.shouldBeSaved();
+    }
+
     @Override
     public boolean removeWhenFarAway(double d) {
         return false;

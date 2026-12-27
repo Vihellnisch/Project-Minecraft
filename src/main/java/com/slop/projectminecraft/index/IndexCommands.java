@@ -127,6 +127,7 @@ public final class IndexCommands {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     IndexData.edit(p, t -> {
                         t.remove("yan_beaten");
+                        t.remove("stamped");
                         t.remove("loom_heard");
                     });
                     return ok(c, "Yan doesn't remember you.");

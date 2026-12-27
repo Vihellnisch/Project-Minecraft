@@ -343,6 +343,7 @@ public final class ThumbFlurry {
     /** Over (or cut short): them let go; you set down safe, past them if there's room, else where you started. */
     void end(ServerPlayer p, boolean land) {
         if (target != null && target.isAlive()) Stasis.release(target);
+        if (!land) ApocalypseServer.unprotect(p);
         if (!land || level == null || p.level() != level) return;
         Vec3 to = player(END);
         if (!clear(p, to)) to = p0;
@@ -352,13 +353,21 @@ public final class ThumbFlurry {
         p.hurtMarked = true;
     }
 
+    /** Whether there's lava where they'd stand. */
+    static boolean lava(net.minecraft.world.level.Level level, net.minecraft.world.phys.AABB box) {
+        return level.getBlockStates(box).anyMatch(b -> b.getFluidState().is(net.minecraft.tags.FluidTags.LAVA));
+    }
+
     /** Room to stand at {@code at}, with ground under it. */
     boolean clear(ServerPlayer p, Vec3 at) {
         if (level == null) return false;
-        if (!level.noCollision(p, p.getDimensions(p.getPose()).makeBoundingBox(at))) return false;
+        var box = p.getDimensions(p.getPose()).makeBoundingBox(at);
+        if (!level.noCollision(p, box) || lava(level, box)) return false;
         BlockPos below = BlockPos.containing(at.x, at.y - 0.5, at.z);
-        for (int i = 0; i < 3; i++, below = below.below())
+        for (int i = 0; i < 3; i++, below = below.below()) {
+            if (level.getFluidState(below).is(net.minecraft.tags.FluidTags.LAVA)) return false;
             if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) return true;
+        }
         return false;
     }
 }

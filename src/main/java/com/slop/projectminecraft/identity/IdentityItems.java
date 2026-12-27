@@ -137,6 +137,12 @@ public final class IdentityItems {
             return false;
         }
 
+        /** (No bundle, no shulker box.) */
+        @Override
+        public boolean canFitInsideContainerItems() {
+            return false;
+        }
+
         /** Right-click: Memorial Procession; sneaking: Requiem (in the saddle, Lament, Mourn, and Despair). */
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

@@ -1028,6 +1028,9 @@ public class JiaQiu extends PathfinderMob {
         return true;
     }
 
+    /** What he leaves has been left. */
+    boolean rewarded;
+
     void startYield(ServerLevel sl) {
         yielded = true;
         if (getHealth() > getMaxHealth() * YIELD_AT) setHealth(getMaxHealth() * YIELD_AT);
@@ -1080,7 +1083,9 @@ public class JiaQiu extends PathfinderMob {
         List<ServerPlayer> earned = new ArrayList<>(com.slop.projectminecraft.identity.Identity.helpers(sl, dealt, best, this));
         if (best != null) earned.add(0, best);
         Vec3 at = position().add(dashDir.scale(1.2)).add(0, 0.5, 0);
-        if (best != null && !PinkyData.beaten(best)) {
+        rewarded = true;
+        if (best != null && !PinkyData.geared(best)) {
+            PinkyData.edit(best, t -> t.putBoolean("geared", true));
             drop(sl, at, new ItemStack(Pinky.TIANGANG_STAFF.get()), best);
             drop(sl, at, new ItemStack(Pinky.JIN_GANG_BOLUS.get()), best);
         }
@@ -1138,6 +1143,9 @@ public class JiaQiu extends PathfinderMob {
         tag.putBoolean("Sliver", sliver);
         tag.putBoolean("Hunt", hunt);
         tag.putBoolean("Yielded", yielded);
+        tag.putBoolean("Rewarded", rewarded);
+        com.slop.projectminecraft.identity.Identity.saveDealt(tag, dealt);
+        if (zilu != null) tag.putUUID("Zilu", zilu);
     }
 
     @Override
@@ -1147,12 +1155,16 @@ public class JiaQiu extends PathfinderMob {
         sliver = !tag.contains("Sliver") || tag.getBoolean("Sliver");
         hunt = tag.getBoolean("Hunt");
         yielded = tag.getBoolean("Yielded");
+        rewarded = tag.getBoolean("Rewarded");
+        com.slop.projectminecraft.identity.Identity.loadDealt(tag, dealt);
+        if (tag.hasUUID("Zilu")) zilu = tag.getUUID("Zilu");
         act = Act.IDLE;
         setInvulnerable(false);
         if (yielded) {
-            // saved mid-yield: his word's given; he simply goes
+            // saved mid-yield: his word's given; he simply goes (what he leaves first, if he hadn't yet)
             act = Act.YIELD;
-            actTick = YIELD_T - 1;
+            actTick = rewarded ? YIELD_T - 1 : 0;
+            setInvulnerable(true);
         } else if (tag.getBoolean("Fighting")) {
             fighting = true;
             bar.setVisible(true);

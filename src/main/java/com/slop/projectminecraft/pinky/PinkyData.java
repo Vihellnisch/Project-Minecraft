@@ -98,7 +98,15 @@ public final class PinkyData {
     }
 
     public static void setBeaten(ServerPlayer p, boolean on) {
-        edit(p, t -> t.putBoolean("beaten", on));
+        edit(p, t -> {
+            t.putBoolean("beaten", on);
+            if (!on) t.remove("geared");
+        });
+    }
+
+    /** Whether they've had his staff and the bolus: only whoever did the most gets them, so having helped doesn't count. */
+    static boolean geared(Player p) {
+        return data(p).getBoolean("geared");
     }
 
     public static void reset(ServerPlayer p) {

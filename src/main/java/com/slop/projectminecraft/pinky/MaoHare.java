@@ -317,6 +317,12 @@ public class MaoHare extends Monster {
         return hit;
     }
 
+    /** (Called to serve: gone with a save, as the rest of the move is.) */
+    @Override
+    public boolean shouldBeSaved() {
+        return master == null && super.shouldBeSaved();
+    }
+
     @Override
     public void die(DamageSource src) {
         super.die(src);

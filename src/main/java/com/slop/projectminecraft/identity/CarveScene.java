@@ -377,7 +377,8 @@ public final class CarveScene {
             for (int who = 0; who < 2; who++) {
                 Vec3 at = feet(who == 1, t);
                 if (Double.isNaN(under(who == 1, t))) return false;
-                if (!world.noCollision(p, p.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(at).deflate(0.05))) return false;
+                var box = p.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(at).deflate(0.05);
+                if (!world.noCollision(p, box) || ThumbFlurry.lava(world, box)) return false;
                 if (!sees(p, at, 1.3) && !sees(p, at, 2.4)) return false;
             }
         return true;
@@ -464,7 +465,8 @@ public final class CarveScene {
         }
         if (!land || p.level() != world) return;
         Vec3 to = lord(script.end);
-        if (!world.noCollision(p, p.getDimensions(p.getPose()).makeBoundingBox(to).deflate(0.01))) to = p0;
+        var box = p.getDimensions(p.getPose()).makeBoundingBox(to).deflate(0.01);
+        if (!world.noCollision(p, box) || ThumbFlurry.lava(world, box)) to = p0;
         p.teleportTo(to.x, to.y, to.z);
         p.setDeltaMovement(Vec3.ZERO);
         p.resetFallDistance();

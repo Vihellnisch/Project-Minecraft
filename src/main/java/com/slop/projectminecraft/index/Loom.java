@@ -391,7 +391,10 @@ public final class Loom {
             boss.place(9.5, 3.2);
             if (works(sl, r) != null) works(sl, r).blue(true);
         }
-        if (boss == null) return;
+        if (boss == null) {
+            if (t > S_FLASH) go(r, Part.OVER);           // (he's gone, mid-scene)
+            return;
+        }
         if (t == S_HANDS) boss.hands();
         if (t == S_BANNER) Network.sendNear(sl, boss.position(), 64, FxPayload.at(FxPayload.BOSS_SAY, boss.getEyePosition()).to(new Vec3(YAN, 0, 0)).data(com.slop.projectminecraft.boss.Roland.BANNER));
         if (t >= S_LEN) {

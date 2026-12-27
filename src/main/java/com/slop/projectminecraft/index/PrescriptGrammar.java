@@ -655,7 +655,7 @@ public final class PrescriptGrammar {
             List<int[]> can = new ArrayList<>();
             for (int i = 0; i < steps.size(); i++) {
                 Act a = acts.get(i);
-                if (!a.veiled[0].equals("-") && steps.get(i).n() == 1 && !a.nouns.equals("self") || a.id.equals(Prescript.KEEP) || a.id.equals(Prescript.WALK) || a.id.equals("say")) can.add(new int[]{i, 0});
+                if (!a.veiled[0].equals("-") && steps.get(i).n() == 1 && !a.nouns.equals("self") || a.id.equals(Prescript.KEEP) || a.id.equals(Prescript.WALK)) can.add(new int[]{i, 0});         // (never what's to be said: they couldn't know the words)
                 if (COUNTS.containsKey(steps.get(i).n()) && a.many[0].contains("{n} times")) can.add(new int[]{i, 1});
                 for (int k = 0; k < steps.get(i).conds().size(); k++) can.add(new int[]{i, 2 + k});
             }
@@ -689,8 +689,7 @@ public final class PrescriptGrammar {
         int k = s.n();
         String num = (all || veil == 1) && COUNTS.containsKey(k) && a.many[0].contains("{n} times") ? null : words(k);
         String thing = k == 1 || n.many.equals("-") ? n.one : words(k) + " " + n.many;
-        if (a.id.equals("say") && (all || veil == 0)) body = "Say aloud " + riddle;
-        else if (all || veil == 0 && (a.id.equals(Prescript.KEEP) || a.id.equals(Prescript.WALK) || a.id.equals(Prescript.GO))) {
+        if (all || veil == 0 && (a.id.equals(Prescript.KEEP) || a.id.equals(Prescript.WALK) || a.id.equals(Prescript.GO))) {
             body = a.veiled[r.nextInt(a.veiled.length)].replace("{r}", riddle);
             if (all && k > 1 && !a.veiled[0].contains("{n}") && !n.riddles[0].contains("{n}")) body += ", " + COUNTS.getOrDefault(k, words(k) + " times");
         } else {

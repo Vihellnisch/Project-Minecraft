@@ -59,7 +59,7 @@ public final class IndexMusic {
                 // (breaking out, or here a while: not one the vault's still clearing away)
                 if (y.isAlive() && (y.state() == YanDistorted.BORN || y.tickCount > 40 && y.state() != YanDistorted.DOWN)) fighting = true;
         }
-        if (fighting && music == null && mc.options.getSoundSourceVolume(SoundSource.MUSIC) > 0) mc.getSoundManager().play(music = new Loop(ModSounds.INDEX_THEME.get(), SoundSource.MUSIC));
+        if (fighting && music == null && com.slop.projectminecraft.client.FingerMusic.free() && mc.options.getSoundSourceVolume(SoundSource.MUSIC) > 0) music = com.slop.projectminecraft.client.FingerMusic.play(new Loop(ModSounds.INDEX_THEME.get(), SoundSource.MUSIC));
         if (near && room == null && mc.options.getSoundSourceVolume(SoundSource.AMBIENT) > 0) mc.getSoundManager().play(room = new Loop(ModSounds.INDEX_LOOM.get(), SoundSource.AMBIENT));
         if (music != null || near) mc.getMusicManager().stopPlaying();                              // (nothing over the top of it)
         if (!near) {

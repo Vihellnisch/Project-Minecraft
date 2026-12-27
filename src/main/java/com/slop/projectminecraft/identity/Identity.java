@@ -291,6 +291,12 @@ public final class Identity {
             p.displayClientMessage(Component.translatable("message.projectminecraft.identity.already_synced").withStyle(ChatFormatting.GRAY), true);
             return false;
         }
+        // (one Faust printed is for whoever it was printed for: reprints are free)
+        var own = card.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        if (own != null && own.copyTag().hasUUID("printedFor") && !own.copyTag().getUUID("printedFor").equals(p.getUUID()) && !p.isCreative()) {
+            p.displayClientMessage(Component.translatable("message.projectminecraft.identity.not_yours").withStyle(ChatFormatting.GRAY), true);
+            return false;
+        }
         card.shrink(1);
         set(p, "synced", synced(p) | (1 << id));
         if ((extracted(p) & (1 << id)) == 0) set(p, "extracted", extracted(p) | (1 << id));
@@ -670,6 +676,31 @@ public final class Identity {
         return false;
     }
 
+    /** Whether one of those is put away under their Identity, wherever it was. */
+    public static boolean putAway(ServerPlayer p, net.minecraft.world.item.Item item) {
+        CompoundTag t = data(p);
+        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();
+        for (net.minecraft.nbt.Tag x : t.getList("stash", net.minecraft.nbt.Tag.TAG_COMPOUND)) if (((CompoundTag) x).getString("id").equals(id)) return true;
+        return false;
+    }
+
+    /** Who's dealt a boss what, kept through a save (so whoever helped still gets their share after it). */
+    public static void saveDealt(CompoundTag t, java.util.Map<java.util.UUID, Float> dealt) {
+        net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+        for (var en : dealt.entrySet()) {
+            CompoundTag c = new CompoundTag();
+            c.putUUID("U", en.getKey());
+            c.putFloat("D", en.getValue());
+            l.add(c);
+        }
+        t.put("Dealt", l);
+    }
+
+    public static void loadDealt(CompoundTag t, java.util.Map<java.util.UUID, Float> dealt) {
+        dealt.clear();
+        for (net.minecraft.nbt.Tag x : t.getList("Dealt", net.minecraft.nbt.Tag.TAG_COMPOUND)) dealt.put(((CompoundTag) x).getUUID("U"), ((CompoundTag) x).getFloat("D"));
+    }
+
     /** What an ID lets you keep: the Index's slips (they're still to be read, and stamped), anything you eat, and potions you drink or throw. (They come back with the rest: unstash keeps
      *  whatever you carry as the ID.) */
     static boolean healing(ItemStack s) {
@@ -737,6 +768,25 @@ public final class Identity {
         if (bound(event.getItemStack()) && event.getTarget() instanceof net.minecraft.world.entity.decoration.ArmorStand) event.setCanceled(true);
     }
 
+    /** Nor put in a decorated pot (bundles and shulker boxes ask the weapon itself). */
+    @SubscribeEvent
+    public static void onUseBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (bound(event.getItemStack()) && event.getLevel().getBlockState(event.getPos()).getBlock() instanceof net.minecraft.world.level.block.DecoratedPotBlock)
+            event.setUseBlock(net.neoforged.neoforge.common.util.TriState.FALSE);
+    }
+
+    /** Never left in a chest (or any container, their own 2x2 crafting grid too): it would be handed back and kept twice. */
+    static void sweep(ServerPlayer p, net.minecraft.world.inventory.AbstractContainerMenu menu) {
+        for (net.minecraft.world.inventory.Slot slot : menu.slots)
+            if (slot.container != p.getInventory() && bound(slot.getItem())) slot.set(ItemStack.EMPTY);
+    }
+
+    /** (Shut before the next look at it.) */
+    @SubscribeEvent
+    public static void onClose(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close event) {
+        if (event.getEntity() instanceof ServerPlayer p) sweep(p, event.getContainer());
+    }
+
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
@@ -746,10 +796,7 @@ public final class Identity {
         Inventory inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) has |= bound(inv.getItem(i));
         has |= bound(p.containerMenu.getCarried());
-        // never left in a chest (or any container): it would be handed back and kept twice
-        // (their own 2x2 crafting grid counts too)
-        for (net.minecraft.world.inventory.Slot slot : p.containerMenu.slots)
-            if (slot.container != inv && bound(slot.getItem())) slot.set(ItemStack.EMPTY);
+        sweep(p, p.containerMenu);
         // every ID: a slow mend, half a heart every 3 s
         if (a >= 0 && p.isAlive() && p.tickCount % 60 == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);
         if (a < 0 && has) takeWeapon(p);
@@ -820,6 +867,9 @@ public final class Identity {
 
     static void printCard(ServerPlayer p, int id) {
         ItemStack card = new ItemStack(kind(id).card().get());
+        CompoundTag own = new CompoundTag();
+        own.putUUID("printedFor", p.getUUID());
+        card.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(own));
         if (!p.getInventory().add(card)) p.drop(card, false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.2f, 0.7f);
     }

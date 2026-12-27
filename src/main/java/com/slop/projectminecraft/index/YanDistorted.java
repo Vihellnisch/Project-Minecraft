@@ -497,9 +497,19 @@ public class YanDistorted extends IndexMob {
         for (ServerPlayer p : players()) {
             double s = aside + (aside == 0 ? (i + 1) / 2 * (i % 2 == 0 ? 1.4 : -1.4) : i * 1.4 * Math.signum(aside));
             Vec3 at = new Vec3(getX(), floor(), getZ()).add(f.scale(ahead)).add(side.scale(s)), to = position().subtract(at);
+            at = room(p, at);
             p.teleportTo((ServerLevel) level(), at.x, at.y, at.z, (float) (net.minecraft.util.Mth.atan2(to.z, to.x) * net.minecraft.util.Mth.RAD_TO_DEG) - 90, -8);
             i++;
         }
+    }
+
+    /** There, or this side of the wall, or up on whatever's there. */
+    private Vec3 room(ServerPlayer p, Vec3 at) {
+        Vec3 from = new Vec3(getX(), floor() + 1.2, getZ()), to = at.add(0, 1.2, 0);
+        var hit = level().clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) at = hit.getLocation().add(from.subtract(to).normalize().scale(0.6)).subtract(0, 1.2, 0);
+        for (double up = 0; up <= 3; up += 0.5) if (level().noCollision(p, p.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(at.add(0, up, 0)))) return at.add(0, up, 0);
+        return at;
     }
 
     /** (index yan win: they've done it all.) False if he isn't to be fought just now. */
@@ -559,7 +569,10 @@ public class YanDistorted extends IndexMob {
         List<ServerPlayer> earned = new ArrayList<>(Identity.helpers(sl, dealt, best, this));
         if (best != null) earned.add(0, best);
         Vec3 at = position().add(front().scale(1.8)).add(0, 0.6, 0);
-        if (best != null && !Loom.beaten(best)) drop(sl, at, new ItemStack(Index.FORGERS_STAMP.get()), best);
+        if (best != null && !IndexData.data(best).getBoolean("stamped")) {
+            IndexData.edit(best, t -> t.putBoolean("stamped", true));
+            drop(sl, at, new ItemStack(Index.FORGERS_STAMP.get()), best);
+        }
         if (best != null) drop(sl, at, new ItemStack(Index.UNSENT_PRESCRIPT.get(), 2), best);
         if (best != null) drop(sl, at, new ItemStack(Index.INDEX_THREAD.get(), 3), best);
         for (ServerPlayer p : earned) {

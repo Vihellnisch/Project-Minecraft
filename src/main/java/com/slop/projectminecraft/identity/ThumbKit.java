@@ -776,7 +776,7 @@ public final class ThumbKit {
         if (s.skill != S_GUARD) return;
         sound(p, ModSounds.THUMB_PARRY.get(), 0.6f, 1.15f);
         boolean real = p.invulnerableTime <= 10 && by != p;
-        if (real && !s.countered && by instanceof LivingEntity le) {
+        if (real && !s.countered && event.getAmount() > 0 && by instanceof LivingEntity le && le.isAlive() && le.level() == p.level() && le.distanceToSqr(p) <= 14 * 14) {
             s.countered = true;
             s.target = le;
             start(p, s, S_COUNTER);

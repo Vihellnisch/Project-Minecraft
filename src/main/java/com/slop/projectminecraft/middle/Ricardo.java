@@ -147,6 +147,7 @@ public class Ricardo extends Monster {
     final Map<UUID, Float> dealt = new HashMap<>();
     final Map<UUID, Long> markedAt = new HashMap<>();
     @Nullable UUID winner;
+    int waited;
     /** (Tours: he only does what he's told.) */
     public boolean tourHold;
 
@@ -386,6 +387,7 @@ public class Ricardo extends Monster {
         d.getPersistentData().putFloat("mid_tilt", tilt);
         d.getPersistentData().putFloat("mid_size", size);
         shard(d, 0.05f, 0);
+        d.addTag(com.slop.projectminecraft.identity.MiddleKit.ROCK_TAG);      // (one left by a save doesn't come back)
         sl.addFreshEntity(d);
         growNext.add(d);
         return d;
@@ -452,7 +454,7 @@ public class Ricardo extends Monster {
         if (entrance >= 0) return;
         kickCd--; backCd--; grabCd--; upperCd--; paybackCd--; testCd--; assembleCd--; couponsCd--; extermCd--;
         if (tickCount - recentAt > 60) recent = 0;
-        if (grabbed != null && !grabbed.isAlive()) grabbed = null;
+        if (grabbed != null && (!grabbed.isAlive() || grabbed.level() != sl)) grabbed = null;
         if (act == Act.YIELD) {
             yieldTick(sl);
             return;
@@ -496,10 +498,16 @@ public class Ricardo extends Monster {
     LivingEntity pick(ServerLevel sl) {
         ServerPlayer h = huntee();
         if (h != null && h.isDeadOrDying() && !gloated) {
-            gloated = true;
             say(sl, LINE_GLOAT);
-            leave(sl);
-            return null;
+            ServerPlayer next = next(sl, h);
+            if (next == null) {
+                gloated = true;
+                leave(sl);
+                return null;
+            }
+            hunting = next.getUUID();                 // (someone else is still at him)
+            setTarget(next);
+            return next;
         }
         LivingEntity t = getTarget();
         if (fair(t)) return t;
@@ -509,8 +517,17 @@ public class Ricardo extends Monster {
         return null;
     }
 
+    /** Whoever else has been at him the most and still is. */
+    @Nullable
+    ServerPlayer next(ServerLevel sl, ServerPlayer dead) {
+        ServerPlayer best = null;
+        for (UUID u : dealt.keySet())
+            if (sl.getServer().getPlayerList().getPlayer(u) instanceof ServerPlayer p && p != dead && fair(p) && (best == null || dealt.get(u) > dealt.get(best.getUUID()))) best = p;
+        return best;
+    }
+
     boolean fair(@Nullable LivingEntity e) {
-        return e != null && e.isAlive() && !middle(e) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())) && distanceToSqr(e) < 48 * 48;
+        return e != null && e.isAlive() && e.level() == level() && !middle(e) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())) && distanceToSqr(e) < 48 * 48;
     }
 
     static boolean middle(Entity e) {
@@ -1246,8 +1263,10 @@ public class Ricardo extends Monster {
     }
 
     void yieldTick(ServerLevel sl) {
-        int k = ++actTick;
         ServerPlayer w = winner != null && sl.getEntity(winner) instanceof ServerPlayer p ? p : null;
+        // (they're not back yet, after a save: he waits a while)
+        if (w == null && winner != null && actTick == 9 && ++waited < 1200) return;
+        int k = ++actTick;
         if (k < 90) {
             getNavigation().stop();
             if (w != null) getLookControl().setLookAt(w);
@@ -1376,6 +1395,12 @@ public class Ricardo extends Monster {
         t.putInt("Vengeance", vengeance);
         t.putBoolean("Empowered", empowered);
         t.putInt("Assembles", assembles);
+        com.slop.projectminecraft.identity.Identity.saveDealt(t, dealt);
+        if (act == Act.YIELD) {
+            t.putInt("Yielding", actTick);
+            if (winner != null) t.putUUID("Winner", winner);
+        }
+        if (act == Act.LEAVE) t.putBoolean("Leaving", true);
     }
 
     @Override
@@ -1390,5 +1415,18 @@ public class Ricardo extends Monster {
         setInvulnerable(false);
         setNoGravity(false);
         setInvisible(false);
+        com.slop.projectminecraft.identity.Identity.loadDealt(t, dealt);
+        winner = t.hasUUID("Winner") ? t.getUUID("Winner") : null;
+        if (t.contains("Yielding")) {
+            // on his knees: it goes on from there (what he's left already, he doesn't leave again)
+            act = Act.YIELD;
+            actTick = t.getInt("Yielding");
+            setAnim(KNEEL);
+            setInvulnerable(true);
+        } else if (t.getBoolean("Leaving")) {
+            act = Act.LEAVE;
+            actTick = LEAVE_T - 1;
+            setInvulnerable(true);
+        }
     }
 }

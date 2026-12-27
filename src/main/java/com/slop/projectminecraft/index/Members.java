@@ -399,6 +399,7 @@ public final class Members {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) Proselyte.leaving(p);
         if (e.getEntity() instanceof ServerPlayer p && PrescriptTracker.LIVE.remove(p.getUUID()) instanceof Live l) IndexData.save(p, l);
     }
 
