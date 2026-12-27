@@ -1,6 +1,6 @@
 # Project Minecraft (NeoForge 1.21.1)
 
-Project Moon in Minecraft: Roland's gloves and Furioso, three E.G.O weapons from Limbus Company, the Black Silence's reception in the Library from Library of Ruina, and the L Corp ruins, where Lobotomy Corporation's abnormalities are still contained. Everything is in the Project Minecraft creative tab.
+Project Moon in Minecraft: Roland's gloves and Furioso, three E.G.O weapons from Limbus Company, the Black Silence's reception in the Library from Library of Ruina, the L Corp ruins, where Lobotomy Corporation's abnormalities are still contained, and the City's five Fingers. Everything is in the Project Minecraft creative tab.
 
 > **Unofficial fan mod, free and non-commercial. Not affiliated with or endorsed by Project Moon. Lobotomy Corporation, Library of Ruina, Limbus Company and their characters belong to Project Moon; no art, sound or other files from their games are included (everything here is made for this mod).**
 
@@ -160,6 +160,18 @@ Tools have no work console: they're used in place, in units 6 and 7 off the ruin
 
 - **Old Faith and Promise** (T-09-97, ZAYIN): a marble orb hanging on ropes, two jigsaw lizards clinging to it. Right-click it with a weapon, tool or armour piece to load it (right-click again takes it back), then shift-right-click to begin. It costs 3 levels (5 for every try after, 10 if an enchantment is already past its limit). Faith kept: the item comes back a tier higher (up to netherite) or with one enchantment a level higher, past the vanilla limit too. Betrayed: the item is gone. Odds 75%, 60%, 45%, 30%, 18%, then 10% for every further try (10% less past the limit); every success adds **Faith** to the item (shown in its tooltip). Portable copy: used 5 times, 300 PE.
 - **Backward Clock** (D-09-104, WAW): wind it to rewind every breach in the world at once (no reward). The portable copy also undoes a raid near it. Once a day; costs half your health, 5 levels and 2 minutes of **Rewound** (no natural regeneration). Portable copy: wound once, 500 PE.
+
+## The five Fingers
+
+Each syndicate has its own way of finding you, a boss who can be called back with an item, gear, and an Identity (its card drops from the boss). Everyone who does 10% or more of a boss's damage gets the card and its vision; the rest of the loot goes to whoever did the most. Each has an advancement tab, and `/projectminecraft middle|thumb|ring|pinky|index` lists its commands.
+
+- **The Middle:** Little Brothers come at night and round villages. Kill them or pick up a Hair Salon Coupon and the **grudge** grows (0 to 5); at 5 **Ricardo** drops in. Gold chain to wind (four stages), nine tattoos, the Book of Vengeance. Called back with a Hair Salon Coupon.
+- **The Thumb:** Soldati keep count of **Infractions** (0 to 5). Crouch facing one and he tips his hat; from 3 they attack on sight, at 5 **Lei Heng** comes. When he yields, finish him, or walk away and he owes you one rescue. Rank badges, the Soldato's Rifle, the suit. Called back with a Tigermark Round.
+- **The Ring:** craft a Blood Brush, take blood from what you hit, paint a Canvas and sign it. Fauvist Students grade it: good marks earn a Corridor Pass, then a coil on **The Ring**. In the **Corridor** (their museum) **Rufo** receives members and hunts vandals. Called with a Gallery Invitation.
+- **The Pinky:** finishing Lei Heng gets you noticed. Mao hares shadow you at night; their orders point to the village where **Jia Qiu** teaches. Hear his questions, then challenge him. The Tiangang Star's Staff, and the Jin Gang Bolus, which grows with Zhi, Yong and Ren. Called back with an Unanswered Question.
+- **The Index:** wear a Proselyte's **Blindfold** (helmet or Curios head slot) and Prescripts come. Obeying gives **Grace** (0 to 9), failing or refusing gives **Karma** (0 to 100): small misfortunes first, the Proxies Esther, Hubert and Gloria at the end. With 9 Grace and 5 obeyed, stairs open to the loom and to **Yan**. Called back with an Unsent Prescript.
+
+**Identities:** the Middle Big Brother, the Thumb East Capo IIII, the Ring Fauvist Docent, the Lord of Hongyuan (Heishou Adepts at his call, a cutscene Carve at tier III) and the Index Messenger (paper slips to obey mid-fight, and a distorted form at 9 Grace).
 
 ## Black Silence and Furioso
 **Black Silence**: Roland's gloves from Library of Ruina, worn on both hands (black leather, the flat-lining pulse on the back). They go in the **Curios** hands slot (right-click to put them on), or in the offhand if Curios isn't installed.

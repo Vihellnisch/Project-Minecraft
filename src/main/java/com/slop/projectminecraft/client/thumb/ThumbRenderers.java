@@ -254,6 +254,28 @@ public final class ThumbRenderers {
             arm.zRot = z;
         }
 
+        /** From however he last stood into this, over a few ticks (hardly any for the lunge, or it'd lose its snap). */
+        private void blend(ThumbSoldato s, int st, float age) {
+            float[] now = {rightArm.xRot, rightArm.yRot, rightArm.zRot, leftArm.xRot, leftArm.yRot, leftArm.zRot, head.xRot, body.xRot};
+            int key = st * 2 + (inHand ? 1 : 0);
+            if (s.posed == null) s.poseKey = key;
+            else if (s.poseKey != key) {
+                s.poseKey = key;
+                s.poseFrom = s.posed;
+                s.poseAt = age;
+            }
+            float k = s.poseFrom == null ? 1 : Mth.clamp((age - s.poseAt) / (st == ThumbSoldato.LUNGE || st == ThumbSoldato.DASH ? 2f : 5f), 0, 1);
+            if (k < 1) {
+                k = k * k * (3 - 2 * k);
+                for (int i = 0; i < now.length; i++) now[i] = Mth.lerp(k, s.poseFrom[i], now[i]);
+                set(rightArm, now[0], now[1], now[2]);
+                set(leftArm, now[3], now[4], now[5]);
+                head.xRot = now[6];
+                body.xRot = now[7];
+            }
+            s.posed = now;
+        }
+
         @Override
         public void setupAnim(ThumbSoldato s, float limb, float limbAmount, float age, float headYaw, float headPitch) {
             super.setupAnim(s, limb, limbAmount, age, headYaw, headPitch);
@@ -293,6 +315,7 @@ public final class ThumbRenderers {
                 set(rightArm, -1.6f + breath, 0f, 0f);
                 set(leftArm, -0.9f + breath, 0.8f, 0f);
             }
+            blend(s, st, age);
             // the rifle in his fist: level ahead (or stood up for the reload), whatever his arm is doing
             handPitch = st == ThumbSoldato.RELOAD ? -rightArm.xRot - 1.45f : -rightArm.xRot;
             if (body.xRot != 0f) {

@@ -118,6 +118,11 @@ public class ThumbSoldato extends Monster {
         entityData.set(RANK, (byte) Math.max(1, Math.min(MAX_RANK, r)));
     }
 
+    /** (Client:) how he was last drawn, and what he's moving from, so he doesn't jump from one pose to the next. */
+    public float[] posed, poseFrom;
+    public float poseAt;
+    public int poseKey;
+
     public int state() {
         return entityData.get(STATE);
     }
