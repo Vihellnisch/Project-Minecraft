@@ -73,8 +73,31 @@ public final class Reading {
             if (e.getUUID().equals(l.first)) k.add("first");
             if (e.getUUID().equals(l.thing)) k.add("thing");
             if (e.getUUID().equals(l.greeted)) k.add("greeted");
+            if (l.open != null && e instanceof Player && named(e, l.open.who)) k.add("friend");
         }
         return k;
+    }
+
+    static boolean named(@Nullable Entity e, String who) {
+        return e instanceof Player p && !who.isEmpty() && p.getGameProfile().getName().equals(who);
+    }
+
+    /** Whoever a Prescript's about, if they're on the server. */
+    @Nullable
+    static ServerPlayer friend(ServerPlayer p, String who) {
+        return who.isEmpty() ? null : p.server.getPlayerList().getPlayerByName(who);
+    }
+
+    /** How they stand to whoever it's about. */
+    static void friend(ServerPlayer p, String who, Set<String> f) {
+        ServerPlayer o = friend(p, who);
+        if (o == null || o.level() != p.level() || !o.isAlive() || o.isSpectator()) return;
+        double d = o.distanceTo(p);
+        if (d <= 4.5) f.add("near:friend");
+        if (d <= 24 && watched(p, p.getLookAngle()) == o) f.add("look:friend");
+        if (d <= 32 && !p.hasLineOfSight(o)) f.add("hidden:friend");
+        Vec3 to = p.position().subtract(o.position()).multiply(1, 0, 1);
+        if (d <= 5.5 && to.lengthSqr() > 0.04 && to.normalize().dot(Vec3.directionFromRotation(0, o.getYHeadRot())) < -0.6) f.add("behind:friend");
     }
 
     static boolean person(Entity e) {
@@ -306,7 +329,10 @@ public final class Reading {
             ItemStack s = p.getInventory().getItem(i);
             gear |= s.isEnchanted();
         }
-        boolean company = p.server.isPvpAllowed() && p.serverLevel().players().size() > 1;
-        return new PrescriptGrammar.Ctx(company, pet, bed(p) != null, gear, p.level().isRainingAt(p.blockPosition().above(2)), com.slop.projectminecraft.Config.PRESCRIPT_CRUELTY.get().ordinal());
+        // (somebody who's about: not across the world, and not in a mode where nothing can be done to them)
+        List<ServerPlayer> about = p.serverLevel().getPlayers(o -> o != p && o.isAlive() && o.gameMode.isSurvival() && o.distanceToSqr(p) < 400 * 400);
+        ServerPlayer o = about.isEmpty() ? null : about.get(p.getRandom().nextInt(about.size()));
+        boolean company = o != null && p.server.isPvpAllowed() && p.canHarmPlayer(o);
+        return new PrescriptGrammar.Ctx(company, pet, bed(p) != null, gear, p.level().isRainingAt(p.blockPosition().above(2)), com.slop.projectminecraft.Config.PRESCRIPT_CRUELTY.get().ordinal(), o == null ? "" : o.getGameProfile().getName());
     }
 }

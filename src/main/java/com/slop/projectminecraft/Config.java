@@ -348,9 +348,10 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue THUMB_CHANCE = C.comment("The chance, every 10 seconds per player, of a squad of Soldati (at 0 Infractions; more with them).").defineInRange("thumbChance", 0.06, 0.0, 1.0);
     public static final ModConfigSpec.DoubleValue SOLDATO_DAMAGE = C.comment("Soldati's stabs and lunges, as a multiple.").defineInRange("soldatoDamage", 1.0, 0.1, 10.0);
     public static final ModConfigSpec.IntValue INFRACTION_HIT = C.comment("Infractions for striking a Soldato who wasn't after you (they run 0 to 5; Lei Heng comes at 5).").defineInRange("infractionHit", 1, 0, 5);
-    public static final ModConfigSpec.IntValue INFRACTION_KILL = C.comment("Infractions for killing a Soldato.").defineInRange("infractionKill", 2, 0, 5);
+    public static final ModConfigSpec.IntValue INFRACTION_KILL = C.comment("Infractions for killing a Soldato.").defineInRange("infractionPerKill", 1, 0, 5);
     public static final ModConfigSpec.DoubleValue LEI_HENG_DAMAGE = C.comment("Lei Heng's cuts and blasts, as a multiple.").defineInRange("leiHengDamage", 1.0, 0.1, 10.0);
     public static final ModConfigSpec.BooleanValue LEI_HENG_ARRIVES = C.comment("Lei Heng comes for you at 5 Infractions.").define("leiHengArrives", true);
+    public static final ModConfigSpec.IntValue SOLDATO_CHASE = C.comment("Seconds a Soldato keeps after you with no blow landed either way before he lets you go (sooner if you're far off or out of sight).").defineInRange("soldatoChase", 20, 5, 600);
     public static final ModConfigSpec.DoubleValue BRAWL_CHANCE = C.comment("The chance, every 10 seconds while you're in a village, that the Middle and the Thumb come to blows there.").defineInRange("brawlChance", 0.01, 0.0, 1.0);
     public static final ModConfigSpec.DoubleValue DROP_BADGE = C.comment("A Soldato's chance to drop his rank badge.").defineInRange("dropBadge", 0.05, 0.0, 1.0);
     public static final ModConfigSpec.DoubleValue DROP_RIFLE = C.comment("A Soldato's chance to drop his rifle.").defineInRange("dropRifle", 0.06, 0.0, 1.0);

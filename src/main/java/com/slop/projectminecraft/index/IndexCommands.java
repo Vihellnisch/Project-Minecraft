@@ -60,7 +60,7 @@ public final class IndexCommands {
             {"messenger distort ready", "the wait for the next is over"}};
 
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
-        String[] kinds = {"plain", "muddled", "cryptic", "unreadable", "atonement", "forged"};
+        String[] kinds = {"plain", "muddled", "cryptic", "unreadable", "atonement", "forged", "friend"};
         return Fingers.node("index", HELP)
                 .then(Commands.literal("status").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
@@ -219,11 +219,12 @@ public final class IndexCommands {
         Prescript q = switch (kind) {
             case "" -> PrescriptGrammar.write(Members.DICE, x);
             case "atonement" -> PrescriptGrammar.write(Members.DICE, x, Prescript.Kind.PLAIN, 3, true, false);
+            case "friend" -> PrescriptGrammar.about(Members.DICE, x);
             case "forged" -> PrescriptGrammar.write(Members.DICE, x, Prescript.Kind.PLAIN, 1, false, true);
             case "plain", "muddled", "cryptic", "unreadable" -> PrescriptGrammar.write(Members.DICE, x, Prescript.Kind.valueOf(kind.toUpperCase(Locale.ROOT)), 0, false, false);
             default -> null;
         };
-        if (q == null) return no(c, "plain, muddled, cryptic, unreadable, atonement or forged.");
+        if (q == null) return no(c, kind.equals("friend") ? "There's nobody near enough to be told about." : "plain, muddled, cryptic, unreadable, atonement, forged or friend.");
         Members.give(p, l, q, "hand", null);
         return 1;
     }

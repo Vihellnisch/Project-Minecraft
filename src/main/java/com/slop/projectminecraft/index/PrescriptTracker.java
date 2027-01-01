@@ -33,12 +33,14 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -75,6 +77,11 @@ public final class PrescriptTracker {
         boolean crouched;
         int crouchAt = -100, waveAt = -100;
         final List<Tossed> tossed = new ArrayList<>();
+        /** When they last shoved whoever it's about; how long that one's been gone from the server. */
+        long shoved = -1000;
+        int gone;
+        /** What the tab at the edge of their screen last showed ({@link PrescriptTab}). */
+        @Nullable IndexNet.Track tab;
 
         void forget() {
             first = thing = greeted = null;
@@ -83,6 +90,8 @@ public final class PrescriptTracker {
             sinceRead = sinceDelivery = 0;
             turned = 0;
             crouchAt = waveAt = -100;
+            shoved = -1000;
+            gone = 0;
             tossed.clear();
         }
     }
@@ -164,6 +173,11 @@ public final class PrescriptTracker {
         if (p.swinging) l.waveAt = now;
         l.facts = Reading.facts(p, l.place, now - l.waveAt < 14 && now >= l.waveAt, go.lengthSqr() < 1e-5);
         Prescript q = l.open;
+        if (!q.who.isEmpty()) {
+            Reading.friend(p, q.who, l.facts);
+            ServerPlayer o = q.step() != null && q.step().act().equals(Prescript.PUSH) ? Reading.friend(p, q.who) : null;
+            if (o != null && o.level() == p.level() && o.fallDistance < 1 && o.getBoundingBox().inflate(0.3).intersects(p.getBoundingBox())) l.shoved = p.level().getGameTime();
+        }
         if (far > 0.005 && far < 1.6 && !p.isPassenger() && !p.getAbilities().flying) {
             Set<String> way = new HashSet<>();
             if (p.isInWater()) way.add("swim");
@@ -196,12 +210,12 @@ public final class PrescriptTracker {
             if (t.it.isInLava() || t.it.isOnFire() || t.it.level().getBlockState(t.it.blockPosition()).getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock) {
                 it.remove();
                 did(p, l, "burn", t.kinds, 1, t.count);
-            } else if (t.it.isRemoved() || t.it.getAge() > 400) it.remove();
+            } else if (t.it.isRemoved() || t.it.getAge() > 1200) it.remove();
         }
         if (q.open()) {
             // (a moment to put the slip down before a ban counts)
             Set<String> f = l.facts;
-            if (++l.sinceRead < 60 && f.contains(q.forbid)) {
+            if (++l.sinceRead < (q.forbid.equals("near:friend") ? 600 : 60) && f.contains(q.forbid)) {
                 f = new HashSet<>(f);
                 f.remove(q.forbid);
             }
@@ -348,6 +362,27 @@ public final class PrescriptTracker {
         if (l.open.at == at && !p.level().getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(4)).isEmpty()) did(p, l, "give", k, 1, s.getCount());
     }
 
+    /** Whoever it's about picks up what they threw; or they pick up what that one did. */
+    @SubscribeEvent
+    public static void onPickup(ItemEntityPickupEvent.Post e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p)) return;
+        int n = e.getOriginalStack().getCount() - e.getCurrentStack().getCount();
+        if (n <= 0) return;
+        Live mine = running(p);
+        if (mine != null && Reading.named(e.getItemEntity().getOwner(), mine.open.who)) did(p, mine, Prescript.TAKE, Set.of("friend"));
+        for (ServerPlayer o : p.server.getPlayerList().getPlayers()) {
+            Live l = o == p ? null : running(o);
+            if (l == null || !Reading.named(p, l.open.who)) continue;
+            for (Tossed t : List.copyOf(l.tossed)) if (t.it == e.getItemEntity()) did(o, l, Prescript.GIFT, t.kinds, 1, n);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onShove(LivingDamageEvent.Post e) {
+        Live l = e.getEntity() instanceof ServerPlayer ? running(e.getSource().getEntity()) : null;
+        if (l != null && Reading.named(e.getEntity(), l.open.who)) l.shoved = e.getEntity().level().getGameTime();
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onFish(ItemFishedEvent e) {
         Live l = running(e.getEntity());
@@ -394,6 +429,11 @@ public final class PrescriptTracker {
     public static void onFall(LivingFallEvent e) {
         Live l = running(e.getEntity());
         if (l != null) did((ServerPlayer) e.getEntity(), l, Prescript.FALL, Set.of(), e.getDistance(), 1);
+        if (!(e.getEntity() instanceof ServerPlayer o)) return;
+        for (ServerPlayer p : o.server.getPlayerList().getPlayers()) {
+            Live of = p == o ? null : running(p);
+            if (of != null && Reading.named(o, of.open.who) && o.level().getGameTime() - of.shoved < 200) did(p, of, Prescript.PUSH, Set.of("friend"), e.getDistance(), 1);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -405,7 +445,7 @@ public final class PrescriptTracker {
             if (l == null) return;
             Prescript.Step s = l.open.step();
             String plain = plain(said);
-            did(p, l, "say", s != null && s.act().equals("say") && plain.contains(plain(PrescriptGrammar.line(s.target()))) ? Set.of(s.target()) : Set.of());
+            did(p, l, "say", s != null && s.act().equals("say") && plain.contains(plain(PrescriptGrammar.line(s.target(), l.open.who))) ? Set.of(s.target()) : Set.of());
             if (l.open.open() && (" " + plain + " ").matches(".* (hello|hi|hey|greetings|good (morning|day|evening)) .*")) greet(p, l);
         });
     }

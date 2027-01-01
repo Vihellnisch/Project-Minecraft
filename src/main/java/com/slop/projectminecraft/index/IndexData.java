@@ -117,6 +117,10 @@ public final class IndexData {
         o.putString("kind", q.kind.name());
         o.putString("text", q.text);
         o.putString("forbid", q.forbid);
+        o.putString("who", q.who);
+        ListTag says = new ListTag();
+        for (String s : q.says) says.add(StringTag.valueOf(s));
+        o.put("says", says);
         o.putInt("limit", q.limit);
         o.putInt("grace", q.grace);
         o.putBoolean("cruel", q.cruel);
@@ -156,6 +160,10 @@ public final class IndexData {
         }
         Prescript q = new Prescript(o.getLong("id"), kind, o.getString("text"), steps, o.getString("forbid"), o.getInt("limit"), o.getInt("grace"), o.getBoolean("cruel"), o.getBoolean("forged"),
                 o.getBoolean("atonement"));
+        q.who = o.getString("who");
+        List<String> says = new ArrayList<>();
+        for (Tag t : o.getList("says", Tag.TAG_STRING)) says.add(t.getAsString());
+        q.says = says;
         q.at = o.getInt("at");
         q.left = o.getInt("left");
         q.progress = o.getDouble("progress");

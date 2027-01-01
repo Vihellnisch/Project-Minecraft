@@ -550,11 +550,12 @@ public final class PinkyTour {
         int[] picks = {2, 0, 1};
         for (int round = 0; round < 3; round++) {
             int at = 230 + round * 40, k = picks[round], rr = round;
-            if (w == at) grab(mc, shot + "_question_" + round);
-            if (w == at + 8) click(mc, k, "round " + rr + " answer " + k);
-            if (w == at + 20) grab(mc, shot + "_reply_" + round);
-            if (w == at + 28) click(mc, 0, "round " + rr + " continue");
+            if (w == at) click(mc, 0, "round " + rr + " skip");
+            if (w == at + 10) grab(mc, shot + "_question_" + round);
+            if (w == at + 12) click(mc, k, "round " + rr + " answer " + k);
+            if (w == at + 30) grab(mc, shot + "_reply_" + round);
         }
+        if (w == 350) click(mc, 0, "skip to the end");
         if (w == 360) grab(mc, shot + "_final");
         if (w == 368) click(mc, 0, "challenge");
         if (w == 372) onServer(server, p -> log("residence: challenged -> revealed " + scholar.revealed() + ", answers '" + PinkyData.answers(p) + "', visits "
@@ -1771,7 +1772,7 @@ public final class PinkyTour {
             log("residence: no screen for " + what);
             return;
         }
-        List<Button> bs = s.children().stream().filter(c -> c instanceof Button).map(c -> (Button) c).toList();
+        var bs = s.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.AbstractButton).map(c -> (net.minecraft.client.gui.components.AbstractButton) c).toList();
         if (index >= bs.size()) {
             log("residence: only " + bs.size() + " buttons for " + what);
             return;

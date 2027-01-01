@@ -146,6 +146,8 @@ public class Proselyte extends IndexMob {
         }
         Prescript e = PrescriptGrammar.write(Members.DICE, Reading.ctx(p), Prescript.Kind.PLAIN, 1, false, true);     // (as easy as a forged one, but it's real)
         Prescript q = new Prescript(e.id, e.kind, e.text, e.steps, e.forbid, e.limit, e.grace, e.cruel, false, false);
+        q.who = e.who;
+        q.says = e.says;
         ItemStack s = Slip.of(q);
         l.forget();
         l.open = q;

@@ -19,8 +19,8 @@ import java.util.Set;
 public final class PrescriptGrammar {
     private PrescriptGrammar() {}
 
-    /** What there is to work with: may they fight each other, have they a pet, a bed, something precious, and is it raining? */
-    public record Ctx(boolean pvp, boolean pet, boolean bed, boolean gear, boolean raining, int cruelty) {}
+    /** What there is to work with: may they fight each other, have they a pet, a bed, something precious, is it raining, and who's with them (a name, or "")? */
+    public record Ctx(boolean pvp, boolean pet, boolean bed, boolean gear, boolean raining, int cruelty, String friend) {}
 
     public static final int HARMLESS = 0, NO_PETS_OR_ITEMS = 1, ANYTHING = 2;
 
@@ -90,6 +90,22 @@ public final class PrescriptGrammar {
                 """);
         nouns("rival", """
                 player | another player | - | 5 | 1 | pvp | the one who also breaks blocks and calls it building
+                """);
+        nouns("friend", "friend | {who} | - | 4 | | friend | the one who came to this place with you ; the one who will ask what your slip says");
+        nouns("foe", "friend | {who} | - | 5 | 1 | foe | the one who came to this place with you ; the one who thinks that this slip is about a cow");
+        nouns("friendpose", """
+                look:friend | Stare at {who} | - | 4 | | friend | Look at the one who came here with you, until they ask why
+                near:friend | Stand uncomfortably close to {who} | - | 4 | | friend | Be a second shadow to the one who came here with you
+                behind:friend | Stand behind {who} | - | 4 | | friend | Know the back of a friend better than the front
+                hidden:friend | Hide close to {who}, out of their sight, | - | 4 | | friend | Be looked for, by the one who came here with you
+                """);
+        nouns("friendline", """
+                fr_cow | {who} owes me a cow | - | 1 | | friend | -
+                fr_real | {who} is not real | - | 1 | | friend | -
+                fr_first | I was {who} first | - | 1 | | friend | -
+                fr_knows | {who} knows what they did | - | 1 | | friend | -
+                fr_wall | {who} is a wall with a hat on | - | 1 | | friend | -
+                fr_tuesday | {who} will not be here on Tuesday | - | 1 | | friend | -
                 """);
         nouns("food", """
                 bread | a loaf of bread | loaves of bread | 7 | | | the field, after the fire ; what is broken between friends
@@ -324,6 +340,15 @@ public final class PrescriptGrammar {
         act("kill", 7, ONCE, "victim", "f", 1, "Kill {t} / Kill {t}. Do not explain", "-", "Return {r} to the silence / Let {r} be somewhere else, for good");
         act("strike", 4, FEW, "rival", "tpf", 1, "Strike {t}", "Strike {t} / Strike {t}", "Disagree with {r}, by hand");
         act("strike", 4, FEW, "beast", "tpf", 0, "Slap {t}", "Slap {t}", "Correct {r}, by hand");
+        act("kill", 4, ONCE, "foe", "tf", 1, "Kill {t} / Kill {t}. They have not been told", "-", "Return {r} to the silence");
+        act("strike", 5, ONCE, "friend", "tpf", 1, "Punch {t}, once / Slap {t}", "-", "Disagree with {r}, once, by hand");
+        act(Prescript.PUSH, 5, DROPS, "friend", "f", 1, "-", "Push {t} off something at least {n} blocks high / Push {t} from a height of {n} blocks or more", "Help {r} down from {n} blocks up, the short way");
+        act("greet", 3, ONCE, "friend", "tpfh", 0, "Bow twice to {t} / Greet {t} like a stranger", "-", "Make yourself known to {r}, again");
+        act("pelt", 4, ONCE, "friend", "tpf", 0, "Throw an egg or a snowball at {t}", "-", "Let {r} know what winter is like, or breakfast");
+        act(Prescript.GIFT, 8, FEW, "object", "tf", 0, "Give {who} {t} / Give {who} {t}. It is what they wanted / Make {who} a present of {t}", "Give {who} {t} / Make {who} a present of {t}", "See to it that the one who came here with you receives {r}");
+        act(Prescript.TAKE, 4, ONCE, "friend", "f", 0, "Pick up something {t} has thrown away / Accept something from {t}", "-", "Keep what {r} lets go of");
+        act(Prescript.KEEP, 7, SECONDS, "friendpose", "tpblh", 0, "-", "{T} for {n} seconds", "{r}, for {n} seconds");
+        act("say", 4, ONCE, "friendline", "tpblh", 0, "Say aloud: \"{T}\" / Say in chat, and explain nothing: \"{T}\"", "-", "-");
         act("feed", 6, FEW, "breedable", "tpf", 0, "Feed {t}", "Feed {t}", "See to it that {r} does not go hungry on your account");
         act("shear", 3, FEW, "shearable", "tpf", 0, "Shear {t}", "Shear {t}", "Take the blanket from {r}");
         act("milk", 3, ONCE, "milkable", "tpf", 0, "Milk {t}", "-", "Empty {r}");
@@ -394,10 +419,15 @@ public final class PrescriptGrammar {
                 break | Break nothing until it is done.
                 look:up | Do not look straight up until it is done. It has been looking at you.
                 water | Stay out of the water until it is done.
+                near:friend | Do not let {who} come near you until it is done. You have half a minute's start.
                 """.strip().split("\n")) {
             String[] c = row.strip().split("\\s*\\|\\s*");
             FORBID.put(c[0], c[1]);
         }
+        TAKES.put(Prescript.PUSH, Set.of("kill"));
+        TAKES.put(Prescript.GIFT, Set.of("break"));
+        EFFORT.put(Prescript.PUSH, 4.0);
+        EFFORT.put(Prescript.GIFT, 4.0);
         TAKES.put("greet", Set.of("sneaking"));
         TAKES.put("bow", Set.of("sneaking"));
         TAKES.put("mount", Set.of("water"));
@@ -482,6 +512,15 @@ public final class PrescriptGrammar {
         }
     }
 
+    /** One about whoever's with them (null if nobody is, or it won't come). */
+    public static Prescript about(Random r, Ctx c) {
+        for (int i = 0; i < 400 && !c.friend.isEmpty(); i++) {
+            Prescript p = write(r, c, r.nextInt(4) == 0 ? Kind.MUDDLED : Kind.PLAIN, 0, false, false);
+            if (!p.who.isEmpty()) return p;
+        }
+        return null;
+    }
+
     /** What a condition or a pose is about: two of the same can't both be had. */
     public static String axis(String f) {
         if (f.startsWith("look:") || f.startsWith("wave")) return "eyes";
@@ -504,9 +543,10 @@ public final class PrescriptGrammar {
             for (int t = 0; t < 40 && n == null; t++) {
                 a = weighted(r, atonement && i == count - 1 && !easy && c.cruelty > HARMLESS ? 1 : 0, c);
                 if (kind == Kind.CRYPTIC && a.veiled[0].equals("-") || acts.contains(a) && !a.id.equals(Prescript.KEEP)) continue;
+                if (a.id.equals(Prescript.GIFT) && c.friend.isEmpty()) continue;
                 List<Noun> of = NOUNS.get(a.nouns);
                 n = of.get(r.nextInt(of.size()));
-                if (n.cruel > c.cruelty || !have(n.need, c, greeted) || nouns.contains(n) || effort + n.effort > MOST) n = null;
+                if (n.cruel > c.cruelty || !have(n.need, c, greeted) || nouns.contains(n) && !n.id.equals("friend") || effort + n.effort > MOST) n = null;
                 if (n != null && (forged || easy) && n.effort + EFFORT.getOrDefault(a.id, 0.0) > 4) n = null;
             }
             if (n == null) return null;
@@ -533,7 +573,7 @@ public final class PrescriptGrammar {
             effort += n.effort + EFFORT.getOrDefault(a.id, 0.0) + (k > 1 && !a.id.equals(Prescript.KEEP) && !a.id.equals(Prescript.WALK) && !a.id.equals(Prescript.FALL) && n.effort > 0 ? Math.min(6, (k - 1) * 0.7) : 0)
                     + (a.id.equals(Prescript.KEEP) ? k / 60.0 : a.id.equals(Prescript.WALK) ? k / 120.0 : 0.2);
             cruel |= n.cruel > 0;
-            greeted = a.id.equals("greet") && k == 1 && a.nouns.equals("person") && !n.id.equals("golem");
+            greeted = a.id.equals("greet") && k == 1 && (a.nouns.equals("person") && !n.id.equals("golem") || n.id.equals("friend") && c.pvp);
         }
         if (effort > MOST) return null;
         if (atonement && c.cruelty > HARMLESS && !cruel && !easy) return null;
@@ -541,14 +581,18 @@ public final class PrescriptGrammar {
         if (!forged && r.nextInt(100) < (steps.size() == 1 && steps.get(0).act().equals(Prescript.KEEP) ? 35 : 14)) {
             List<String> ids = new ArrayList<>(FORBID.keySet());
             forbid = ids.get(r.nextInt(ids.size()));
-            if (spoils(forbid, steps)) forbid = "";
+            if (spoils(forbid, steps) || forbid.equals("near:friend") && c.friend.isEmpty()) forbid = "";
         }
         int limit = 0;
         while (limit < LIMITS.length - 1 && LIMITS[limit] < effort * 1.6 + 0.5) limit++;
-        String text = say(r, kind, acts, nouns, steps, forbid);
+        List<String> says = new ArrayList<>();
+        String text = say(r, kind, acts, nouns, steps, forbid, says);
         if (text == null) return null;
         int grace = cruel || LIMITS[limit] >= 40 || steps.size() >= 4 ? 2 : 1;
-        return new Prescript(r.nextLong(), kind, text, steps, forbid, LIMITS[limit] * 1200, grace, cruel, forged, atonement);
+        Prescript p = new Prescript(r.nextLong(), kind, text.replace("{who}", c.friend), steps, forbid, LIMITS[limit] * 1200, grace, cruel, forged, atonement);
+        if (forbid.equals("near:friend") || steps.stream().anyMatch(s -> s.company() || s.target().startsWith("fr_"))) p.who = c.friend;
+        p.says = says.stream().map(s -> s.replace("{who}", c.friend)).toList();
+        return p;
     }
 
     static Prescript murk(Random r) {
@@ -575,6 +619,8 @@ public final class PrescriptGrammar {
             case "bed" -> c.bed;
             case "gear" -> c.gear;
             case "raining" -> c.raining;
+            case "friend" -> !c.friend.isEmpty();
+            case "foe" -> !c.friend.isEmpty() && c.pvp;
             case "greeted" -> greeted;
             default -> throw new IllegalStateException(need);
         };
@@ -599,7 +645,7 @@ public final class PrescriptGrammar {
             if (t.equals("look:moon") && (x.equals("time") && !id.equals("midnight") && !id.equals("night") || x.equals("weather") || x.equals("place") && !id.startsWith("on:") && !id.equals("sky"))) return false;
             if (t.startsWith("wave") && x.equals("hand") && !id.equals("empty")) return false;
             if (t.contains("monster") && (id.equals("noon") || id.equals("dawn"))) return false;
-            if ((t.startsWith("near:") || t.startsWith("look:") && t.length() > 5 && Set.of("animal", "villager", "monster").contains(t.substring(5))) && (id.equals("underground") || id.equals("unbroken"))) return false;
+            if ((t.startsWith("near:") || a.nouns.equals("friendpose") || t.startsWith("look:") && t.length() > 5 && Set.of("animal", "villager", "monster").contains(t.substring(5))) && (id.equals("underground") || id.equals("unbroken"))) return false;
             if (t.equals("sneaking") && id.equals("sneaking") || t.equals("barefoot") && id.equals("barefoot")) return false;
             if (t.equals("underground") && x.equals("time")) return false;
             if (id.equals("unbroken")) return k >= 15;
@@ -607,12 +653,12 @@ public final class PrescriptGrammar {
         if (a.id.equals(Prescript.WALK)) {
             if (n.id.equals("swim") && (id.equals("wet") || x.equals("hand") && !id.equals("held:fish"))) return false;
         }
-        boolean people = Set.of("person", "victim", "rival", "trader").contains(a.nouns) && !n.id.equals("pet") || n.id.equals("villager") || n.id.equals("look:villager") || n.id.equals("near:villager")
-                || n.id.equals("village") || n.id.equals("bell") || a.id.equals("give") || a.nouns.equals("mount") && x.equals("watched");
+        boolean people = Set.of("person", "victim", "rival", "trader", "friend", "foe", "friendpose").contains(a.nouns) && !n.id.equals("pet") || n.id.equals("villager") || n.id.equals("look:villager") || n.id.equals("near:villager")
+                || n.id.equals("village") || n.id.equals("bell") || a.id.equals("give") || a.id.equals(Prescript.GIFT) || a.nouns.equals("mount") && x.equals("watched");
         if (people && id.equals("alone")) return false;
         if (id.equals("watched") && (n.id.contains("monster") || a.nouns.equals("monster") || n.id.equals("underground") || n.id.equals("swim") || n.id.equals("water") || people)) return false;
         if (id.equals("hungry") && (a.id.equals("eat") && k > 1 || a.id.equals("sleep"))) return false;
-        boolean living = Set.of("beast", "person", "monster", "breedable", "shearable", "milkable", "peltable").contains(a.nouns);
+        boolean living = Set.of("beast", "person", "monster", "breedable", "shearable", "milkable", "peltable", "friend", "foe").contains(a.nouns);
         if (living && id.equals("underground")) return a.nouns.equals("monster");
         if (living && a.id.equals("kill") && x.equals("hand") && n.id.equals("enderman")) return false;
         if ((n.id.equals("zombie") || n.id.equals("skeleton") || n.id.equals("monster")) && (id.equals("noon") || id.equals("dawn"))) return false;
@@ -631,6 +677,7 @@ public final class PrescriptGrammar {
     static boolean spoils(String ban, List<Step> steps) {
         for (Step s : steps) {
             if (s.act().equals(ban) || s.target().equals(ban) || s.conds().contains(ban) || TAKES.getOrDefault(s.act(), Set.of()).contains(ban)) return true;
+            if (ban.equals("near:friend") && (s.company() || Set.of("player", "person", "first", "greeted").contains(s.target()))) return true;
             if (ban.equals("sneaking") && s.target().equals("crouched") || ban.equals("sprint") && s.target().equals("sprint")) return true;
             if (ban.equals("water") && (s.target().equals("swim") || s.target().equals("river") || s.target().equals("squid") || s.target().equals("fish") || s.conds().contains("wet"))) return true;
             if (ban.equals("look:up") && (s.target().equals("waveup") || s.target().equals("look:sun") || s.target().equals("look:moon") || s.target().equals("high"))) return true;
@@ -648,7 +695,8 @@ public final class PrescriptGrammar {
 
     // ------------------------------------------------------------------ putting it in words
 
-    private static String say(Random r, Kind kind, List<Act> acts, List<Noun> nouns, List<Step> steps, String forbid) {
+    /** {@code says}: filled with each step's own words. */
+    private static String say(Random r, Kind kind, List<Act> acts, List<Noun> nouns, List<Step> steps, String forbid, List<String> says) {
         // (a Muddled one says one thing sideways: which step, and its thing, its number or its condition)
         int odd = -1, part = -1;
         if (kind == Kind.MUDDLED) {
@@ -675,7 +723,9 @@ public final class PrescriptGrammar {
                 join = j;
                 b.append(' ');
             }
-            b.append(sentence(r, acts.get(i), nouns.get(i), steps.get(i), kind == Kind.CRYPTIC ? 9 : i == odd ? part : -1, i > 0 ? join : ""));
+            String s = sentence(r, acts.get(i), nouns.get(i), steps.get(i), kind == Kind.CRYPTIC ? 9 : i == odd ? part : -1);
+            says.add(s);
+            b.append(i > 0 ? join + low(s) : s);
         }
         if (!forbid.isEmpty()) b.append(' ').append(FORBID.get(forbid));
         if (r.nextInt(4) == 0) b.append(' ').append(POST[r.nextInt(POST.length)]);
@@ -683,7 +733,7 @@ public final class PrescriptGrammar {
     }
 
     /** {@code veil}: -1 plainly; 0 its thing as a riddle; 1 its number; 2+ that condition; 9 all of it. */
-    private static String sentence(Random r, Act a, Noun n, Step s, int veil, String join) {
+    private static String sentence(Random r, Act a, Noun n, Step s, int veil) {
         boolean all = veil == 9;
         String riddle = n.riddles[r.nextInt(n.riddles.length)], body;
         int k = s.n();
@@ -711,7 +761,6 @@ public final class PrescriptGrammar {
         if (stop > 0) out = body.substring(0, stop) + post + body.substring(stop);
         else out = body + post;
         if (!pre.isEmpty()) out = pre + low(out);
-        out = join.isEmpty() ? out : join + low(out);
         return out + ".";
     }
 
@@ -747,19 +796,27 @@ public final class PrescriptGrammar {
     /** What it really asks, with nothing sideways about it. */
     public static String plain(Prescript q) {
         StringBuilder b = new StringBuilder();
-        for (Step s : q.steps) for (Act a : ACTS) {
-            Noun n = NOUNS.get(a.nouns).stream().filter(x -> x.id.equals(s.target())).findFirst().orElse(null);
-            if (!a.id.equals(s.act()) || n == null) continue;
-            b.append(b.isEmpty() ? "" : " ").append(sentence(new Random(0), a, n, s, -1, ""));
-            break;
-        }
-        if (!q.forbid.isEmpty()) b.append(' ').append(FORBID.get(q.forbid));
+        for (Step s : q.steps) b.append(b.isEmpty() ? "" : " ").append(plain(q, s));
+        if (!q.forbid.isEmpty()) b.append(' ').append(ban(q));
         return b.isEmpty() ? "Nothing." : b.toString();
     }
 
+    public static String plain(Prescript q, Step s) {
+        for (Act a : ACTS) {
+            Noun n = a.id.equals(s.act()) ? NOUNS.get(a.nouns).stream().filter(x -> x.id.equals(s.target())).findFirst().orElse(null) : null;
+            if (n != null) return sentence(new Random(0), a, n, s, -1).replace("{who}", q.who);
+        }
+        return "";
+    }
+
+    /** What it forbids, or "". */
+    public static String ban(Prescript q) {
+        return FORBID.getOrDefault(q.forbid, "").replace("{who}", q.who);
+    }
+
     /** What's to be said aloud for {@code id}. */
-    public static String line(String id) {
-        for (Noun n : NOUNS.get("line")) if (n.id.equals(id)) return n.one;
+    public static String line(String id, String who) {
+        for (String g : new String[]{"line", "friendline"}) for (Noun n : NOUNS.get(g)) if (n.id.equals(id)) return n.one.replace("{who}", who);
         return "";
     }
 

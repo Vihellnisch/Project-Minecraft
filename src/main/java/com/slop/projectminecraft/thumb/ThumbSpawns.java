@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Where the Thumb turns up. Squads of two or three Soldati now and then, at night or round villages (more often the more
+ * Where the Thumb turns up. One or two Soldati now and then, at night or round villages (more often the more
  * Infractions you have; from 3 by day as well), none on Peaceful or in a boss fight. Lei Heng himself at 5 ({@link #arrive}).
  * And now and then in a village, the Middle and the Thumb come to blows ({@link #brawl}): they fight each other, not you, and
  * what they kill of each other drops nothing (nor does any Middle or Thumb mob no player had a hand in killing).
@@ -40,8 +40,9 @@ public final class ThumbSpawns {
 
     static final Map<UUID, UUID> HUNTING = new HashMap<>();
     static final Map<UUID, Long> NEXT = new HashMap<>();
-    /** (No new squad for a player till then: 5 minutes after one at 0 Infractions, down to 2½ at 5.) */
+    /** (No new squad for a player, or whoever's with them, till then.) */
     static final Map<UUID, Long> SQUAD_NEXT = new HashMap<>();
+    static final int BETWEEN = 6000;
 
     static boolean night(Level level) {
         long t = level.getServer().overworld().getDayTime() % 24000L;
@@ -69,9 +70,10 @@ public final class ThumbSpawns {
             if (!level.getEntitiesOfClass(ThumbSoldato.class, p.getBoundingBox().inflate(64), s -> !s.support).isEmpty()) continue;
             Vec3 at = hiddenSpot(level, p, 20, 32);
             if (at == null) continue;
-            int n = 2 + level.random.nextInt(2);
+            int n = 1 + level.random.nextInt(2);
             squad(level, at, n, null, p);
-            SQUAD_NEXT.put(p.getUUID(), level.getGameTime() + 6000L - inf * 600L);
+            // (one squad for the lot of them: friends together don't get one each)
+            for (ServerPlayer o : level.players()) if (o.distanceToSqr(p) < 96 * 96) SQUAD_NEXT.put(o.getUUID(), level.getGameTime() + BETWEEN);
             ProjectMinecraft.LOGGER.debug("Thumb: {} Soldati near {} (infractions {})", n, p.getName().getString(), inf);
         }
     }

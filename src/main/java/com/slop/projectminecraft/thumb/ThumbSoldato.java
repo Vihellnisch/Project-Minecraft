@@ -74,6 +74,10 @@ public class ThumbSoldato extends Monster {
     /** Called in by Lei Heng mid-fight: striking or killing it is no Infraction. */
     public boolean support;
     int regola, stabs, stateTicks, greetCooldown = 40, lungeCooldown = 60;
+    /** Ticks since a blow landed either way, and out of reach or sight of whom he's after; till when he's had enough of them. */
+    int chasing, lost, restUntil;
+    /** From letting somebody go to minding them again, unless they hit him. */
+    static final int REST = 1200;
     @Nullable Player greeted;
 
     public ThumbSoldato(EntityType<? extends ThumbSoldato> type, Level level) {
@@ -152,6 +156,7 @@ public class ThumbSoldato extends Monster {
     /** Whether he comes for {@code p} on sight: from 3 Infractions, unless they outrank him (then only at 5). */
     public boolean hostileTo(Player p) {
         if (p.isCreative() || p.isSpectator()) return false;
+        if (tickCount < restUntil) return false;
         int inf = Respect.infractions(p);
         return inf >= Respect.MAX || inf >= Respect.ON_SIGHT && Respect.rank(p) <= rank();
     }
@@ -214,6 +219,30 @@ public class ThumbSoldato extends Monster {
         LivingEntity was = getTarget();
         super.setTarget(t);
         if (was == null && getTarget() instanceof Player) shout("attack", false);
+        if (was != getTarget()) chasing = lost = 0;
+    }
+
+    /** Somebody who runs for it gets away: too long with no blow landed, or too far off or out of sight (not with Lei Heng there to see). */
+    private void tire() {
+        if (!(getTarget() instanceof Player p) || support || brawl) return;
+        chasing += 10;
+        lost = distanceToSqr(p) > 16 * 16 || !hasLineOfSight(p) ? lost + 10 : Math.max(0, lost - 20);
+        if (lost < 100 && chasing < Config.SOLDATO_CHASE.get() * 20 || com.slop.projectminecraft.identity.ThreadRuns.ofRun(this) || ThumbSpawns.near(this, 48) != null) return;
+        for (ThumbSoldato s : level().getEntitiesOfClass(ThumbSoldato.class, getBoundingBox().inflate(16), s -> s.isAlive() && s.getTarget() == p && (s == this || s.chasing >= 60))) s.letGo();
+        shout("leave", true);
+        ProjectMinecraft.LOGGER.debug("Soldato lets {} go ({} ticks without a blow, {} out of reach)", p.getName().getString(), chasing, lost);
+    }
+
+    void letGo() {
+        targetSelector.getAvailableGoals().forEach(g -> {
+            if (g.isRunning()) g.stop();                                     // (or the goal hands him the same one back)
+        });
+        setTarget(null);
+        setLastHurtByMob(null);
+        offended = null;
+        visiting = null;
+        restUntil = tickCount + REST;
+        getNavigation().stop();
     }
 
     // ------------------------------------------------------------------ the rifle
@@ -235,6 +264,7 @@ public class ThumbSoldato extends Monster {
         if (state() != IDLE) return false;
         boolean burning = ++stabs % 3 == 0;
         boolean hit = strike(target, burning ? 1.2f : 1f);
+        if (hit) chasing = lost = 0;
         if (hit && target instanceof LivingEntity le && level() instanceof ServerLevel sl) {
             if (burning) {
                 // Burning Stab: the propellant lit as the bayonet goes in
@@ -259,7 +289,9 @@ public class ThumbSoldato extends Monster {
     public boolean hurt(DamageSource src, float amount) {
         if (!level().isClientSide && state() == RELOAD) amount *= 1.25f;            // caught with the cylinder open
         if (!level().isClientSide && (state() == TIP || state() == SALUTE) && src.getEntity() instanceof LivingEntity) setState(IDLE);
-        return super.hurt(src, amount);
+        boolean hurt = super.hurt(src, amount);
+        if (hurt && src.getEntity() instanceof Player) chasing = lost = restUntil = 0;
+        return hurt;
     }
 
     // ------------------------------------------------------------------ manners
@@ -274,6 +306,7 @@ public class ThumbSoldato extends Monster {
         }
         if (state() == RELOAD && stateTicks % 8 == 4) playSound(ModSounds.THUMB_CYLINDER.get(), 0.8f, 1.2f);
         lungeCooldown--;
+        if (tickCount % 10 == 0) tire();
         if (--greetCooldown > 0 || tickCount % 10 != 0 || state() != IDLE || getTarget() != null) return;
         Player p = level().getNearestPlayer(this, 6);
         if (p == null || p.isSpectator() || p.isCreative() && !Boolean.getBoolean("projectminecraft.tour")) return;
@@ -466,6 +499,7 @@ public class ThumbSoldato extends Monster {
                 swing(net.minecraft.world.InteractionHand.MAIN_HAND);
                 t.invulnerableTime = 0;
                 if (strike(t, 1.6f)) {
+                    chasing = lost = 0;
                     ToadEffects.addTremor(t, 1);
                     ToadEffects.tremorBurst(t, ThumbSoldato.this);
                     t.knockback(0.6, -dir.x, -dir.z);
@@ -496,7 +530,7 @@ public class ThumbSoldato extends Monster {
 
         @Nullable
         Player marked() {
-            return level().getNearestPlayer(getX(), getY(), getZ(), 14, e -> e instanceof Player p && !p.isCreative() && !p.isSpectator()
+            return tickCount < restUntil ? null : level().getNearestPlayer(getX(), getY(), getZ(), 14, e -> e instanceof Player p && !p.isCreative() && !p.isSpectator()
                     && Respect.infractions(p) >= 1 && Respect.infractions(p) < Respect.ON_SIGHT);
         }
 

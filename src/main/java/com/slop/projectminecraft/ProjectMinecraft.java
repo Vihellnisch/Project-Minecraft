@@ -126,6 +126,7 @@ public class ProjectMinecraft {
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.GiftSlots.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.MouthSlot.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.AbnoGear.class);
+        NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.DamageGuard.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.RifleSling.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.DarkFlame.class);
         NeoForge.EVENT_BUS.register(com.slop.projectminecraft.abno.Fragile.class);

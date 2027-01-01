@@ -354,7 +354,107 @@ public final class PrescriptTrial {
         ALL.set(ALL.size() - 1, new Trial("ban water", List.of(step("keep", "any", 60)), "water", false, 130, PrescriptTrial::pool, (m, k) -> {}, (p, k) -> {}));
         // every act there is, not done
         for (String a : PrescriptGrammar.asked().keySet())
-            if (!a.equals("cond") && !a.equals("forbid")) ALL.add(new Trial("undone " + a, List.of(step(a, PrescriptGrammar.asked().get(a).iterator().next(), 1)), "", false, 6, NOTHING, (m, k) -> {}, (p, k) -> {}));
+            if (!a.equals("cond") && !a.equals("forbid") && !java.util.Set.of(Prescript.PUSH, Prescript.GIFT, Prescript.TAKE).contains(a)) ALL.add(new Trial("undone " + a, List.of(step(a, PrescriptGrammar.asked().get(a).iterator().next(), 1)), "", false, 6, NOTHING, (m, k) -> {}, (p, k) -> {}));
+    }
+
+    /** The first of those about somebody else: {@code Second}, who stands before them ({@link TogetherScenes#join}). */
+    public static final int FRIENDS = ALL.size();
+
+    static ServerPlayer second(ServerPlayer p, double ahead) {
+        ServerPlayer q = TogetherScenes.HERE.get("Second");
+        if (q == null) q = TogetherScenes.join(p.server, "Second", o.add(0, 0, ahead), 180);
+        q.teleportTo(p.serverLevel(), o.x, o.y, o.z + ahead, 180, 0);
+        q.setYHeadRot(180);
+        q.setHealth(20);
+        q.getInventory().clearContent();
+        q.invulnerableTime = 0;
+        q.fallDistance = 0;
+        return q;
+    }
+
+    static ServerPlayer second() {
+        return TogetherScenes.HERE.get("Second");
+    }
+
+    private static void friends(String name, boolean obeyed, int most, Step s, String ban, Consumer<ServerPlayer> set, BiConsumer<Minecraft, Integer> act, BiConsumer<ServerPlayer, Integer> late) {
+        ALL.add(new Trial("friend: " + name, List.of(s), ban, obeyed, most, set, act, late));
+    }
+
+    static {
+        // (nobody can be hurt in their first three seconds in a world: so the one to be hit has been there a while)
+        friends("greet", true, 60, step("greet", "friend", 1), "", p -> second(p, 2.5), (m, k) -> bows(m, k, 14, 22), (p, k) -> {});
+        friends("pelt", true, 60, step("pelt", "friend", 1), "", p -> {
+            second(p, 3);
+            hold(p, new ItemStack(Items.SNOWBALL, 4));
+        }, (m, k) -> {
+            if (k == 12) m.gameMode.useItem(m.player, InteractionHand.MAIN_HAND);
+        }, (p, k) -> {});
+        friends("gift, picked up", true, 120, step("gift", "flower", 2), "", p -> {
+            second(p, 3);
+            hold(p, new ItemStack(Items.POPPY, 2));
+        }, (m, k) -> {
+            if (k == 10 || k == 14) m.player.drop(false);
+        }, (p, k) -> {
+            if (k == 40) for (ItemEntity e : p.level().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(8))) e.teleportTo(second().getX(), second().getY(), second().getZ());
+        });
+        friends("gift, left lying", false, 90, step("gift", "flower", 1), "", p -> {
+            second(p, 7);
+            hold(p, new ItemStack(Items.POPPY, 2));
+        }, (m, k) -> {
+            if (k == 10) m.player.drop(false);
+        }, (p, k) -> {});
+        friends("take", true, 120, step("take", "friend", 1), "", p -> second(p, 3).getInventory().add(new ItemStack(Items.DIRT, 3)), (m, k) -> {}, (p, k) -> {
+            if (k == 10) second().drop(new ItemStack(Items.DIRT), false, true);
+            if (k == 50) for (ItemEntity e : p.level().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(8))) e.teleportTo(p.getX(), p.getY(), p.getZ());
+        });
+        friends("take, but it's your own", false, 90, step("take", "friend", 1), "", p -> {
+            second(p, 3);
+            hold(p, new ItemStack(Items.DIRT, 3));
+        }, (m, k) -> {
+            if (k == 10) m.player.drop(false);
+        }, (p, k) -> {
+            if (k == 55) for (ItemEntity e : p.level().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(8))) e.teleportTo(p.getX(), p.getY(), p.getZ());
+        });
+        friends("say", true, 60, step("say", "fr_cow", 1), "", p -> second(p, 3), (m, k) -> {
+            if (k == 12) m.player.connection.sendChat("second OWES me a cow!!");
+        }, (p, k) -> {});
+        friends("stare", true, 90, step("keep", "look:friend", 2), "", p -> second(p, 6), (m, k) -> {}, (p, k) -> {});
+        friends("stand close", true, 90, step("keep", "near:friend", 2), "", p -> second(p, 3), (m, k) -> {}, (p, k) -> {});
+        friends("stand close, from far off", false, 90, step("keep", "near:friend", 2), "", p -> second(p, 8), (m, k) -> {}, (p, k) -> {});
+        friends("stand behind", true, 90, step("keep", "behind:friend", 2), "", p -> second(p, 3), (m, k) -> {}, (p, k) -> {
+            second().setYHeadRot(0);
+        });
+        friends("stand behind, but before", false, 90, step("keep", "behind:friend", 2), "", p -> second(p, 3), (m, k) -> {}, (p, k) -> second().setYHeadRot(180));
+        friends("hide", true, 90, step("keep", "hidden:friend", 2), "", p -> {
+            second(p, 5);
+            for (int x = -3; x <= 3; x++) for (int y = 0; y <= 4; y++) put(p, x, y, 3, Blocks.STONE.defaultBlockState());
+        }, (m, k) -> {}, (p, k) -> {});
+        friends("hide, in the open", false, 90, step("keep", "hidden:friend", 2), "", p -> second(p, 5), (m, k) -> {}, (p, k) -> {});
+        friends("punch", true, 60, step("strike", "friend", 1), "", p -> second(p, 2.5), (m, k) -> {
+            if (k == 20) hit(m);
+        }, (p, k) -> {});
+        friends("push off something", true, 60, step("push", "friend", 4), "", p -> second(p, 2.5), (m, k) -> {
+            if (k == 20) hit(m);
+        }, (p, k) -> {
+            if (k == 30) second().causeFallDamage(4.5f, 1, p.damageSources().fall());
+        });
+        friends("push, too low", false, 60, step("push", "friend", 4), "", p -> second(p, 2.5), (m, k) -> {
+            if (k == 20) hit(m);
+        }, (p, k) -> {
+            if (k == 30) second().causeFallDamage(3, 1, p.damageSources().fall());
+        });
+        friends("they fell by themselves", false, 60, step("push", "friend", 4), "", p -> second(p, 4), (m, k) -> {}, (p, k) -> {
+            if (k == 30) second().causeFallDamage(4.5f, 1, p.damageSources().fall());
+        });
+        friends("ban near, once the start's over", false, 130, step("keep", "any", 60), "near:friend", p -> second(p, 9), (m, k) -> {}, (p, k) -> {
+            if (k == 5 && PrescriptTracker.live(p).open != null) PrescriptTracker.live(p).sinceRead = 590;
+            if (k == 40) second().teleportTo(p.serverLevel(), o.x, o.y, o.z + 3, 180, 0);
+        });
+        friends("kill", true, 60, step("kill", "friend", 1), "", p -> second(p, 2.5), (m, k) -> {
+            if (k == 20) hit(m);
+        }, (p, k) -> {
+            if (k == 15) second().setHealth(0.5f);
+        });
     }
 
     static void swallow(Minecraft m, int k) {
@@ -415,6 +515,8 @@ public final class PrescriptTrial {
         l.helping = null;
         l.way = null;
         l.open = new Prescript(1000 + at, Prescript.Kind.PLAIN, "trial", steps, ban, limit, 1, false, false, false);
+        if (ban.equals("near:friend") || steps.stream().anyMatch(s -> s.company() || s.target().startsWith("fr_"))) l.open.who = "Second";
+        l.open.says = steps.stream().map(s -> PrescriptGrammar.plain(l.open, s)).toList();
         l.read = true;
         l.place = java.util.Set.of();
         IndexData.edit(p, d -> d.putInt("karma", 0));
@@ -466,6 +568,7 @@ public final class PrescriptTrial {
             at++;
             t = -1;
             release(mc);
+            if (at >= to) server.execute(() -> TogetherScenes.leave(server, "Second"));
             if (at >= to) ProjectMinecraft.LOGGER.info("TOUR trials {} to {}: {} as they should be, {} not", from, to, good, bad);
         }
         return at >= to;

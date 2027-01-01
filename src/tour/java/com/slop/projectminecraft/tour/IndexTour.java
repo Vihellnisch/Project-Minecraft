@@ -56,6 +56,8 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
  * index_world: distorted Yan with his claws chained to him, then behind them; the Proxies and their Proselytes at night; the blindfold
  * and each length of cloak on a player.
  * index_prescripts_a, _b: every kind of act a Prescript asks, done and left undone, and every ban broken (index/PrescriptTrial).
+ * index_prescripts_c: those about another player. index_patch: 1.5.1's own: the tab, Jia Qiu's event screen;
+ * index_patch_chase: Soldati who let you go (index/PatchScenes).
  * index_members: joining, the ways a slip comes, both slots, leaving. index_karma: each level of Karma (index/IndexScenes).
  * index_esther, index_hubert, index_gloria: every move of theirs, locked and unlocked (frames for GIFs, run-tour/frames). index_walk:
  * a Proxy and six Proselytes, and what they've orders to do about whoever they pass. index_hunt: Karma 80 and 100 (index/ProxyScenes).
@@ -86,6 +88,9 @@ public final class IndexTour {
         STOPS.add(new Stop("index_world", 420));
         STOPS.add(new Stop("index_prescripts_a", 4000));
         STOPS.add(new Stop("index_prescripts_b", 4000));
+        STOPS.add(new Stop("index_prescripts_c", 3000));
+        STOPS.add(new Stop("index_patch", com.slop.projectminecraft.index.PatchScenes.LENGTH));
+        STOPS.add(new Stop("index_patch_chase", com.slop.projectminecraft.index.PatchScenes.CHASE));
         STOPS.add(new Stop("index_members", IndexScenes.MEMBERS));
         STOPS.add(new Stop("index_karma", IndexScenes.KARMA));
         for (String n : Proxy.WHO) STOPS.add(new Stop("index_" + n, ProxyScenes.length(n)));
@@ -211,7 +216,10 @@ public final class IndexTour {
         if (s.name.equals("index_turn")) turn(mc, w, shot);
         if (s.name.equals("index_world")) world(mc, server, w, shot);
         if (s.name.equals("index_prescripts_a") && PrescriptTrial.run(mc, server, 0, 28)) skip(s, w);
-        if (s.name.equals("index_prescripts_b") && PrescriptTrial.run(mc, server, 28, 999)) skip(s, w);
+        if (s.name.equals("index_prescripts_b") && PrescriptTrial.run(mc, server, 28, PrescriptTrial.FRIENDS)) skip(s, w);
+        if (s.name.equals("index_prescripts_c") && PrescriptTrial.run(mc, server, PrescriptTrial.FRIENDS, 999)) skip(s, w);
+        if (s.name.equals("index_patch_chase")) com.slop.projectminecraft.index.PatchScenes.chase(server, w);
+        if (s.name.equals("index_patch")) com.slop.projectminecraft.index.PatchScenes.run(mc, server, w, n -> grab(mc, shot + "_" + n));
         if (s.name.equals("index_members")) IndexScenes.members(mc, server, w, n -> grab(mc, shot + "_" + n));
         for (String n : Proxy.WHO) if (s.name.equals("index_" + n)) ProxyScenes.moves(mc, server, w, n, shot);
         if (s.name.equals("index_walk")) ProxyScenes.walk(mc, server, w, n -> grab(mc, shot + "_" + n));

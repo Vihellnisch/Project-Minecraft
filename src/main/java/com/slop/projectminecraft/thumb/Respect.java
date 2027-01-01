@@ -30,7 +30,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * <li>0: the Soldati leave you be; bow to one (crouch, facing him, close) and he tips his hat.</li>
  * <li>1-2: the one you offended and his squad punish you on the spot; the rest stand and watch you.</li>
  * <li>3-4: every Soldato comes for you on sight (the Capo has heard your name).</li>
- * <li>5: Lei Heng comes himself ({@link ThumbSpawns#arrive}), until you've beaten him once; after that only a Tigermark Round calls him.</li>
+ * <li>5: Lei Heng comes himself ({@link ThumbSpawns#arrive}), until you've beaten him once; after that only a Tigermark Round calls him,
+ * and the Infractions stay at 0, as the Middle's grudge does: his Soldati still turn up, but only fight back.</li>
  * </ul>
  * Your rank (the best Thumb Badge you carry, {@link #rank}): Soldati below it salute you and never start a fight short of 5.
  * Also kept here: {@code debt} (Lei Heng owes you one, phase 5) and {@code beaten}.
@@ -49,7 +50,7 @@ public final class Respect {
     }
 
     public static int infractions(Player p) {
-        return data(p).getInt("infractions");
+        return beaten(p) ? 0 : data(p).getInt("infractions");
     }
 
     public static boolean debt(Player p) {
@@ -82,7 +83,7 @@ public final class Respect {
 
     /** Puts {@code n} Infractions on you (an insult today), with the warnings for each level and Lei Heng at the top. */
     public static void offend(ServerPlayer p, int n, String why) {
-        if (n <= 0 || p.isCreative()) return;
+        if (n <= 0 || p.isCreative() || beaten(p)) return;
         int before = infractions(p), to = Math.min(MAX, before + n);
         long today = day(p.level());
         edit(p, t -> {
@@ -112,7 +113,10 @@ public final class Respect {
     }
 
     public static void setBeaten(ServerPlayer p, boolean beaten) {
-        edit(p, t -> t.putBoolean("beaten", beaten));
+        edit(p, t -> {
+            t.putBoolean("beaten", beaten);
+            if (beaten) t.putInt("infractions", 0);
+        });
     }
 
     static void warn(ServerPlayer p, int level) {

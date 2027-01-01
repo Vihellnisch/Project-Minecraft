@@ -58,9 +58,10 @@ public final class FingerAdvancements {
     public static void thumb(ServerPlayer p) {
         CompoundTag t = p.getData(Respect.DATA);
         int n = Respect.infractions(p), wins = t.getInt("wins"), spares = t.getInt("spares");
-        grant(p, n > 0, "thumb/slight");
-        grant(p, n >= Respect.ON_SIGHT, "thumb/sight");
-        grant(p, n >= Respect.MAX, "thumb/five");
+        boolean beaten = Respect.beaten(p);                                          // (no Infractions to be had after that)
+        grant(p, n > 0 || beaten, "thumb/slight");
+        grant(p, n >= Respect.ON_SIGHT || beaten, "thumb/sight");
+        grant(p, n >= Respect.MAX || beaten, "thumb/five");
         grant(p, wins > 0, "thumb/finish");
         grant(p, spares > 0, "thumb/spare");
         grant(p, wins + spares > 1, "thumb/round");

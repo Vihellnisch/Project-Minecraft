@@ -16,17 +16,24 @@ public final class Prescript {
 
     /**
      * {@code act} done to {@code target}, {@code n} times (or for so many seconds: {@link #KEEP}; or so many blocks: {@link #WALK}; or
-     * at least so much at once: {@link #FALL}), with every one of {@code conds} true as it's done.
+     * at least so much at once: {@link #FALL}, {@link #PUSH}), with every one of {@code conds} true as it's done.
      */
     public record Step(String act, String target, int n, List<String> conds) {
         /** How much {@link #progress} finishes it. */
         double goal() {
-            return act.equals(KEEP) ? n * 20.0 : act.equals(FALL) ? 1 : n;
+            return act.equals(KEEP) ? n * 20.0 : act.equals(FALL) || act.equals(PUSH) ? 1 : n;
+        }
+
+        /** Whether it takes the friend it names ({@link Prescript#who}) being there. */
+        boolean company() {
+            return act.equals(GIFT) || act.equals(PUSH) || act.equals(TAKE) || target.endsWith("friend");
         }
     }
 
     /** Acts that aren't counted one by one: a fact kept true, ground covered, a fall. */
     public static final String KEEP = "keep", WALK = "walk", FALL = "fall", GO = "go";
+    /** With somebody else: shoved off something, given a thing, a thing of theirs taken up. */
+    public static final String PUSH = "push", GIFT = "gift", TAKE = "take";
     /** A condition of a {@link #KEEP}: let it slip and it starts over. */
     public static final String UNBROKEN = "unbroken";
 
@@ -40,6 +47,10 @@ public final class Prescript {
     public final int limit;
     public final int grace;
     public final boolean cruel, forged, atonement;
+
+    /** The other player it's about (their name), or ""; and each step in the slip's own words. */
+    public String who = "";
+    public List<String> says = List.of();
 
     public int at, left;
     public double progress;
@@ -62,6 +73,11 @@ public final class Prescript {
         return state == State.OPEN;
     }
 
+    /** Whether anything still to be done takes {@link #who} being there. */
+    public boolean company() {
+        return !who.isEmpty() && steps.subList(Math.min(at, steps.size()), steps.size()).stream().anyMatch(Step::company);
+    }
+
     public Step step() {
         return at < steps.size() ? steps.get(at) : null;
     }
@@ -75,7 +91,7 @@ public final class Prescript {
         }
         Step s = step();
         if (s == null || !s.act.equals(act) || !s.target.equals("any") && !tags.contains(s.target) || !holds(s, facts)) return false;
-        if (act.equals(FALL) && amount < s.n) return false;
+        if ((act.equals(FALL) || act.equals(PUSH)) && amount < s.n) return false;
         progress += act.equals(WALK) ? amount : 1;
         settle();
         return true;

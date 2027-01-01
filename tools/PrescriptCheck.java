@@ -2,6 +2,7 @@ import com.slop.projectminecraft.index.Prescript;
 import com.slop.projectminecraft.index.Prescript.Step;
 import com.slop.projectminecraft.index.PrescriptGrammar;
 import com.slop.projectminecraft.index.PrescriptGrammar.Ctx;
+import com.slop.projectminecraft.index.PrescriptHints;
 import java.util.*;
 import java.util.stream.*;
 
@@ -48,7 +49,9 @@ public class PrescriptCheck {
     }
 
     static Prescript copy(Prescript p) {
-        return new Prescript(p.id, p.kind, p.text, p.steps, p.forbid, p.limit, p.grace, p.cruel, p.forged, p.atonement);
+        Prescript q = new Prescript(p.id, p.kind, p.text, p.steps, p.forbid, p.limit, p.grace, p.cruel, p.forged, p.atonement);
+        q.who = p.who;
+        return q;
     }
 
     static void check(Prescript p) {
@@ -63,7 +66,7 @@ public class PrescriptCheck {
             if (impossible(f)) bad("impossible together", p);
             int at = q.at;
             for (int i = 0; i < 1300 && q.open() && q.at == at; i++) {
-                if (!s.act().equals("keep") && !s.act().equals("go")) q.offer(s.act(), Set.of(s.target()), s.act().equals("walk") ? 0.2 : s.act().equals("fall") ? s.n() + 0.5 : 1, f);
+                if (!s.act().equals("keep") && !s.act().equals("go")) q.offer(s.act(), Set.of(s.target()), s.act().equals("walk") ? 0.2 : s.act().equals("fall") || s.act().equals("push") ? s.n() + 0.5 : 1, f);
                 if (q.open() && q.at == at) q.tick(f);
             }
         }
@@ -109,7 +112,7 @@ public class PrescriptCheck {
         long seed = a.length > 0 ? Long.parseLong(a[0]) : 1;
         int samples = a.length > 1 ? Integer.parseInt(a[1]) : 0;
         Random r = new Random(seed);
-        Ctx full = new Ctx(true, true, true, true, true, PrescriptGrammar.ANYTHING);
+        Ctx full = new Ctx(true, true, true, true, true, PrescriptGrammar.ANYTHING, "Steve");
         if (samples > 0) {
             for (int i = 1; i <= samples; i++) {
                 Prescript p = PrescriptGrammar.write(r, full);
@@ -119,13 +122,23 @@ public class PrescriptCheck {
         }
         Map<String, Integer> kinds = new TreeMap<>(), texts = new HashMap<>(), acts = new TreeMap<>(), limits = new TreeMap<>(), counts = new TreeMap<>();
         Set<String> pieces = new HashSet<>();
-        int cruel = 0;
+        int cruel = 0, friends = 0;
+        Set<String> silent = new TreeSet<>();
         for (int i = 0; i < 10000; i++) {
-            Ctx c = i % 5 == 0 ? new Ctx(false, false, false, false, false, i / 5 % 3) : full;
+            Ctx c = i % 5 == 0 ? new Ctx(false, false, false, false, false, i / 5 % 3, "") : full;
             Prescript p = i % 40 < 3 && i % 2 == 0 && i % 80 >= 40 || i % 40 == 1 ? PrescriptGrammar.write(r, c, Prescript.Kind.PLAIN, 0, true, false) : i % 40 == 2 ? PrescriptGrammar.write(r, c, Prescript.Kind.PLAIN, 0, false, true) : PrescriptGrammar.write(r, c);
             check(p);
             english(p);
-            if (c != full && (p.text.contains("your own") || p.steps.toString().contains("player") || p.steps.toString().contains("rain"))) bad("asks for what they haven't got", p);
+            if (c != full && (p.text.contains("your own") || p.steps.toString().contains("player") || !p.who.isEmpty() || p.steps.toString().contains("friend") || p.steps.toString().contains("fr_") || p.steps.toString().contains("rain"))) bad("asks for what they haven't got", p);
+            if (p.text.contains("Steve") && p.who.isEmpty()) bad("names somebody it isn't about", p);
+            if (p.says.size() != p.steps.size()) bad("a step without its words", p);
+            if (!p.who.isEmpty()) friends++;
+            for (Prescript.Kind k : List.of(p.kind)) for (Step s : p.steps) {
+                if (PrescriptGrammar.plain(p, s).isEmpty()) bad("a step with no plain words", p);
+                if (PrescriptHints.counts(s).isEmpty() && !s.conds().isEmpty()) silent.add(s.act() + ":" + s.target() + " " + s.conds());
+                String h = PrescriptHints.counts(s) + PrescriptHints.amiss(s, Set.of());
+                if (h.contains("{") || h.contains("null")) bad("a hint with a hole in it", p);
+            }
             if (c.cruelty() == 0 && p.cruel) bad("cruel where it may not be", p);
             kinds.merge(p.kind + "", 1, Integer::sum);
             texts.merge(p.text, 1, Integer::sum);
@@ -137,7 +150,7 @@ public class PrescriptCheck {
             }
             if (p.cruel) cruel++;
         }
-        System.out.println("kinds " + kinds + "\nsteps " + counts + "\nlimits " + limits + "\nacts " + acts.size() + " " + acts + "\nacts x things used " + pieces.size() + ", cruel " + cruel);
+        System.out.println("kinds " + kinds + "\nsteps " + counts + "\nlimits " + limits + "\nacts " + acts.size() + " " + acts + "\nacts x things used " + pieces.size() + ", cruel " + cruel + ", about a friend " + friends + " (of 8000 with one there)\nhints with nothing to say about a condition " + silent);
         System.out.println("different texts " + texts.size() + " of 10000; most repeated " + texts.entrySet().stream().max(Map.Entry.comparingByValue()).get());
         int all = PrescriptGrammar.asked().entrySet().stream().filter(e -> !e.getKey().equals("cond") && !e.getKey().equals("forbid")).mapToInt(e -> e.getValue().size()).sum();
         System.out.println("things it can ask " + all);

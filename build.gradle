@@ -48,6 +48,11 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    // (apart from the tours: those need a client)
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
 }
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.
@@ -66,6 +71,7 @@ neoForge {
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
 
     addModdingDependenciesTo(sourceSets.tour)
+    addModdingDependenciesTo(sourceSets.gametest)
 
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
@@ -112,6 +118,9 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            loadedMods = [mods.maybeCreate('withTests')]
+            gameDirectory = project.file('run-tests')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -126,6 +135,7 @@ neoForge {
 
         // applies to all the run configs above
         configureEach {
+            if (name != 'gameTestServer') loadedMods = [mods.maybeCreate(project.mod_id)]
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
             // "SCAN": For mods scan.
@@ -147,6 +157,10 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
             sourceSet(sourceSets.tour)
+        }
+        withTests {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
 }

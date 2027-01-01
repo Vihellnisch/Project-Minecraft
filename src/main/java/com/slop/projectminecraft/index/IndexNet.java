@@ -2,6 +2,7 @@ package com.slop.projectminecraft.index;
 
 import com.slop.projectminecraft.ProjectMinecraft;
 import io.netty.buffer.ByteBuf;
+import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -74,6 +75,39 @@ public final class IndexNet {
         }
     }
 
+    /** (Set by the client: the tab at the edge of the screen.) */
+    public static Consumer<Track> showTrack;
+
+    /**
+     * How the open Prescript stands: each step in the slip's words, which they're on and how much of it is done ({@code goal}: 0 if it's
+     * done all at once), ticks left of how many, what the margin lets on, and whether the step they're on
+     * has been written over in plain words ({@link PrescriptHints}).
+     */
+    public record Track(int state, List<String> steps, int at, int have, int goal, int unit, int left, int limit, String ban, List<String> hints, boolean plainly) implements CustomPacketPayload {
+        public static final int OPEN = 0, OBEYED = 1, FAILED = 2, GONE = 3;
+        public static final int TIMES = 0, SECONDS = 1, BLOCKS = 2;
+        public static final Type<Track> TYPE = new Type<>(ProjectMinecraft.id("index_track"));
+        private static final StreamCodec<ByteBuf, List<String>> LINES = ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list());
+        public static final StreamCodec<ByteBuf, Track> CODEC = StreamCodec.of((b, t) -> {
+            for (int i : new int[]{t.state, t.at, t.have, t.goal, t.unit, t.left, t.limit}) ByteBufCodecs.VAR_INT.encode(b, i);
+            LINES.encode(b, t.steps);
+            ByteBufCodecs.STRING_UTF8.encode(b, t.ban);
+            LINES.encode(b, t.hints);
+            b.writeBoolean(t.plainly);
+        }, b -> {
+            int[] n = new int[7];
+            for (int i = 0; i < 7; i++) n[i] = ByteBufCodecs.VAR_INT.decode(b);
+            List<String> steps = LINES.decode(b);
+            String ban = ByteBufCodecs.STRING_UTF8.decode(b);
+            return new Track(n[0], steps, n[1], n[2], n[3], n[4], n[5], n[6], ban, LINES.decode(b), b.readBoolean());
+        });
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     static void register(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1");
         r.playToClient(OpenSlip.TYPE, OpenSlip.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
@@ -81,6 +115,9 @@ public final class IndexNet {
         }));
         r.playToClient(Order.TYPE, Order.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (showOrder != null) showOrder.accept(p);
+        }));
+        r.playToClient(Track.TYPE, Track.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (showTrack != null) showTrack.accept(p);
         }));
         r.playToClient(Offer.TYPE, Offer.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (openOffer != null) openOffer.accept(p);

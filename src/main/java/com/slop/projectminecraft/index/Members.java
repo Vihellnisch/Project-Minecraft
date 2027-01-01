@@ -51,6 +51,8 @@ public final class Members {
     static final String[] WAYS = {"chest", "fish", "door", "zombie", "villager", "yan"};
     /** Ticks: the blindfold may be off so long; a slip may go unread; one may wait for its odd way; the first after joining, and one that was due when they left. */
     static final int OFF = 160, UNREAD = 3600, WAIT = 1200, FIRST = 400, AGAIN = 200;
+    /** Ticks: whoever it's about may be off the server so long before it's taken back. */
+    static final int GONE = 1200;
     static final Random DICE = new Random();
 
     /** What they've got from the Index, for being this good at it. */
@@ -79,10 +81,16 @@ public final class Members {
             IndexData.show(p);
             boons(p, worn && member ? IndexData.grace(p) : 0);
         }
+        if (p.tickCount % 5 == 0) PrescriptTab.show(p, l);
         if (BossFight.in(p)) return;                                                          // (it can all wait till the fight's over)
         if (member && worn) Karma.tick(p, l);
         if (l.open != null) {
             if (!counting(p, l)) return;
+            if (l.open.company() && Reading.friend(p, l.open.who) == null) {
+                if (++l.gone >= GONE) withdraw(p, l);
+                return;                                                                       // (its time stands still meanwhile)
+            }
+            l.gone = 0;
             if (!l.read) {
                 if (++l.sinceDelivery >= UNREAD) l.read = true;
             } else {
@@ -328,7 +336,11 @@ public final class Members {
         Prescript q = l.open;
         boolean ok = q.state == Prescript.State.OBEYED, torn = l.torn;
         l.torn = false;
+        PrescriptTab.over(p, l, ok ? IndexNet.Track.OBEYED : IndexNet.Track.FAILED);
         l.open = null;
+        // (they'll have wondered)
+        if (ok && q.steps.stream().anyMatch(Prescript.Step::company) && Reading.friend(p, q.who) instanceof ServerPlayer o)
+            o.sendSystemMessage(Component.translatable("msg.projectminecraft.index.friend", p.getDisplayName()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         Slip.mark(p, q.id, ok ? Slip.STAMPED : Slip.RUN);
         ProjectMinecraft.LOGGER.info("Index: {} {} ({})", p.getName().getString(), ok ? "obeyed" : torn ? "tore it up" : "failed", q.steps);
         if (l.helping != null) {
@@ -368,6 +380,18 @@ public final class Members {
             p.serverLevel().sendParticles(ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1.0, p.getZ(), 10, 0.25, 0.3, 0.25, 0.02);
             Karma.set(p, before + (torn ? 25 : q.atonement ? 20 : q.grace > 1 ? 15 : 10));
         }
+    }
+
+    /** Whoever it was about has left: it's nobody's fault, and there'll be another soon. */
+    private static void withdraw(ServerPlayer p, Live l) {
+        ProjectMinecraft.LOGGER.info("Index: {}'s Prescript is taken back, {} is gone", p.getName().getString(), l.open.who);
+        PrescriptTab.over(p, l, IndexNet.Track.GONE);
+        Slip.mark(p, l.open.id, Slip.RUN);
+        p.displayClientMessage(Component.translatable("msg.projectminecraft.index.withdrawn", l.open.who).withStyle(ChatFormatting.WHITE), true);
+        l.open = null;
+        if (l.helping == null) IndexData.edit(p, t -> t.putInt("next", FIRST));
+        l.helping = null;
+        IndexData.save(p, l);
     }
 
     /** A night slept through: the wait for the next is half as long (or the one after what they've got now, if it's not done). */

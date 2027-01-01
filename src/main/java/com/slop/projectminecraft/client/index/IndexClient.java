@@ -35,8 +35,13 @@ public final class IndexClient {
                 (stack, level, entity, seed) -> Minecraft.getInstance().player != null && IndexKitClient.open(Minecraft.getInstance().player) ? 1 : 0)));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ProjectMinecraft.id("index_order"), OrderHud::render));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR, ProjectMinecraft.id("index_kit"), IndexKitClient::render));
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerBelow(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CHAT, ProjectMinecraft.id("index_tab"), PrescriptTabHud::render));
         modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> e.registerItem(GreatswordItem.extension(), Index.LOCKED_GREATSWORD.get()));
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> OrderHud.tick());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> {
+            OrderHud.tick();
+            PrescriptTabHud.tick();
+        });
+        IndexNet.showTrack = PrescriptTabHud::show;
         IndexNet.showOrder = OrderHud::show;
         IndexNet.openOffer = o -> Minecraft.getInstance().setScreen(new ChoiceScreen(o));
         IndexNet.openSlip = s -> Minecraft.getInstance().setScreen(new SlipScreen(s));

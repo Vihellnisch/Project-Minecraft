@@ -639,6 +639,7 @@ public class ProjectMinecraftClient {
     private static void onKeys(RegisterKeyMappingsEvent event) {
         event.register(GloveClient.WHEEL_KEY);
         event.register(com.slop.projectminecraft.client.identity.IdentityClient.WHEEL_KEY);
+        event.register(com.slop.projectminecraft.client.index.PrescriptTabHud.FOLD);
     }
 
     private static void onGuiLayers(RegisterGuiLayersEvent event) {
